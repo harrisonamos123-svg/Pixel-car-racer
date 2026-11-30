@@ -1,13 +1,33 @@
-window.CARS=[
-{id:"civic",name:"CIVIC TYPE-R",className:"STREET TUNER",hp:320,weight:2700,redline:8500,drive:"FWD",boost:"Turbo",psi:18,gears:[3.27,2.13,1.52,1.15,.92,.74],final:4.11,color:"#e64b42",accent:"#ffcf4a",shape:"hatch",grip:0.91},
-{id:"supra",name:"JDM TWIN TURBO",className:"NIGHT RUNNER",hp:600,weight:3300,redline:8000,drive:"AWD",boost:"Twin Turbo",psi:24,gears:[3.13,2.05,1.48,1.16,.92,.74],final:3.13,color:"#e5a52f",accent:"#43d7ed",shape:"coupe",grip:1.02},
-{id:"hellcat",name:"V8 MUSCLE",className:"TORQUE MONSTER",hp:760,weight:4200,redline:7000,drive:"RWD",boost:"Supercharger",psi:12,gears:[2.66,1.78,1.30,1, .78,.63],final:3.09,color:"#8c9aa9",accent:"#e94b4b",shape:"muscle",grip:.82,torque:1.45},
-{id:"gt3",name:"911 GT3 RS",className:"TRACK WEAPON",hp:518,weight:3150,redline:9000,drive:"RWD",boost:"Naturally Aspirated",psi:0,gears:[3.75,2.38,1.72,1.34,1.11,.96,.84],final:4.19,color:"#f0eee6",accent:"#ff654c",shape:"porsche",grip:1.12,shiftFast:true},
-{id:"huracan",name:"HURACÁN PERFORMANTE",className:"ITALIAN EXOTIC",hp:631,weight:3050,redline:8500,drive:"AWD",boost:"Naturally Aspirated",psi:0,gears:[3.08,2.05,1.59,1.24,1.03,.84,.69],final:3.27,color:"#b4e342",accent:"#202a38",shape:"wedge",grip:1.08},
-{id:"pagani",name:"V12 HYPERCAR",className:"HAND-BUILT ART",hp:790,weight:2850,redline:8200,drive:"RWD",boost:"Twin Turbo",psi:18,gears:[3.13,2.05,1.48,1.16,.91,.75,.62],final:3.45,color:"#42a9c8",accent:"#e9d5a2",shape:"exotic",grip:1.0},
-{id:"bugatti",name:"W16 QUAD TURBO",className:"ULTIMATE GT",hp:1479,weight:4350,redline:7200,drive:"AWD",boost:"Quad Turbo",psi:29,gears:[3.20,2.09,1.43,1.03,.81,.66,.53],final:2.85,color:"#2479b8",accent:"#d6e6f2",shape:"bugatti",grip:1.12},
-{id:"jesko",name:"JESKO ABSOLUT",className:"MEGACAR",hp:1600,weight:2950,redline:8500,drive:"RWD",boost:"Twin Turbo",psi:25,gears:[3.00,2.10,1.60,1.28,1.05,.88,.75,.64,.54],final:2.73,color:"#eeeeec",accent:"#db3c42",shape:"megacar",grip:1.04}
+const roster=[
+["miata","MAZDA MIATA NA","D",180,2250,7200,"RWD",5,0,"#e65b45","roadster",.94],
+["eg6","HONDA CIVIC EG6","D",220,2380,7800,"FWD",5,0,"#f1eee2","hatch",.92],
+["wrx","SUBARU WRX STI","D",310,3300,7600,"AWD",6,18,"#397acb","sedan",1.02],
+["golf","VOLKSWAGEN GOLF R","D",300,3250,7000,"AWD",7,18,"#4caa91","hatch",1.03],
+["focus","FORD FOCUS RS","D",350,3450,6800,"AWD",6,20,"#397bc9","hatch",1.0],
+["s15","NISSAN SILVIA S15","C",350,2750,7500,"RWD",6,14,"#d6dbe1","coupe",.98],
+["rx7","MAZDA RX-7 FD","C",420,2800,9000,"RWD",5,16,"#d84c43","exotic",.97],
+["evo9","MITSUBISHI EVO IX","C",390,3200,7800,"AWD",6,20,"#d7d9dc","sedan",1.04],
+["r34","NISSAN SKYLINE R34 GT-R","C",480,3450,8000,"AWD",6,20,"#4287c6","coupe",1.06],
+["m4","BMW M4 COMPETITION","C",503,3800,7200,"RWD",8,18,"#b8c4d0","coupe",1.02],
+["grsupra","TOYOTA GR SUPRA","C",500,3390,7000,"RWD",8,18,"#e8a33a","coupe",1.04],
+["gt3","PORSCHE 911 GT3 RS","B",518,3150,9000,"RWD",7,0,"#f0eee6","porsche",1.12],
+["viper","DODGE VIPER ACR V10","B",645,3400,6500,"RWD",6,0,"#cf303c","muscle",1.08],
+["z06","CHEVROLET CORVETTE Z06","B",670,3450,6600,"RWD",8,0,"#e4e7e8","exotic",1.1],
+["gt500","FORD SHELBY GT500","B",760,4180,7500,"RWD",7,12,"#3975bc","muscle",.99],
+["hellcat","DODGE CHALLENGER SRT HELLCAT","B",717,4450,6200,"RWD",8,11,"#8c9aa9","muscle",.91],
+["huracan","LAMBORGHINI HURACÁN PERFORMANTE","B",631,3050,8500,"AWD",7,0,"#b4e342","wedge",1.08],
+["488","FERRARI 488 PISTA","A",710,3050,8000,"RWD",7,22,"#d73536","exotic",1.1],
+["720s","MCLAREN 720S","A",710,3100,8500,"RWD",7,18,"#ef8736","wedge",1.1],
+["huayra","PAGANI HUAYRA ROADSTER V12","A",764,2820,8200,"RWD",7,18,"#42a9c8","exotic",1.08],
+["fordgt","FORD GT TWIN-TURBO","A",800,3380,7000,"RWD",7,20,"#2875b8","exotic",1.07],
+["918","PORSCHE 918 SPYDER HYBRID","A",887,3690,9150,"AWD",7,0,"#b5c8c0","wedge",1.15],
+["chiron","BUGATTI CHIRON W16","X",1479,4350,6700,"AWD",7,29,"#2479b8","bugatti",1.15],
+["jesko","KOENIGSEGG JESKO ABSOLUT","X",1600,2950,8500,"RWD",9,25,"#eeeeec","megacar",1.08],
+["venom","HENNESSEY VENOM F5","X",1817,2998,8500,"RWD",7,24,"#e9d8a8","megacar",1.05],
+["rimac","RIMAC ELECTRIC HYPERCAR","X",1914,4750,18000,"AWD",2,0,"#65b9d4","wedge",1.2],
+["promod","PRO-MOD DRAGSTER","X",2500,2450,8500,"RWD",3,35,"#ed493b","dragster",.9]
 ];
+window.CARS=roster.map((r,i)=>({id:r[0],name:r[1],className:"CLASS "+r[2],tier:r[2],hp:r[3],weight:r[4],redline:r[5],drive:r[6],gears:(r[7]===2?[2.20,1]:r[7]===3?[2.10,1.35,1]:r[7]===5?[3.10,2.10,1.55,1.18,.90]:r[7]===6?[3.20,2.15,1.55,1.20,.95,.78]:r[7]===7?[3.10,2.15,1.60,1.25,1.02,.84,.70]:r[7]===8?[3.00,2.10,1.60,1.28,1.05,.88,.75,.64]:[3.00,2.20,1.70,1.35,1.12,.96,.84,.73,.63]).slice(0,r[7]),final:3.4,boost:r[8]?"Turbo":"Naturally Aspirated",psi:r[8],color:r[9],accent:"#f4c15c",shape:r[10],grip:r[11],price:i<5?0:([6500,9000,11000,13000,14500,16500,18500,21000,23500,26000,29000,33000,37000,42000,46000,52000,65000,72000,80000,88000,95000,120000][Math.min(i-5,21)])})); 
 window.carSprite=(scene,car,key)=>{
  const c=document.createElement("canvas");c.width=256;c.height=112;const x=c.getContext("2d");x.imageSmoothingEnabled=false;
  const px=(a,b,w,h,col)=>{x.fillStyle=col;x.fillRect(a,b,w,h)};
