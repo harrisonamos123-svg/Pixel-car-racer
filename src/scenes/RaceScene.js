@@ -12,7 +12,7 @@ const sky=this.add.graphics().setDepth(0);sky.fillGradientStyle(0x2782c0,0x2782c
 for(let i=0;i<25;i++){const x=i*w/22;const bh=h*(.08+(i*17%9)/100);sky.fillStyle(0x172638,1);sky.fillRect(x,h*.38-bh,Math.max(10,w/30),bh);for(let yy=h*.4-bh;yy<h*.39;yy+=10){sky.fillStyle(0xffd66d,.55);sky.fillRect(x+4,yy,3,3);}}
 sky.fillStyle(0x293947,1);sky.fillRect(0,h*.51,w,h*.08);for(let x=0;x<w;x+=w/10){sky.fillStyle(0x526575,1);sky.fillRect(x,h*.49,3,h*.08);}
 const ground=this.add.graphics().setDepth(1);ground.fillStyle(0x242a2e,1);ground.fillRect(0,h*.56,w,h*.44);ground.fillStyle(0x333a3e,1);ground.fillRect(0,h*.58,w,h*.42);
-this.roadY=h*(p?.56:.52);this.roadH=h*.34;ground.fillStyle(0x1a2026,1);ground.fillRect(0,this.roadY,w,this.roadH);
+this.roadY=h*(p?.43:.46);this.roadH=h*.42;ground.fillStyle(0x1a2026,1);ground.fillRect(0,this.roadY,w,this.roadH);
 ground.lineStyle(2,0xd9e0df,.9);ground.lineBetween(0,this.roadY+this.roadH*.5,w,this.roadY+this.roadH*.5);ground.lineStyle(2,0xf2f2e8,1);ground.lineBetween(0,this.roadY+this.roadH*.04,w,this.roadY+this.roadH*.04);ground.lineBetween(0,this.roadY+this.roadH*.96,w,this.roadY+this.roadH*.96);
 for(let x=0;x<w;x+=56){ground.fillStyle(0xe5e8e5,.55);ground.fillRect(x,this.roadY+this.roadH*.5-1,25,2);}
 ground.fillStyle(0x9d3d38,1);ground.fillRect(w*.12,this.roadY+this.roadH*.08,7,this.roadH*.84);
