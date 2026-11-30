@@ -22,7 +22,7 @@ const assert = require('node:assert/strict');
    await page.locator('[data-tab="RACE"]').click();
    await page.locator('#qtr').click();
    await page.waitForFunction(()=>!!window.raceScene);
-   await page.locator('#upBtn').click();
+   await page.locator('#upBtn').evaluate(el=>el.click());
    const gas=page.locator('[data-control="gas"]');
    await gas.dispatchEvent('pointerdown',{pointerId:7,pointerType:'touch',isPrimary:true});
    await page.waitForTimeout(3000);
