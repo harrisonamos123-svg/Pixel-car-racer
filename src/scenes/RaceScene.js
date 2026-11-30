@@ -196,7 +196,7 @@ window.RaceScene = class extends Phaser.Scene {
     this.tachG=this.add.graphics();this.hudLayer.add(this.tachG);
     this.shiftLights=this.add.graphics();this.hudLayer.add(this.shiftLights);
     this.statusText=this.hudText("STAGING",w*.91,43,6,"#83e6ed");
-    this.tireText=this.hudText("TIRES COLD",w*.52,89,6,"#89a3bb");
+    this.tireText=this.hudText("TIRES COLD",w*.52,this.roadTop+10,6,"#89a3bb");
     this.drawHud();
   }
   drawHud() {
@@ -333,7 +333,7 @@ window.RaceScene = class extends Phaser.Scene {
         this.rivalDistance=Math.min(this.raceDistance,rivalLaunch*rivalRate);
         this.audio.update(this.rpm,gas?1:.18,this.boost);
         if(this.nosActive>0&&Math.random()<.15)this.audio.backfire(true);
-        if(this.distance>0){var progress=Math.min(1,this.distance/402);this.player.x=this.scale.width*(this.isPortrait?.47:.42)+progress*this.scale.width*.12;this.rival.x=this.scale.width*(this.isPortrait?.47:.42)+Math.min(1,this.rivalDistance/402)*this.scale.width*.10;}
+        if(this.distance>0){var progress=Math.min(1,this.distance/this.raceDistance);this.player.x=this.scale.width*(this.isPortrait?.47:.42)+progress*this.scale.width*.12;this.rival.x=this.scale.width*(this.isPortrait?.47:.42)+Math.min(1,this.rivalDistance/this.raceDistance)*this.scale.width*.10;}
         if(this.distance>=this.raceDistance)this.finish(false);
       } else if(this.phase==="staging"&&gas){
         this.rpm=Math.min(this.car.redline,this.rpm+dt*(clutch?4200:2600));
