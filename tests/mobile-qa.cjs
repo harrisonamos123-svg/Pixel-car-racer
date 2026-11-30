@@ -7,6 +7,7 @@ const assert = require('node:assert/strict');
   for(const viewport of [{width:844,height:390,name:'landscape'},{width:390,height:844,name:'portrait'}]){
    const page=await browser.newPage({viewport:{width:viewport.width,height:viewport.height},deviceScaleFactor:1,isMobile:viewport.name==='portrait',hasTouch:true});
    page.on('pageerror',e=>failures.push(viewport.name+' pageerror: '+e.message));
+   page.on('response',r=>{if(r.status()===404)failures.push(viewport.name+' 404: '+r.url())});
    page.on('console',m=>{if(m.type()==='error')failures.push(viewport.name+' console: '+m.text())});
    await page.goto('http://127.0.0.1:4173/?v=4',{waitUntil:'networkidle'});
    await page.waitForSelector('.build');
@@ -41,6 +42,7 @@ const assert = require('node:assert/strict');
   }
   console.log('Browser console errors: '+failures.filter(x=>x.includes(' console: ')).length);
   console.log('Page errors: '+failures.filter(x=>x.includes(' pageerror: ')).length);
+  console.log('HTTP 404 responses: '+failures.filter(x=>x.includes(' 404: ')).length);
   assert.deepEqual(failures,[]);
   console.log('PASS: both mobile viewports, real pointer-held SHIFT + GAS input, no browser errors, screenshots, driving acceleration and HUD geometry.');
  }finally{await browser.close()}
