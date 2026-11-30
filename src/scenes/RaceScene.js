@@ -400,7 +400,8 @@ window.RaceScene = class extends Phaser.Scene {
     if(this.finished)return;
     this.finished=true;this.phase="finished";this.audio.stop();
     var prize=disqualified?0:Math.round(350+this.car.hp*.55+Math.max(0,100-this.elapsed)*18);
-    if(!disqualified){var bestKey="prc-best-"+this.raceDistance,best=Number(localStorage.getItem(bestKey)||0);if(!best||this.elapsed<best){try{localStorage.setItem(bestKey,this.elapsed.toFixed(3));}catch(e){}}}
+    if(!disqualified){var bestKey="prc-best-"+this.raceDistance,best=Number(localStorage.getItem(bestKey)||0);if(!best||this.elapsed<best){try{localStorage.setItem(bestKey,this.elapsed.toFixed(3));}catch(e){}}
+      var topBest=Number(localStorage.getItem("prc-top-speed")||0);if(this.speed>topBest){try{localStorage.setItem("prc-top-speed",String(Math.round(this.speed)));}catch(e){}}}
     if(!disqualified){var bestKey="prc-best-"+this.raceDistance,best=Number(localStorage.getItem(bestKey)||0);if(!best||this.elapsed<best){try{localStorage.setItem(bestKey,this.elapsed.toFixed(3));}catch(e){}}}
     this.cash+=prize;
     try{localStorage.setItem("prc-cash",String(this.cash));}catch(e){}
