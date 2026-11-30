@@ -191,7 +191,7 @@ window.RaceScene = class extends Phaser.Scene {
     this.boostText=this.hudText("0.0 PSI",right,p?128:116,8,"#63dce8");
     this.tachG=this.add.graphics();this.hudLayer.add(this.tachG);
     this.shiftLights=this.add.graphics();this.hudLayer.add(this.shiftLights);
-    this.statusText=this.hudText("STAGE",mid,p?158:127,7,"#83e6ed");
+    this.statusText=this.hudText("STAGE",mid,p?192:145,7,"#83e6ed");
     this.drawHud();
   }
   drawHud() {
