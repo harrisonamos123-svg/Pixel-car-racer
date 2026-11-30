@@ -1,0 +1,1 @@
+(()=>{const config={type:Phaser.AUTO,parent:"game",width:1280,height:720,backgroundColor:"#080d18",pixelArt:true,antialias:false,scale:{mode:Phaser.Scale.RESIZE,autoCenter:Phaser.Scale.CENTER_BOTH},physics:{default:"arcade"},scene:[GarageScene,RaceScene]};window.game=new Phaser.Game(config);})();
