@@ -419,7 +419,7 @@ window.RaceScene = class extends Phaser.Scene {
       "\nPRIZE MONEY     $"+prize.toLocaleString()+
       "\nCASH BALANCE   $"+this.cash.toLocaleString();
     var best=Number(localStorage.getItem("prc-best-"+this.raceDistance)||0);
-    data+="\\nPERSONAL BEST   "+(best?best.toFixed(2)+"s":"--");
+    data+="\nPERSONAL BEST   "+(best?best.toFixed(2)+"s":"--");
     var stats=this.add.text(cx,cy,data,{fontFamily:"monospace",fontSize:p?"11px":"14px",color:"#eaf3fc",align:"center",lineSpacing:12}).setOrigin(.5);
     this.resultLayer.add([shade,panel,title,stats]);
     var btnY=cy+panelH*.32,bw=Math.min(132,(panelW-24)/2);
