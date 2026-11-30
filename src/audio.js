@@ -41,10 +41,11 @@ window.RaceAudio = class RaceAudio {
   }
   pop() { this.oneShot("pop",190,48,.16,.075,"square");this.oneShot("pop",90,35,.11,.035,"sawtooth"); }
   chirp() { this.oneShot("bov",1350,430,.2,.055,"sine"); }
-  bov() {
+  bov(intensity) {
     var now=Date.now();if(now-this.lastBov<260)return;this.lastBov=now;
-    this.oneShot("bov",1850,360,.22,.07,"triangle");
-    this.oneShot("flutter",520,180,.13,.025,"square");
+    var level=Math.max(.5,Math.min(2,Number(intensity)||1));
+    this.oneShot("bov",1850,360,.22,.07*level,"triangle");
+    this.oneShot("flutter",520,180,.13,.025*level,"square");
   }
   backfire(big) {
     this.oneShot("flame",big?260:180,40,big?.24:.13,big?.09:.045,"sawtooth");
