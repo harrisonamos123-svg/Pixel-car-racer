@@ -124,7 +124,7 @@ window.RaceScene = class extends Phaser.Scene {
     var startX=portrait?w*.47:w*.42;
     this.player.setPosition(startX,playerY).setDisplaySize(carWidth,carHeight);
     this.rival.setPosition(startX-5,rivalY).setDisplaySize(carWidth*.88,carHeight*.88);
-    this.status.setPosition(w*.5,this.roadTop+Math.max(14,h*.045));
+    this.status.setPosition(portrait?w*.5:w*.81,this.roadTop+Math.max(14,h*.045));
     this.drawTree();
   }
   drawTree() {
@@ -161,7 +161,9 @@ window.RaceScene = class extends Phaser.Scene {
     this.progressMarker=this.add.circle(barX,barY,5,0x5be7f0).setStrokeStyle(1,0xffffff);this.hudLayer.add(this.progressMarker);
     this.rivalMarker=this.add.circle(barX,barY,4,0xf3bd5b).setStrokeStyle(1,0xffffff);this.hudLayer.add(this.rivalMarker);
     this.hudText("0m",barX-5,barY+12,7,"#8fa8bf",0);
+    this.hudText("YOU",barX+7,barY-9,6,"#58e4ed",0);
     this.hudText("402m",barX+barW+5,barY+12,7,"#8fa8bf",1);
+    this.hudText("RIVAL",barX+barW-8,barY-9,6,"#f3bd5b",1);
     var panelY=p?121:96,panelH=p?108:72;
     this.hudRect(w/2,panelY,w-18,panelH,0x0b1726,.94);
     var left=p?w*.19:w*.17,mid=w*.5,right=p?w*.81:w*.83;
