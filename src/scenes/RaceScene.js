@@ -325,7 +325,8 @@ window.RaceScene = class extends Phaser.Scene {
           var tireGrip=this.tireState==="OPTIMAL GRIP"?.14:this.tireState==="OVERHEATED"?-.20:-.10;
           var grip=Math.max(.42,this.car.grip+(this.mods.reduce((n,p)=>n+(p.mods.grip||0),0))+tireGrip-spin);
           var accel=(power/this.car.weight)*210*grip;
-          this.speed=Math.min(335,Math.max(0,this.speed+accel*dt-(this.speed/335)*.7*dt));
+          var gearLimit=this.car.redline/Math.max(.1,ratio*14);
+          this.speed=Math.min(335,Math.max(0,Math.min(gearLimit,this.speed+accel*dt-(this.speed/335)*.7*dt)));
           this.distance+=this.speed/2.23694*dt;
           if(spin>.04&&Math.random()<.22){this.emitSmoke();if(Math.random()<.08)this.audio.screech();}
         } else {
