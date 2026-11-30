@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#080d18">
 <meta name="description" content="NEON//QUARTER pixel-art quarter-mile drag racing">
 <title>NEON//QUARTER — Pixel Drag Racing</title>
-<link rel="stylesheet" href="./style.css?v=20261130">
+<link rel="stylesheet" href="./style.css?v=20261130-r2">
 </head>
 <body>
 <main id="game-shell">
@@ -66,18 +66,18 @@
   loadPhaser()
     .then(function () {
       copy.textContent = "LOADING CARS AND PARTS...";
-      return loadScript("./src/cars.js?v=20261130");
+      return loadScript("./src/cars.js?v=20261130-r2");
     })
     .then(function () {
       copy.textContent = "LOADING UPGRADE SYSTEMS...";
-      return loadScript("./src/parts.js?v=20261130");
+      return loadScript("./src/parts.js?v=20261130-r2");
     })
-    .then(function () { return loadScript("./src/audio.js?v=20261130"); })
-    .then(function () { return loadScript("./src/scenes/GarageScene.js?v=20261130"); })
-    .then(function () { return loadScript("./src/scenes/RaceScene.js?v=20261130"); })
+    .then(function () { return loadScript("./src/audio.js?v=20261130-r2"); })
+    .then(function () { return loadScript("./src/scenes/GarageScene.js?v=20261130-r2"); })
+    .then(function () { return loadScript("./src/scenes/RaceScene.js?v=20261130-r2"); })
     .then(function () {
       copy.textContent = "STARTING THE GAME...";
-      return loadScript("./src/main.js?v=20261130");
+      return loadScript("./src/main.js?v=20261130-r2");
     })
     .then(function () {
       window.setTimeout(function () {
