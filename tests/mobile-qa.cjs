@@ -22,12 +22,13 @@ const assert = require('node:assert/strict');
    await page.locator('[data-tab="RACE"]').click();
    await page.locator('#qtr').click();
    await page.waitForFunction(()=>!!window.raceScene);
-   await page.locator('#upBtn').evaluate(el=>el.click());
+   await page.locator('#upBtn').click();
    const gas=page.locator('[data-control="gas"]');
-   await gas.dispatchEvent('pointerdown',{pointerId:7,pointerType:'touch',isPrimary:true});
+   await gas.hover();
+   await page.mouse.down();
    await page.waitForTimeout(3000);
    const metrics=await page.evaluate(()=>({speedMPH:window.raceScene.speed,distanceMeters:window.raceScene.distance,gear:window.raceScene.gear}));
-   await gas.dispatchEvent('pointerup',{pointerId:7,pointerType:'touch',isPrimary:true});
+   await page.mouse.up();
    assert.ok(metrics.speedMPH>30,viewport.name+' speed too low: '+JSON.stringify(metrics));
    assert.ok(metrics.distanceMeters>20,viewport.name+' distance too low: '+JSON.stringify(metrics));
    await page.screenshot({path:'artifacts/'+viewport.name+'-race.png',fullPage:true});
@@ -38,7 +39,9 @@ const assert = require('node:assert/strict');
    console.log(viewport.name+' driving metrics',metrics);
    await page.close();
   }
+  console.log('Browser console errors: '+failures.filter(x=>x.includes(' console: ')).length);
+  console.log('Page errors: '+failures.filter(x=>x.includes(' pageerror: ')).length);
   assert.deepEqual(failures,[]);
-  console.log('PASS: both mobile viewports, no browser errors, four screenshots each, driving acceleration and HUD geometry.');
+  console.log('PASS: both mobile viewports, real pointer-held SHIFT + GAS input, no browser errors, screenshots, driving acceleration and HUD geometry.');
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exit(1)});
