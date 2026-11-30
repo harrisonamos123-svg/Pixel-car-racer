@@ -53,13 +53,13 @@ window.RaceScene = class extends Phaser.Scene {
     this.flameG=this.add.graphics().setDepth(11);
     this.treeG=this.add.graphics().setDepth(5);
     this.status=this.add.text(0,0,"HOLD CLUTCH • SELECT 1ST GEAR",{fontFamily:"monospace",fontSize:"10px",fontStyle:"bold",color:"#73e5ef",align:"center"}).setOrigin(.5).setDepth(20);
+    this.layoutTrack();
     this.createHud();
     this.createControls();
     this.keys=this.input.keyboard.addKeys({gas:"W",gas2:"UP",up:"RIGHT",down:"S",clutch:"SPACE"});
     this.input.keyboard.on("keydown-ENTER",()=>{if(this.finished)this.scene.start("Garage");});
     this.input.on("pointerdown",()=>this.audio.start());
     this.scale.on("resize",this.relayout,this);
-    this.layoutTrack();
     this.audio.stop();
     this.time.delayedCall(1600,()=>this.beginTree());
     this.events.once("shutdown",()=>this.audio.stop());
