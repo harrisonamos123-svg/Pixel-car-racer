@@ -46,6 +46,8 @@ window.GarageScene = class extends Phaser.Scene {
     (this.equipped[car.id]||[]).forEach((id)=>{
       var p=PARTS.find((part)=>part.id===id);if(!p)return;
       Object.keys(p.mods).forEach((k)=>{if(["wing","splitter","rim","intercooler","rideHeight","hoodpipes"].includes(k))car.visual[k]=p.mods[k];});
+      if(id==="intercooler")car.visual.intercooler=true;
+      if(id==="hoodpipes")car.visual.hoodpipes=true;
     });
     return car;
   }
