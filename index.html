@@ -1,36 +1,97 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#080d18"><title>NEON//QUARTER — Pixel Drag Racing</title>
-<link rel="stylesheet" href="./style.css?v=20261129-2">
-<style>
-#game-error{display:none;position:fixed;inset:12px;z-index:99999;background:#101827;color:#fff;border:2px solid #ffbf4a;padding:18px;font:14px/1.5 ui-monospace,monospace;overflow:auto;white-space:pre-wrap}
-#game-error strong{color:#ffbf4a;font-size:18px}
-</style>
-<div id="game-error"><strong>GAME STARTUP ERROR</strong><p id="game-error-detail">The game could not start.</p><p>Try opening this page in Chrome. If this message stays, send us a screenshot.</p></div>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#080d18">
+<meta name="description" content="NEON//QUARTER pixel-art quarter-mile drag racing">
+<title>NEON//QUARTER — Pixel Drag Racing</title>
+<link rel="stylesheet" href="./style.css?v=20261130">
+</head>
+<body>
+<main id="game-shell">
+  <div id="game" aria-label="NEON Quarter drag racing game"></div>
+  <section id="boot-screen">
+    <div class="boot-mark">N//Q</div>
+    <div class="boot-title">NEON<span>//</span>QUARTER</div>
+    <div class="boot-copy" id="boot-copy">LOADING GARAGE SYSTEMS...</div>
+    <div class="boot-track"><i></i></div>
+  </section>
+  <section id="game-error" role="alert" aria-live="assertive">
+    <h1>GAME STARTUP ERROR</h1>
+    <p id="game-error-detail">The game could not start.</p>
+    <p>Check your connection and open this page in Chrome. Send this error text if it continues.</p>
+    <button id="reload-game" type="button">RELOAD GAME</button>
+  </section>
+</main>
 <script>
-(function(){
- const show=function(message){
-  const panel=document.getElementById('game-error'),detail=document.getElementById('game-error-detail');
-  if(panel&&detail){detail.textContent=String(message||'Unknown startup error');panel.style.display='block'}
- };
- window.addEventListener('error',function(e){
-  const target=e.target;
-  if(target&&target.src){show('Could not load: '+target.src);return}
-  show((e.message||'JavaScript error')+(e.filename?'\\n'+e.filename+':'+e.lineno:''));
- },true);
- window.addEventListener('unhandledrejection',function(e){show('Startup promise error: '+(e.reason&&e.reason.message||e.reason))});
- window.addEventListener('load',function(){
-  setTimeout(function(){
-   if(!window.game||!document.querySelector('#game canvas')) show('Phaser did not create the game canvas. The Phaser library or a game script may not have loaded.');
-  },2500);
- });
+(function () {
+  "use strict";
+  var boot = document.getElementById("boot-screen");
+  var copy = document.getElementById("boot-copy");
+  var panel = document.getElementById("game-error");
+  var detail = document.getElementById("game-error-detail");
+  function fail(message) {
+    detail.textContent = String(message || "Unknown startup error");
+    panel.style.display = "grid";
+    boot.style.display = "none";
+  }
+  function loadScript(src) {
+    return new Promise(function (resolve, reject) {
+      var script = document.createElement("script");
+      script.src = src;
+      script.async = true;
+      script.onload = function () { resolve(src); };
+      script.onerror = function () { reject(new Error("Could not load " + src)); };
+      document.body.appendChild(script);
+    });
+  }
+  function loadPhaser() {
+    copy.textContent = "LOADING PHASER ENGINE...";
+    return loadScript("https://cdn.jsdelivr.net/npm/phaser@3.80.1/dist/phaser.min.js")
+      .catch(function () {
+        copy.textContent = "TRYING BACKUP ENGINE SOURCE...";
+        return loadScript("https://unpkg.com/phaser@3.80.1/dist/phaser.min.js");
+      });
+  }
+  window.addEventListener("error", function (event) {
+    if (event && event.message) fail(event.message + (event.filename ? "\n" + event.filename + ":" + event.lineno : ""));
+  });
+  window.addEventListener("unhandledrejection", function (event) {
+    fail(event.reason && event.reason.message ? event.reason.message : event.reason);
+  });
+  document.getElementById("reload-game").addEventListener("click", function () {
+    window.location.reload();
+  });
+  loadPhaser()
+    .then(function () {
+      copy.textContent = "LOADING CARS AND PARTS...";
+      return loadScript("./src/cars.js?v=20261130");
+    })
+    .then(function () {
+      copy.textContent = "LOADING UPGRADE SYSTEMS...";
+      return loadScript("./src/parts.js?v=20261130");
+    })
+    .then(function () { return loadScript("./src/audio.js?v=20261130"); })
+    .then(function () { return loadScript("./src/scenes/GarageScene.js?v=20261130"); })
+    .then(function () { return loadScript("./src/scenes/RaceScene.js?v=20261130"); })
+    .then(function () {
+      copy.textContent = "STARTING THE GAME...";
+      return loadScript("./src/main.js?v=20261130");
+    })
+    .then(function () {
+      window.setTimeout(function () {
+        if (window.game && document.querySelector("#game canvas")) {
+          boot.style.display = "none";
+        } else {
+          fail("The Phaser library loaded, but the game did not create a canvas. Check the startup scripts.");
+        }
+      }, 1800);
+    })
+    .catch(function (error) {
+      fail(error && error.message ? error.message : error);
+    });
 })();
 </script>
-<script src="https://cdn.jsdelivr.net/npm/phaser@3.80.1/dist/phaser.min.js" onerror="this.onerror=null;this.src='https://unpkg.com/phaser@3.80.1/dist/phaser.min.js'"></script>
-</head>
-<body><main id="game-shell"><div id="game"></div></main>
-<script src="./src/cars.js?v=20261129-2"></script><script src="./src/parts.js?v=20261129-2"></script><script src="./src/audio.js?v=20261129-2"></script>
-<script src="./src/scenes/GarageScene.js?v=20261129-2"></script><script src="./src/scenes/RaceScene.js?v=20261129-2"></script><script src="./src/main.js?v=20261129-2"></script>
-</body></html>
+</body>
+</html>
