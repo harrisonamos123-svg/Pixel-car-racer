@@ -328,7 +328,7 @@ window.RaceScene = class extends Phaser.Scene {
           if(gas&&this.gear===0)this.rpm=Math.min(this.car.redline,this.rpm+dt*2200);
         }
         this.boost=Math.max(0,Math.min(this.car.psi,this.boost+dt*(gas?this.car.psi*.75:-this.car.psi*.6)));
-        if(this.rpm>this.car.redline){this.rpm=this.car.redline*.94;this.speed=Math.max(0,this.speed-1.4);}
+        if(this.rpm>this.car.redline){this.rpm=this.car.redline*.94;}
         var rivalLaunch=Math.max(0,this.elapsed-.18),rivalRate=this.car.hp>800?Math.min(48,27+this.car.hp/55):Math.min(39,25+this.car.hp/65);
         this.rivalDistance=Math.min(this.raceDistance,rivalLaunch*rivalRate);
         this.audio.update(this.rpm,gas?1:.18,this.boost);
