@@ -148,7 +148,7 @@ window.GarageScene = class extends Phaser.Scene {
     var regionY=portrait?91:91,margin=12,gap=5,bw=(w-margin*2-gap*2)/3;
     continents.forEach((name,i)=>{
       this.button(margin+bw/2+i*(bw+gap),regionY,bw,27,name,()=>{
-        this.continent=name;
+        this.continent=name;this.dealerPage=0;
         var list=CARS.filter((c)=>c.continent===name);
         if(!list.some((c)=>c.id===CARS[this.idx].id))this.idx=CARS.indexOf(list[0]);
         this.draw();
@@ -157,7 +157,7 @@ window.GarageScene = class extends Phaser.Scene {
     var current=this.current(),stats=this.stats(current);
     var list=CARS.filter((c)=>c.continent===this.continent);
     if(portrait){
-      var imageY=Math.max(142,h*.205),spriteKey="show-"+current.id+"-"+current.color+"-"+this.equippedIds(current).join("-");
+      var imageY=Math.max(158,h*.22),spriteKey="show-"+current.id+"-"+current.color+"-"+this.equippedIds(current).join("-");
       carSprite(this,current,spriteKey);
       this.add.ellipse(w/2,imageY+35,w*.69,13,0x000000,.45);
       var dealerSpriteWidth=Math.min(w*.86,460);
@@ -181,7 +181,7 @@ window.GarageScene = class extends Phaser.Scene {
         },selected?0x285d70:(owned?0x1a3547:0x4b3827),8);
       }
     } else {
-      var stageX=w*.27,stageY=h*.39;
+      var stageX=w*.27,stageY=Math.max(160,h*.45);
       var spriteKey2="show-"+current.id+"-"+current.color+"-"+this.equippedIds(current).join("-");
       carSprite(this,current,spriteKey2);
       this.add.ellipse(stageX,stageY+42,w*.36,13,0x000000,.5);
@@ -190,8 +190,13 @@ window.GarageScene = class extends Phaser.Scene {
       this.label(current.hp+" HP   "+current.weight+" LB",stageX,stageY+94,10,"#70dbe8");
       this.label(current.drive+"   "+current.redline.toLocaleString()+" RPM   "+current.gears.length+" GEARS",stageX,stageY+111,9,"#f4c15c");
       this.label(this.continent+"  /  SHOWROOM",stageX,stageY+132,8,"#a8c2d5");
-      var top=112,rightX=w*.57,rightW=w*.42,rowH=Math.min(29,(h-147)/list.length);
-      list.forEach((car,i)=>{
+      var top=112,rightX=w*.57,rightW=w*.42,available=Math.max(50,h-190);
+      var perPage=Math.max(1,Math.floor(available/28)),rowH=available/perPage;
+      var pageCount=Math.ceil(list.length/perPage);
+      if(this.dealerPage===undefined)this.dealerPage=0;
+      this.dealerPage=Math.min(this.dealerPage,pageCount-1);
+      var first=this.dealerPage*perPage;
+      list.slice(first,first+perPage).forEach((car,i)=>{
         var yy=top+rowH*(i+.5),selected=car.id===current.id,owned=this.ownedCar(car);
         this.button(rightX+rightW/2,yy,rightW,rowH-2,car.name.slice(0,23)+"  "+car.hp+"HP  "+(owned?"OWNED":"$"+Math.round(car.price/1000)+"K"),()=>{
           if(!this.ownedCar(car)){
@@ -201,6 +206,11 @@ window.GarageScene = class extends Phaser.Scene {
           this.idx=CARS.indexOf(car);this.save();this.draw();
         },selected?0x285d70:(owned?0x1a3547:0x4b3827),8);
       });
+      if(pageCount>1){
+        this.button(rightX+rightW*.24,h-64,42,21,"◀",()=>{this.dealerPage=Math.max(0,this.dealerPage-1);this.draw();},0x213b50,9);
+        this.label("PAGE "+(this.dealerPage+1)+" / "+pageCount,rightX+rightW*.5,h-64,7,"#a8bfd2");
+        this.button(rightX+rightW*.76,h-64,42,21,"▶",()=>{this.dealerPage=Math.min(pageCount-1,this.dealerPage+1);this.draw();},0x213b50,9);
+      }
     }
     var active=this.ownedCar(current);
     this.button(w/2,h-35,Math.min(230,w-24),34,active?"TAKE THIS CAR TO THE STRIP  ▶":"BUY THIS CAR  /  $"+current.price.toLocaleString(),()=>{
@@ -216,7 +226,7 @@ window.GarageScene = class extends Phaser.Scene {
     var car=this.current(),stats=this.stats(car),ids=this.equippedIds(car);
     var categories=styleOnly?["AERO & STYLE"]:["ENGINE","FORCED INDUCTION","BOLT-ONS","NITROUS","TIRES & GRIP","DRIVETRAIN","AERO & STYLE"];
     var categoryLabels={"ENGINE":"ENGINE","FORCED INDUCTION":"TURBO","BOLT-ONS":"BOLT-ONS","NITROUS":"NOS","TIRES & GRIP":"TIRES","DRIVETRAIN":"DRIVE","AERO & STYLE":"AERO"};
-    var carY=portrait?111:128,key="shop-"+car.id+"-"+car.color+"-"+ids.join("-");
+    var carY=portrait?111:160,key="shop-"+car.id+"-"+car.color+"-"+ids.join("-");
     carSprite(this,car,key);
     if(portrait){
       var shopSpriteWidth=Math.min(w*.7,300);
@@ -233,16 +243,18 @@ window.GarageScene = class extends Phaser.Scene {
     categories.forEach((cat,i)=>{
       var row=Math.floor(i/cols),col=i%cols;
       this.button(margin+cw/2+col*(cw+gap),catsY+row*29,cw,25,categoryLabels[cat],()=>{
-        this.category=cat;this.draw();
+        this.category=cat;this.partPage=0;this.draw();
       },this.category===cat?0x316b7c:0x20364b,8);
     });
     var rows=PARTS.filter((p)=>p.category===this.category);
     var listTop=portrait?catsY+Math.ceil(categories.length/cols)*29+12:112;
     var listLeft=portrait?10:w*.51,listWidth=portrait?w-20:w*.47;
-    var bottom=h-80,available=Math.max(50,bottom-listTop),rowH=Math.max(31,Math.min(47,available/Math.max(1,rows.length)));
+    var bottom=h-80,available=Math.max(50,bottom-listTop),rowH=portrait?Math.max(31,Math.min(47,available/Math.max(1,rows.length))):Math.max(29,Math.min(40,available/Math.min(5,Math.max(1,rows.length))));
     if(!portrait) {listLeft=w*.52;listWidth=w*.46;}
     var visible=Math.min(rows.length,Math.floor(available/rowH));
-    rows.slice(0,visible).forEach((p,i)=>{
+    if(!portrait){var pageCount=Math.ceil(rows.length/visible);if(this.partPage===undefined)this.partPage=0;this.partPage=Math.min(this.partPage,pageCount-1);}
+    var first=portrait?0:(this.partPage||0)*visible;
+    rows.slice(first,first+visible).forEach((p,i)=>{
       var cy=listTop+rowH*(i+.5),installed=ids.includes(p.id),canBuy=this.cash>=p.cost;
       var details=Object.keys(p.mods).map((k)=>{
         var v=p.mods[k];return k.toUpperCase()+" "+(typeof v==="number"?(v>0?"+":"")+v:v);
@@ -252,6 +264,12 @@ window.GarageScene = class extends Phaser.Scene {
       },installed?0x285f4b:(canBuy?0x243f53:0x493525),8);
       if(rowH>36)this.label((details||p.desc).slice(0,50),listLeft+listWidth/2,cy+rowH*.25,7,"#9bb1c5");
     });
+    if(!portrait&&Math.ceil(rows.length/visible)>1){
+      var pages=Math.ceil(rows.length/visible);
+      this.button(w*.57,h-64,42,21,"◀",()=>{this.partPage=Math.max(0,(this.partPage||0)-1);this.draw();},0x213b50,9);
+      this.label("PAGE "+((this.partPage||0)+1)+" / "+pages,w*.72,h-64,7,"#a8bfd2");
+      this.button(w*.88,h-64,42,21,"▶",()=>{this.partPage=Math.min(pages-1,(this.partPage||0)+1);this.draw();},0x213b50,9);
+    }
     if(styleOnly){
       var colors=["#e64b42","#f1eee2","#397acb","#b4e342","#20252f","#b4479b","#42a9c8","#f3b52f","#ffffff","#6d7d8b"];
       var colorY=h-62,sw= Math.min(26,(w-36)/colors.length);
