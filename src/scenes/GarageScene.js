@@ -160,7 +160,8 @@ window.GarageScene = class extends Phaser.Scene {
       var imageY=Math.max(142,h*.205),spriteKey="show-"+current.id+"-"+current.color+"-"+this.equippedIds(current).join("-");
       carSprite(this,current,spriteKey);
       this.add.ellipse(w/2,imageY+35,w*.69,13,0x000000,.45);
-      this.add.image(w/2,imageY,spriteKey).setDisplaySize(Math.min(w*.86,460),Math.min(w*.32,145));
+      var dealerSpriteWidth=Math.min(w*.86,460);
+      this.add.image(w/2,imageY,spriteKey).setDisplaySize(dealerSpriteWidth,dealerSpriteWidth*56/160);
       this.label(current.name,w/2,imageY+65,Math.min(13,Math.max(9,w/30)),"#ffffff",.5,.5);
       this.label(current.hp+" HP   "+current.weight+" LB   "+current.drive+"   "+current.redline.toLocaleString()+" RPM",w/2,imageY+85,9,"#70dbe8");
       this.label("SHOWROOM  /  "+this.continent,w/2,imageY+108,8,"#f4c15c");
@@ -218,11 +219,13 @@ window.GarageScene = class extends Phaser.Scene {
     var carY=portrait?111:128,key="shop-"+car.id+"-"+car.color+"-"+ids.join("-");
     carSprite(this,car,key);
     if(portrait){
-      this.add.image(w/2,carY,key).setDisplaySize(Math.min(w*.7,300),Math.min(h*.18,92));
+      var shopSpriteWidth=Math.min(w*.7,300);
+      this.add.image(w/2,carY,key).setDisplaySize(shopSpriteWidth,shopSpriteWidth*56/160);
       this.label(car.name,w/2,carY+49,Math.min(12,w/31),"#ffffff");
       this.label(Math.round(stats.hp)+" HP  /  "+Math.round(stats.weight)+" LB  /  "+stats.psi+" PSI",w/2,carY+67,9,"#67dce8");
     } else {
-      this.add.image(w*.22,carY,key).setDisplaySize(Math.min(w*.37,420),Math.min(h*.29,120));
+      var shopStageWidth=Math.min(w*.37,420);
+      this.add.image(w*.22,carY,key).setDisplaySize(shopStageWidth,shopStageWidth*56/160);
       this.label(car.name,w*.22,carY+66,11,"#ffffff");
       this.label(Math.round(stats.hp)+" HP   "+Math.round(stats.weight)+" LB   "+stats.psi+" PSI",w*.22,carY+83,9,"#67dce8");
     }
@@ -285,45 +288,61 @@ window.GarageScene = class extends Phaser.Scene {
     if(typeof tune.launch!=="number")tune.launch=3600;
     if(typeof tune.psi!=="number")tune.psi=base.psi;
     this.tuning[car.id]=tune;
-    var graphX=portrait?w*.08:w*.06,graphY=portrait?112:100;
-    var graphW=portrait?w*.84:w*.43,graphH=portrait?120:h*.48;
-    this.label("LIVE DYNO  /  "+car.name, w/2,85,portrait?10:12,"#f4c15c");
-    this.dynoGraph(graphX,graphY,graphW,graphH,base,tune);
-    var statLine="EST. "+Math.round(base.hp+(tune.psi-base.psi)*12)+" WHP   /   "+Math.round((base.hp*5252/6200))+" LB-FT";
-    this.label(statLine,graphX+graphW/2,graphY+graphH+12,8,"#70dbe8");
-    var controlsY=portrait?graphY+graphH+42:graphY+graphH+30;
-    this.label("FINAL DRIVE  "+tune.final.toFixed(2),w*.25,controlsY,9,"#ffffff");
-    this.button(w*.12,controlsY+24,54,25,"−",()=>{tune.final=Math.max(2,+(tune.final-.05).toFixed(2));this.save();this.draw();},0x213b50,12);
-    this.button(w*.36,controlsY+24,54,25,"+",()=>{tune.final=Math.min(6,+(tune.final+.05).toFixed(2));this.save();this.draw();},0x213b50,12);
-    this.label("LAUNCH  "+tune.launch+" RPM",w*.75,controlsY,9,"#ffffff");
-    this.button(w*.62,controlsY+24,54,25,"−",()=>{tune.launch=Math.max(1500,tune.launch-100);this.save();this.draw();},0x213b50,12);
-    this.button(w*.86,controlsY+24,54,25,"+",()=>{tune.launch=Math.min(base.redline,tune.launch+100);this.save();this.draw();},0x213b50,12);
-    var psiY=controlsY+58;
-    this.label("BOOST TARGET  "+tune.psi.toFixed(1)+" PSI",w*.5,psiY,9,"#70dbe8");
-    this.button(w*.32,psiY+23,58,24,"PSI −",()=>{tune.psi=Math.max(0,+(tune.psi-1).toFixed(1));this.save();this.draw();},0x213b50,9);
-    this.button(w*.68,psiY+23,58,24,"PSI +",()=>{tune.psi=Math.min(55,+(tune.psi+1).toFixed(1));this.save();this.draw();},0x213b50,9);
-    var gearTop=psiY+53,bottom=h-79,available=Math.max(45,bottom-gearTop),rowH=Math.max(20,Math.min(29,available/car.gears.length));
-    var perPage=portrait?car.gears.length:Math.max(3,Math.floor(available/rowH));
-    var pageCount=Math.max(1,Math.ceil(car.gears.length/perPage));
-    if(this.gearPage===undefined)this.gearPage=0;
-    this.gearPage=Math.min(this.gearPage,pageCount-1);
-    var start=this.gearPage*perPage,end=Math.min(car.gears.length,start+perPage);
-    for(var i=start;i<end;i++){
-      var yy=gearTop+rowH*(i-start+.5),value=tune.gears[i];
-      this.label("GEAR "+(i+1)+"   "+value.toFixed(2),w*.5,yy,8,"#dbe7f1");
-      this.button(w*.76,yy,30,rowH-2,"−",()=>{
-        tune.gears[i]=Math.max(.45,+(tune.gears[i]-.05).toFixed(2));this.save();this.draw();
-      },0x213b50,10);
-      this.button(w*.9,yy,30,rowH-2,"+",()=>{
-        tune.gears[i]=Math.min(5,+(tune.gears[i]+.05).toFixed(2));this.save();this.draw();
-      },0x213b50,10);
+    this.label("LIVE DYNO  /  "+car.name,w/2,85,portrait?10:12,"#f4c15c");
+    if(portrait) {
+      var gx=w*.08,gy=112,gw=w*.84,gh=120;
+      this.dynoGraph(gx,gy,gw,gh,base,tune);
+      this.label("EST. "+Math.round(base.hp+(tune.psi-base.psi)*12)+" WHP  /  "+Math.round(base.hp*5252/6200)+" LB-FT",w/2,gy+gh+12,8,"#70dbe8");
+      var cy=gy+gh+42;
+      this.label("FINAL DRIVE  "+tune.final.toFixed(2),w*.25,cy,9,"#ffffff");
+      this.button(w*.12,cy+24,54,25,"−",()=>{tune.final=Math.max(2,+(tune.final-.05).toFixed(2));this.save();this.draw();},0x213b50,12);
+      this.button(w*.36,cy+24,54,25,"+",()=>{tune.final=Math.min(6,+(tune.final+.05).toFixed(2));this.save();this.draw();},0x213b50,12);
+      this.label("LAUNCH  "+tune.launch+" RPM",w*.75,cy,9,"#ffffff");
+      this.button(w*.62,cy+24,54,25,"−",()=>{tune.launch=Math.max(1500,tune.launch-100);this.save();this.draw();},0x213b50,12);
+      this.button(w*.86,cy+24,54,25,"+",()=>{tune.launch=Math.min(base.redline,tune.launch+100);this.save();this.draw();},0x213b50,12);
+      var py=cy+58;
+      this.label("BOOST TARGET  "+tune.psi.toFixed(1)+" PSI",w*.5,py,9,"#70dbe8");
+      this.button(w*.32,py+23,58,24,"PSI −",()=>{tune.psi=Math.max(0,+(tune.psi-1).toFixed(1));this.save();this.draw();},0x213b50,9);
+      this.button(w*.68,py+23,58,24,"PSI +",()=>{tune.psi=Math.min(55,+(tune.psi+1).toFixed(1));this.save();this.draw();},0x213b50,9);
+      var gearTop=py+53,bottom=h-79,available=Math.max(45,bottom-gearTop);
+      var rowH=Math.max(20,Math.min(29,available/car.gears.length));
+      car.gears.forEach((v,i)=>{
+        var yy=gearTop+rowH*(i+.5);
+        this.label("GEAR "+(i+1)+"   "+tune.gears[i].toFixed(2),w*.5,yy,8,"#dbe7f1");
+        this.button(w*.76,yy,30,rowH-2,"−",()=>{tune.gears[i]=Math.max(.45,+(tune.gears[i]-.05).toFixed(2));this.save();this.draw();},0x213b50,10);
+        this.button(w*.9,yy,30,rowH-2,"+",()=>{tune.gears[i]=Math.min(5,+(tune.gears[i]+.05).toFixed(2));this.save();this.draw();},0x213b50,10);
+      });
+    } else {
+      var gx2=w*.045,gy2=105,gw2=w*.39,gh2=h*.42;
+      this.dynoGraph(gx2,gy2,gw2,gh2,base,tune);
+      this.label("EST. "+Math.round(base.hp+(tune.psi-base.psi)*12)+" WHP",gx2+gw2/2,gy2+gh2+12,8,"#70dbe8");
+      // Compact, two-column tune controls leave a separate area for ratio rows.
+      this.label("FINAL "+tune.final.toFixed(2),w*.56,111,9,"#ffffff");
+      this.button(w*.49,137,40,24,"−",()=>{tune.final=Math.max(2,+(tune.final-.05).toFixed(2));this.save();this.draw();},0x213b50,11);
+      this.button(w*.62,137,40,24,"+",()=>{tune.final=Math.min(6,+(tune.final+.05).toFixed(2));this.save();this.draw();},0x213b50,11);
+      this.label("LAUNCH "+tune.launch,w*.83,111,9,"#ffffff");
+      this.button(w*.76,137,40,24,"−",()=>{tune.launch=Math.max(1500,tune.launch-100);this.save();this.draw();},0x213b50,11);
+      this.button(w*.90,137,40,24,"+",()=>{tune.launch=Math.min(base.redline,tune.launch+100);this.save();this.draw();},0x213b50,11);
+      this.label("BOOST "+tune.psi.toFixed(1)+" PSI",w*.70,178,9,"#70dbe8");
+      this.button(w*.62,202,46,23,"PSI −",()=>{tune.psi=Math.max(0,+(tune.psi-1).toFixed(1));this.save();this.draw();},0x213b50,8);
+      this.button(w*.78,202,46,23,"PSI +",()=>{tune.psi=Math.min(55,+(tune.psi+1).toFixed(1));this.save();this.draw();},0x213b50,8);
+      var perPage=4,pageCount=Math.ceil(car.gears.length/perPage);
+      if(this.gearPage===undefined)this.gearPage=0;
+      this.gearPage=Math.min(this.gearPage,pageCount-1);
+      var begin=this.gearPage*perPage,finish=Math.min(car.gears.length,begin+perPage);
+      this.label("GEAR RATIOS  "+(this.gearPage+1)+"/"+pageCount,w*.72,230,8,"#f4c15c");
+      for(var j=begin;j<finish;j++){
+        var pos=j-begin,col=pos%2,row=Math.floor(pos/2),cx=w*(col===0?.57:.82),yy=255+row*34;
+        this.label("G"+(j+1)+"  "+tune.gears[j].toFixed(2),cx,yy,8,"#e6eef5");
+        this.button(cx-48,yy+13,26,22,"−",()=>{tune.gears[j]=Math.max(.45,+(tune.gears[j]-.05).toFixed(2));this.save();this.draw();},0x213b50,9);
+        this.button(cx+48,yy+13,26,22,"+",()=>{tune.gears[j]=Math.min(5,+(tune.gears[j]+.05).toFixed(2));this.save();this.draw();},0x213b50,9);
+      }
+      if(pageCount>1){
+        this.button(w*.49,230,30,20,"◀",()=>{this.gearPage=Math.max(0,this.gearPage-1);this.draw();},0x213b50,8);
+        this.button(w*.94,230,30,20,"▶",()=>{this.gearPage=Math.min(pageCount-1,this.gearPage+1);this.draw();},0x213b50,8);
+      }
     }
-    if(pageCount>1){
-      this.button(w*.12,gearTop+rowH*perPage/2,45,25,"◀",()=>{this.gearPage=Math.max(0,this.gearPage-1);this.draw();},0x213b50,10);
-      this.button(w*.88,gearTop+rowH*perPage/2,45,25,"▶",()=>{this.gearPage=Math.min(pageCount-1,this.gearPage+1);this.draw();},0x213b50,10);
-      this.label("GEAR PAGE "+(this.gearPage+1)+" / "+pageCount,w*.5,bottom-8,7,"#8ba6bd");
-    }
-    this.button(w*.5,h-35,Math.min(190,w-24),34,"SAVE TUNE  /  TEST DYNO",()=>{
+    this.button(w/2,h-35,Math.min(190,w-24),34,"SAVE TUNE  /  TEST DYNO",()=>{
       this.tuning[car.id]=tune;this.save();this.toast("DYNO RUN COMPLETE — TUNE SAVED");
     },0x28654f,9);
   }
