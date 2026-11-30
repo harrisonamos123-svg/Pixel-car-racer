@@ -8,3 +8,6 @@
 @media(orientation:portrait){#raceDash{height:126px}#screenUI{bottom:130px}}
 
 @media(orientation:portrait){#raceDash{display:block;height:176px;min-height:176px;grid-template-columns:none}#screenUI{bottom:180px}.tach{position:absolute;left:50%;bottom:58px;transform:translateX(-50%)}.dashLeft,.dashRight{position:absolute;bottom:7px;max-width:46%;gap:3px}.dashLeft{left:5px}.dashRight{right:5px;max-width:48%}.dashLeft button,.dashRight button{min-width:34px;min-height:42px;padding:5px 4px;font-size:9px}.dashRight .gas{min-width:45px;min-height:64px}#boostRead{max-width:62px;white-space:normal;font-size:8px}}
+
+/* The dashboard container is click-through so the Phaser canvas remains interactive; explicitly re-enable its controls. */
+#raceDash button{pointer-events:auto}
