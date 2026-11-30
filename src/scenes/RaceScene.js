@@ -25,7 +25,7 @@ makeCar(car,key){const can=document.createElement("canvas");can.width=320;can.he
 drawCars(){
 const w=this.W,h=this.H;const carW=Math.min(w*.48,320),carH=carW*.35;this.player=this.add.image(w*.28,this.roadY+this.roadH*.28,this.makeCar(this.car,"race-player")).setDisplaySize(carW,carH).setDepth(12);
 const rival=CARS[(CARS.indexOf(this.car)+5)%CARS.length];this.rival=this.add.image(w*.28,this.roadY+this.roadH*.72,this.makeCar(rival,"race-rival")).setDisplaySize(carW,carH).setFlipX(true).setDepth(12);
-this.smoke=this.add.graphics().setDepth(14);
+this.smoke=this.add.graphics().setDepth(14);this.wheelFx=this.add.graphics().setDepth(13);this.flameFx=this.add.graphics().setDepth(15);
 }
 drawHud(){
 const w=this.W,h=this.H,p=this.p;
@@ -50,10 +50,15 @@ addBtn("UP",w*.87,bottom-bh*.72,bw*.72,bh,"SHIFT\n+",0x29475b);
 addBtn("GAS",w*.9,bottom,bw,bh*1.25,"G A S",0x197b4b);
 this.input.on("pointerup",pointer=>this.releasePointer(pointer));this.input.on("pointerupoutside",pointer=>this.releasePointer(pointer));this.input.on("pointercancel",pointer=>this.releasePointer(pointer));this.input.on("gameout",()=>this.clearControls());
 }
-setControl(name,on){if(name==="GAS")this.gas=on;if(name==="CLUTCH")this.clutch=on;if(name==="NOS"&&on)this.nos=true;if(name==="UP"&&on)this.shift(1);if(name==="DOWN"&&on)this.shift(-1);}
+setControl(name,on){if(name==="GAS")this.gas=on;if(name==="CLUTCH")this.clutch=on;if(name==="NOS")this.nos=on;if(name==="UP"&&on)this.shift(1);if(name==="DOWN"&&on)this.shift(-1);}
 releasePointer(p){const name=this.pointerMap[p.id];if(name){this.setControl(name,false);delete this.pointerMap[p.id];}}
 clearControls(){this.gas=false;this.clutch=false;this.nos=false;this.pointerMap={};}
 bindKeys(){this.keys=this.input.keyboard.addKeys({gas:"SPACE",up:"UP",down:"DOWN",clutch:"SHIFT",nos:"N"});}
+drawWheelSpin(time){
+const w=Math.min(this.W*.48,320),h=w*.35;this.wheelFx.clear();this.flameFx.clear();
+[this.player,this.rival].forEach((car)=>{[38,125].forEach((wx)=>{const x=car.x+(wx-80)/160*w,y=car.y+(39-28)/56*h,r=w*.038;this.wheelFx.lineStyle(1.5,0xf1d8a0,1);for(let k=0;k<6;k++){const a=time*.018*(this.speed>0?Math.min(3,this.speed/35):.12)+k*Math.PI/3;this.wheelFx.lineBetween(x+Math.cos(a)*r*.2,y+Math.sin(a)*r*.2,x+Math.cos(a)*r*.83,y+Math.sin(a)*r*.83);}});});
+if((this.gas||this.nos)&&this.phase==="go"){const x=this.player.x-w*.47,y=this.player.y+h*.15;this.flameFx.fillStyle(this.nos?0x45caff:0xffa23a,1);this.flameFx.fillTriangle(x,y,x-w*.13,y-3,x-w*.1,y+4);this.flameFx.fillStyle(0xffe28b,.9);this.flameFx.fillTriangle(x-2,y,x-w*.08,y-1,x-w*.06,y+2);}
+}
 shift(dir){if(dir>0)this.gear=Math.min(9,Math.max(1,this.gear+1));else this.gear=Math.max(0,this.gear-1);this.rpm=Math.max(1600,this.rpm-850);this.audio.pop();this.cameras.main.shake(65,.0015);}
 update(time,delta){
 const dt=Math.min(.05,delta/1000);if(this.phase==="countdown"){this.elapsed+=dt;const amber= Math.floor(this.elapsed/.62);this.raceStatus.setText(amber<3?["AMBER  3","AMBER  2","AMBER  1"][amber]:"");if(amber<3)this.drawTree();else{this.phase="go";this.raceStatus.setText("GO!");this.drawTree();this.time.delayedCall(550,()=>this.raceStatus.setText(""));}}
@@ -67,7 +72,7 @@ if(this.distance>=this.raceLength){this.distance=this.raceLength;this.finish(tru
 this.audio.rpm(this.rpm,rpmMax);
 const progress=Math.min(1,this.distance/this.raceLength),rivalP=Math.min(1,this.rivalDistance/this.raceLength);
 this.player.x=this.W*(.28+progress*.47);this.rival.x=this.W*(.28+rivalP*.47);
-this.player.setAngle(Math.sin(time*.01)*Math.min(1,this.speed/150)*.4);this.rival.setAngle(0);
+this.player.setAngle(Math.sin(time*.01)*Math.min(1,this.speed/150)*.4);this.rival.setAngle(0);this.drawWheelSpin(time);
 this.needle.clear();const r=Math.min(this.p?this.W*.155:Math.min(this.H*.19,105),105),cx=this.W/2,cy=this.H-r-12,a=-Math.PI*.78+(this.rpm/rpmMax)*Math.PI*1.56;this.needle.lineStyle(3,0xf34e43,1);this.needle.lineBetween(cx,cy,cx+Math.cos(a)*r*.72,cy+Math.sin(a)*r*.72);
 this.gearText.setText(this.gear===0?"N":String(this.gear));this.rpmText.setText(String(Math.round(this.rpm)).padStart(4,"0"));this.mphText.setText(Math.round(this.speed)+" MPH");this.shiftLight.setFillStyle(this.rpm>rpmMax*.88?0xff3939:this.rpm>rpmMax*.72?0xffd64b:0x51e66c);
 this.mini.setText("BOOST  "+(this.nos?18:0)+" PSI\nTIRE  "+(this.clutch&&gas?"BURNING":"READY"));
