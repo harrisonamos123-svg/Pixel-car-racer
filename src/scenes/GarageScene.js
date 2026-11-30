@@ -128,7 +128,7 @@ window.GarageScene = class extends Phaser.Scene {
     var titleSize=portrait?12:16;
     this.label("NEON//QUARTER",12,21,titleSize,"#f3bd55",0,.5);
     this.label("$"+Math.round(this.cash).toLocaleString(),w*.58,21,portrait?10:12,"#f6d17a",.5,.5);
-    this.button(w-58,21,108,27,this.sandbox?"SANDBOX: ON":"SANDBOX OFF",()=>{
+    this.button(w-58,21,108,27,this.sandbox?"UNLOCK ALL: ON":"UNLOCK ALL: OFF",()=>{
       this.sandbox=!this.sandbox;
       this.save();this.draw();
     },this.sandbox?0x28634e:0x5a4327,portrait?8:9);
@@ -293,7 +293,7 @@ window.GarageScene = class extends Phaser.Scene {
       var old=PARTS.find((part)=>part.id===id);return !old||old.slot!==p.slot;
     });
     if(p.cost>0)this.cash-=p.cost;
-    if(p.id!=="stock"&&p.id!=="na")ids.push(p.id);
+    ids.push(p.id);
     this.equipped[car.id]=ids;
     this.save();this.toast(p.name+" INSTALLED");this.draw();
   }
