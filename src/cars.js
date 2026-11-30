@@ -13,7 +13,7 @@ var rows = [
 ["golf","VOLKSWAGEN GOLF R","EUROPE",315,3350,7000,"AWD",7,20,"#4caa91","hatch",0],
 ["m4","BMW M4 COMPETITION","EUROPE",503,3800,7200,"RWD",8,18,"#aab8c8","coupe",34000],
 ["gt3","PORSCHE 911 GT3 RS","EUROPE",518,3150,9000,"RWD",7,0,"#f0eee6","porsche",68000],
-["huracan","LAMBORGHINI HURACÁN PERFORMANTE","EUROPE",631,3050,8500,"AWD",7,0,"#b4e342","wedge",92000],
+["huracan","LAMBORGHINI HURACÁN PERFORMANTE V10","EUROPE",631,3050,8500,"AWD",7,0,"#b4e342","wedge",92000],
 ["488","FERRARI 488 PISTA","EUROPE",710,3050,8000,"RWD",7,22,"#d73536","exotic",110000],
 ["720s","MCLAREN 720S","EUROPE",710,3100,8500,"RWD",7,18,"#ef8736","wedge",120000],
 ["huayra","PAGANI HUAYRA ROADSTER V12","EUROPE",764,2820,8200,"RWD",7,18,"#42a9c8","huayra",180000],
@@ -125,6 +125,7 @@ window.carSprite = function (scene, car, key) {
   if (car.shape==="bugatti") {
     ctx.fillStyle="#101820";ctx.fillRect(150,33,5,6);ctx.strokeStyle="#d7e4ec";ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(149,36,2,4,0,0,Math.PI*2);ctx.stroke();
     ctx.fillStyle="#0c1520";ctx.fillRect(50,24,6,2);
+    ctx.strokeStyle="#b8d0df";ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(117,22);ctx.bezierCurveTo(132,18,140,23,138,29);ctx.bezierCurveTo(136,36,124,36,117,31);ctx.stroke();
   }
   if (car.shape==="porsche") {ctx.fillStyle="#131b24";ctx.fillRect(113,8,3,14);ctx.fillRect(110,7,15,2);ctx.fillRect(120,7,7,2);}
   if (car.shape==="huayra") {ctx.fillStyle="#202c36";ctx.fillRect(149,34,4,2);ctx.fillRect(149,37,4,2);ctx.fillRect(144,34,3,2);ctx.fillRect(144,37,3,2);}
@@ -134,6 +135,7 @@ window.carSprite = function (scene, car, key) {
   ctx.fillStyle="rgba(255,255,255,.45)";ctx.fillRect(18,29,20,1);ctx.fillRect(120,28,17,1);
   ctx.fillStyle="#111820";ctx.fillRect(140,40,10,2);ctx.fillStyle="#acbbc5";ctx.fillRect(146,41,5,2);
   if (car.visual&&car.visual.hoodpipes) {ctx.fillStyle="#b9c8d1";ctx.fillRect(44,22,3,7);ctx.fillRect(51,22,3,7);}
+  if (car.visual&&car.visual.rideHeight) {ctx.fillStyle="#080d14";ctx.fillRect(25,42,111,2);ctx.fillStyle="#526579";ctx.fillRect(55,43,62,1);}
   if (car.visual&&car.visual.rim==="drag") {ctx.fillStyle="#b9c5ce";ctx.fillRect(30,37,18,2);ctx.fillRect(112,37,18,2);}
   // Fine pixel shading and road-facing shadow.
   ctx.fillStyle="rgba(255,255,255,.22)";ctx.fillRect(18,28,121,1);ctx.fillRect(57,17,35,1);
