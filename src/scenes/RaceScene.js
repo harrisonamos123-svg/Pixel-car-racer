@@ -118,6 +118,10 @@ window.RaceScene = class extends Phaser.Scene {
       var tx=(k*83)%Math.max(1,w),ty=roadTop+10+(k*47)%(Math.max(1,h-roadTop-20));
       g.fillStyle(k%2?0x82909e:0x596a79,.18);g.fillRect(tx,ty,2+(k%4),1);
     }
+    // Water box / burnout pad before the staging beams.
+    g.fillStyle(0x173c55,.82);g.fillRoundedRect(w*.045,roadTop+h*.17,w*.22,Math.max(12,h*.025),3);
+    g.lineStyle(1,0x63b8d3,.65);g.strokeRect(w*.045,roadTop+h*.17,w*.22,Math.max(12,h*.025));
+    for(var wb=0;wb<8;wb++){g.lineStyle(1,0x9ac8d8,.25);g.lineBetween(w*.05+wb*w*.027,roadTop+h*.17,w*.07+wb*w*.027,roadTop+h*.195);}
     // Lane boundaries / staging stripe.
     g.fillStyle(0xf5f0d9,.8);
     g.fillRect(0,h*.83,w,2);g.fillStyle(0xf3c35c,.38);g.fillRect(0,h*.535,w,2);
@@ -150,6 +154,8 @@ window.RaceScene = class extends Phaser.Scene {
     this.rival.setPosition(startX-5,rivalY).setDisplaySize(carWidth*.88,carHeight*.88);
     this.status.setPosition(w*.72,this.roadTop+Math.max(12,h*.025));
     this.drawTree();
+    if(!this.burnoutLabel)this.burnoutLabel=this.add.text(0,0,"WATER BOX / LINE LOCK",{fontFamily:"monospace",fontSize:"7px",fontStyle:"bold",color:"#7dcce0"}).setOrigin(.5).setDepth(6);
+    this.burnoutLabel.setPosition(w*.155,this.roadTop+h*.182);
   }
   drawTree() {
     if(!this.treeG)return;
@@ -247,7 +253,7 @@ window.RaceScene = class extends Phaser.Scene {
       });
       bg.on("pointerup",pointer=>this.releaseControlPointer(pointer.id));
       bg.on("pointerupoutside",pointer=>this.releaseControlPointer(pointer.id));
-      bg.on("pointerout",pointer=>{if(pointer&&pointer.isDown)bg.setFillStyle(0x35617b);});
+      bg.on("pointerout",pointer=>{if(pointer&&pointer.isDown)bg.setFillStyle(0x35617b);else if(pointer)this.releaseControlPointer(pointer.id);});
       this.controls[name]=bg;this.controlObjects[name]=bg;
     });
     this.clutchButton=this.controls.CLUTCH;this.gasButton=this.controls.GAS;
@@ -283,7 +289,7 @@ window.RaceScene = class extends Phaser.Scene {
     if(dir>0){
       if(this.gear===0){this.gear=1;this.rpm=Math.max(this.rpm,Math.min(this.launchRPM,2600));return;}
       if(this.gear>=this.car.gears.length)return;
-      this.gear++;this.rpm=Math.max(1200,this.rpm*(.72-this.shiftBonus));this.audio.pop();if(this.boost>3&&this.mods.some((p)=>p.slot==="induction"))this.audio.bov(this.mods.some((p)=>p.id==="billet")?1.7:1);this.shiftFlash=10;
+      this.gear++;this.rpm=Math.max(1200,this.rpm*(.72-this.shiftBonus));this.audio.pop();if(this.cameras&&this.cameras.main)this.cameras.main.shake(75,.0018);if(this.boost>3&&this.mods.some((p)=>p.slot==="induction"))this.audio.bov(this.mods.some((p)=>p.id==="billet")?1.7:1);this.shiftFlash=10;
     } else {
       if(this.gear<=1)return;
       if(this.rpm<this.car.redline*.88){this.gear--;this.rpm*=1.23;this.audio.pop();this.shiftFlash=8;}
@@ -291,7 +297,7 @@ window.RaceScene = class extends Phaser.Scene {
   }
   activateNOS() {
     if(this.finished||this.nosShot<=0||this.nosFuel<=1||this.nosActive>0)return;
-    this.nosActive=1.65;this.audio.start();this.audio.chirp();
+    this.nosActive=1.65;this.audio.start();this.audio.chirp();if(this.cameras&&this.cameras.main)this.cameras.main.shake(120,.003);
   }
   update(time,delta) {
     var dt=Math.min(.05,delta/1000);
@@ -343,6 +349,7 @@ window.RaceScene = class extends Phaser.Scene {
       else if(this.tireTemp>=70)this.tireState="OPTIMAL GRIP";
       else this.tireState="COLD";
     }
+    if(this.cameras&&this.cameras.main&&this.phase==="go"){var zoom=1-Math.min(.055,this.speed/335*.055);this.cameras.main.setZoom(zoom);}
     if(this.cityParallax)this.cityParallax.x=-((this.elapsed*4+this.speed*.12)%18);
     if(this.roadParallax)this.roadParallax.x=-((this.distance*.42)%60);
     this.drawHud();this.drawWheels();
