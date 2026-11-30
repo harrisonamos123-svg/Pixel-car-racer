@@ -2,7 +2,7 @@ window.RaceAudio = class RaceAudio {
   constructor() {
     this.ctx=null;this.master=null;this.engineOsc=null;this.subOsc=null;
     this.filter=null;this.engineGain=null;this.subGain=null;this.enabled=false;
-    this.lastScreech=0;this.lastBov=0;this.engineFamily="inline";
+    this.lastScreech=0;this.lastBov=0;this.engineFamily="inline";this.muted=false;
   }
   start() {
     if (this.enabled) { if (this.ctx && this.ctx.state==="suspended") this.ctx.resume(); return; }
@@ -10,7 +10,7 @@ window.RaceAudio = class RaceAudio {
     if (!AudioContextClass) return;
     try {
       this.ctx=new AudioContextClass();
-      this.master=this.ctx.createGain();this.master.gain.value=.62;this.master.connect(this.ctx.destination);
+      this.master=this.ctx.createGain();this.master.gain.value=this.muted?0:.62;this.master.connect(this.ctx.destination);
       this.filter=this.ctx.createBiquadFilter();this.filter.type="lowpass";this.filter.frequency.value=480;this.filter.Q.value=1.4;
       this.engineGain=this.ctx.createGain();this.engineGain.gain.value=.0001;
       this.engineOsc=this.ctx.createOscillator();this.engineOsc.type="sawtooth";
@@ -22,6 +22,7 @@ window.RaceAudio = class RaceAudio {
       this.ctx.resume();
     } catch (e) { this.enabled=false; }
   }
+  setMuted(muted) {this.muted=!!muted;if(this.master&&this.ctx)this.master.gain.setTargetAtTime(this.muted?0:.62,this.ctx.currentTime,.03);}
   setEngineFamily(shape) {
     this.engineFamily=shape==="rotary"?"rotary":(["muscle","viper","dragster"].includes(shape)?"v8":(["wedge","porsche","huayra","bugatti","jesko","exotic","ev"].includes(shape)?"exotic":"inline"));
     if(this.engineOsc)this.engineOsc.type=this.engineFamily==="v8"?"triangle":this.engineFamily==="rotary"?"square":"sawtooth";
