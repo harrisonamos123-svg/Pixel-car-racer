@@ -257,7 +257,7 @@ window.RaceScene = class extends Phaser.Scene {
     if(dir>0){
       if(this.gear===0){if(this.clutch||this.phase==="staging"||this.phase==="countdown")this.gear=1;return;}
       if(this.gear>=this.car.gears.length)return;
-      if(this.rpm>this.car.redline*.48||this.phase!=="go"){this.gear++;this.rpm=Math.max(1100,this.rpm*(.68-this.shiftBonus));this.audio.pop();if(this.boost>3&&this.mods.some((p)=>p.slot==="induction"))this.audio.bov();this.shiftFlash=10;}
+      if(this.rpm>this.car.redline*.48||this.phase!=="go"){this.gear++;this.rpm=Math.max(1100,this.rpm*(.68-this.shiftBonus));this.audio.pop();if(this.boost>3&&this.mods.some((p)=>p.slot==="induction"))this.audio.bov(this.mods.some((p)=>p.id==="billet")?1.7:1);this.shiftFlash=10;}
     } else {
       if(this.gear<=1)return;
       if(this.rpm<this.car.redline*.88){this.gear--;this.rpm*=1.23;this.audio.pop();this.shiftFlash=8;}
@@ -317,7 +317,8 @@ window.RaceScene = class extends Phaser.Scene {
     if(this.nosActive>0||(gas&&this.mods.some((p)=>p.id==="hoodpipes")&&this.rpm>5000)){
       this.flameG.fillStyle(this.nosActive>0?0x38aaff:0xff6c28,.85);
       var back=this.player.x-this.player.displayWidth*.5+8;
-      this.flameG.fillTriangle(back,this.player.y+7,back-18,this.player.y+2,back-18,this.player.y+13);
+      var flameLength=this.nosActive>0?Math.min(36,18+this.nosShot*.045):27;
+      this.flameG.fillTriangle(back,this.player.y+7,back-flameLength,this.player.y+2,back-flameLength,this.player.y+13);
     }
     if(this.shiftFlash>0)this.shiftFlash--;
   }
