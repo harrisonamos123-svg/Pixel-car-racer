@@ -17,6 +17,8 @@ window.RaceScene = class extends Phaser.Scene {
         if(["wing","splitter","rim","intercooler","hoodpipes","rideHeight"].includes(k))this.car.visual[k]=p.mods[k];
         if(typeof this.car[k]==="number"&&typeof p.mods[k]==="number")this.car[k]+=p.mods[k];
       });
+      if(p.id==="intercooler")this.car.visual.intercooler=true;
+      if(p.id==="hoodpipes")this.car.visual.hoodpipes=true;
     });
     this.car.hp=Math.max(40,this.car.hp);
     this.car.weight=Math.max(900,this.car.weight);
