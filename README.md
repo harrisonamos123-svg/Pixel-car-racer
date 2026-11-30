@@ -1,31 +1,39 @@
 # NEON//QUARTER — Pixel Drag Racing
 
-A zero-build Phaser 3 drag racer for GitHub Pages. Phaser 3.80.1 is loaded from jsDelivr; the game uses plain scripts and localStorage.
+A zero-build, touch-friendly Phaser 3.80.1 quarter-mile drag racer designed for GitHub Pages. No npm install, bundler, or local asset downloads are required.
 
 ## Run
-Open `index.html` or enable GitHub Pages from the repository's `main` branch and `/ (root)`.
 
-## Garage
-- 26 cars across D / C / B / A / X dealership classes.
-- First five Class D cars are available at the start; purchase the rest with race winnings.
-- Sandbox toggle unlocks the complete roster for testing.
-- Parts Store includes engine swaps, forced induction, intake/exhaust, NOS, tires, clutch/transmission, suspension, and weight reduction.
-- Visual shop includes paint, rims, wings, splitters, intercooler and hood-exit pipes.
-- Dyno / Tune lets you adjust per-gear ratios, final drive, launch RPM and boost pressure, and plots estimated WHP / torque curves.
-- Cars, ownership, upgrades, equipped parts, paint and tune settings save automatically in localStorage.
+Enable GitHub Pages from the main branch and repository root, then open the published URL. The page loads Phaser first (with a sequential CDN fallback), then loads the game scripts in dependency order. Progress is saved to browser localStorage.
 
-## Race controls
-- Hold **Clutch** and **Gas** to stage/rev; release clutch on green.
-- **W / Up Arrow** = throttle; **S** = shift down; **Right Arrow** = shift up; **Space** = clutch.
-- On-screen touch controls include Clutch, Shift Down, Shift Up, NOS and Gas.
-- NOS provides a short power burst; launch before green and receive a false-start DQ.
+## Dealership
+
+- 28 cars across ASIA, EUROPE, and NORTH AMERICA.
+- Starter garage: Mazda Miata NA, Honda Civic EG6, Subaru WRX STI, Volkswagen Golf R, and Ford Focus RS.
+- The Sandbox toggle unlocks every car for testing.
+- Each listing includes price, horsepower, weight, drivetrain, redline, and gear count.
+
+## Parts and tuning
+
+- Engine swaps: stock, 2JZ-GTE, RB26, LSX, Coyote, F136 V8, 4-rotor rotary, and W16.
+- Forced induction, intake/intercooler/exhaust, four NOS kits, tires, clutch, dogbox, suspension, weight reduction, rims, splitter, and rear wing.
+- Paint swatches, individual gear ratios, final drive, launch RPM, boost target, and a live estimated dyno graph.
+- Equipment and tune settings are saved per car.
+
+## Racing
+
+- Responsive Phaser RESIZE layout for portrait and landscape screens.
+- 402-metre strip, rival progress marker, tachometer, shift lights, speed, boost, NOS charge, and touch controls for clutch, shifting, NOS, and throttle.
+- Hold the clutch, select first gear, stage the launch, then release on green. Manual upshifts and downshifts control the run.
+- Web Audio engine pitch, shift pops, turbo chirp, nitrous backfire, and tire screech; audio starts after a user gesture.
 
 ## Source layout
-- `src/cars.js` — 26-car data and procedural offscreen-canvas pixel sprites
-- `src/parts.js` — parts, engine swaps and visual catalog
-- `src/audio.js` — synthesized Web Audio engine and effects
-- `src/scenes/GarageScene.js` — dealership, parts store, visual shop, dyno and tuning
-- `src/scenes/RaceScene.js` — staging, race simulation, HUD, NOS and results
-- `src/main.js` — Phaser bootstrap
 
-No bundler, npm install, or local asset downloads are required. The dyno curve is a game estimate rather than a physical engine simulation; browser playtesting is recommended before publishing.
+- src/cars.js — continent roster and procedural 160×56 pixel car sprites
+- src/parts.js — upgrade catalogue and performance/visual modifiers
+- src/audio.js — synthesized engine and race effects
+- src/scenes/GarageScene.js — dealership, parts shop, customization, dyno and tuning
+- src/scenes/RaceScene.js — responsive drag strip, race HUD, controls and simulation
+- src/main.js — Phaser bootstrap
+
+The dyno graph and race calculations are game estimates, not a physical engine simulation. Browser testing on actual phones remains recommended before treating the game as fully production-verified.
