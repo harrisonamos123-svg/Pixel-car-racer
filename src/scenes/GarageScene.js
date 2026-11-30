@@ -130,7 +130,6 @@ window.GarageScene = class extends Phaser.Scene {
     this.label("$"+Math.round(this.cash).toLocaleString(),w*.58,21,portrait?10:12,"#f6d17a",.5,.5);
     this.button(w-58,21,108,27,this.sandbox?"SANDBOX: ON":"SANDBOX OFF",()=>{
       this.sandbox=!this.sandbox;
-      if(this.sandbox)this.owned=CARS.map((c)=>c.id);
       this.save();this.draw();
     },this.sandbox?0x28634e:0x5a4327,portrait?8:9);
     var tabs=[["dealer","DEALER"],["parts","PARTS"],["style","STYLE"],["dyno","DYNO"]];
