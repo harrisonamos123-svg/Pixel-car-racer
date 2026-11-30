@@ -28,7 +28,7 @@ const roster=[
 ["promod","PRO-MOD DRAGSTER","X",2500,2450,8500,"RWD",3,35,"#ed493b","dragster",.9]
 ];
 window.CARS=roster.map((r,i)=>({id:r[0],name:r[1],className:"CLASS "+r[2],tier:r[2],hp:r[3],weight:r[4],redline:r[5],drive:r[6],gears:(r[7]===2?[2.20,1]:r[7]===3?[2.10,1.35,1]:r[7]===5?[3.10,2.10,1.55,1.18,.90]:r[7]===6?[3.20,2.15,1.55,1.20,.95,.78]:r[7]===7?[3.10,2.15,1.60,1.25,1.02,.84,.70]:r[7]===8?[3.00,2.10,1.60,1.28,1.05,.88,.75,.64]:[3.00,2.20,1.70,1.35,1.12,.96,.84,.73,.63]).slice(0,r[7]),final:3.4,boost:r[8]?"Turbo":"Naturally Aspirated",psi:r[8],color:r[9],accent:"#f4c15c",shape:r[10],grip:r[11],price:i<5?0:([6500,9000,11000,13000,14500,16500,18500,21000,23500,26000,29000,33000,37000,42000,46000,52000,65000,72000,80000,88000,95000,120000][Math.min(i-5,21)])})); 
-window.carSprite=(scene,car,key)=>{
+window.carSprite=(scene,car,key)=>{\n if(scene.textures.exists(key))return key;
  const c=document.createElement("canvas");c.width=256;c.height=112;const x=c.getContext("2d");x.imageSmoothingEnabled=false;
  const px=(a,b,w,h,col)=>{x.fillStyle=col;x.fillRect(a,b,w,h)};
  const body=x.createLinearGradient(0,34,0,83);body.addColorStop(0,lighten(car.color,35));body.addColorStop(.45,car.color);body.addColorStop(1,darken(car.color,65));
