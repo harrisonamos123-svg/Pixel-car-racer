@@ -2,7 +2,7 @@ window.RaceAudio = class RaceAudio {
   constructor() {
     this.ctx=null;this.master=null;this.engineOsc=null;this.subOsc=null;
     this.filter=null;this.engineGain=null;this.subGain=null;this.enabled=false;
-    this.lastScreech=0;this.lastBov=0;
+    this.lastScreech=0;this.lastBov=0;this.engineFamily="inline";
   }
   start() {
     if (this.enabled) { if (this.ctx && this.ctx.state==="suspended") this.ctx.resume(); return; }
@@ -22,14 +22,21 @@ window.RaceAudio = class RaceAudio {
       this.ctx.resume();
     } catch (e) { this.enabled=false; }
   }
+  setEngineFamily(shape) {
+    this.engineFamily=shape==="rotary"?"rotary":(["muscle","viper","dragster"].includes(shape)?"v8":(["wedge","porsche","huayra","bugatti","jesko","exotic","ev"].includes(shape)?"exotic":"inline"));
+    if(this.engineOsc)this.engineOsc.type=this.engineFamily==="v8"?"triangle":this.engineFamily==="rotary"?"square":"sawtooth";
+    if(this.subOsc)this.subOsc.type=this.engineFamily==="v8"?"sine":"triangle";
+  }
   update(rpm,load,boost) {
     if (!this.enabled || !this.ctx) return;
-    var t=this.ctx.currentTime,ratio=Math.max(0,Math.min(1,(rpm-900)/8000));
-    this.engineOsc.frequency.setTargetAtTime(28+rpm/60*1.75,t,.035);
-    this.subOsc.frequency.setTargetAtTime(38+rpm/60*.85,t,.06);
-    this.filter.frequency.setTargetAtTime(260+rpm*.19+(boost||0)*13,t,.05);
+    var t=this.ctx.currentTime,ratio=Math.max(0,Math.min(1,(rpm-900)/10500));
+    var base=this.engineFamily==="v8"?18:this.engineFamily==="rotary"?42:this.engineFamily==="exotic"?34:28;
+    var mult=this.engineFamily==="v8"?1.22:this.engineFamily==="rotary"?2.35:this.engineFamily==="exotic"?1.95:1.75;
+    this.engineOsc.frequency.setTargetAtTime(base+rpm/60*mult,t,.035);
+    this.subOsc.frequency.setTargetAtTime((this.engineFamily==="v8"?24:38)+rpm/60*(this.engineFamily==="rotary"?1.15:.85),t,.06);
+    this.filter.frequency.setTargetAtTime((this.engineFamily==="v8"?190:260)+rpm*.19+(boost||0)*13,t,.05);
     this.engineGain.gain.setTargetAtTime(.025+ratio*.085+(load||0)*.035,t,.07);
-    this.subGain.gain.setTargetAtTime(.008+ratio*.025,t,.08);
+    this.subGain.gain.setTargetAtTime((this.engineFamily==="v8"?.025:.008)+ratio*.025,t,.08);
   }
   oneShot(type,start,end,duration,volume,wave) {
     if (!this.enabled || !this.ctx) return;
