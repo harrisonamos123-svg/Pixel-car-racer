@@ -72,9 +72,8 @@ window.RaceScene = class extends Phaser.Scene {
       ctx.fillStyle=grad;ctx.fillRect(0,0,20,20);this.textures.addCanvas("race-smoke",c);
     }
     if(!this.smokeEmitter){
-      var manager=this.add.particles(0,0,"race-smoke");
-      this.smokeEmitter=manager.createEmitter({on:false,frequency:-1,lifespan:650,speed:{min:18,max:55},angle:{min:215,max:285},scale:{start:.7,end:2.2},alpha:{start:.55,end:0},gravityY:-20});
-      manager.setDepth(15);
+      this.smokeEmitter=this.add.particles(0,0,"race-smoke",{frequency:-1,lifespan:650,speed:{min:18,max:55},angle:{min:215,max:285},scale:{start:.7,end:2.2},alpha:{start:.55,end:0},gravityY:-20});
+      this.smokeEmitter.setDepth(15);
     }
   }
   drawTrack() {
@@ -247,7 +246,7 @@ window.RaceScene = class extends Phaser.Scene {
       this.count++;this.drawTree();
       if(this.count>=4){
         this.phase="go";this.status.setText("GREEN — SEND IT!").setColor("#6ff2a4");
-        this.audio.start();
+        this.status.setColor("#6ff2a4");
       }
     }});
   }
@@ -256,7 +255,7 @@ window.RaceScene = class extends Phaser.Scene {
     if(dir>0){
       if(this.gear===0){if(this.clutch||this.phase==="staging"||this.phase==="countdown")this.gear=1;return;}
       if(this.gear>=this.car.gears.length)return;
-      if(this.rpm>this.car.redline*.48||this.phase!=="go"){this.gear++;this.rpm=Math.max(1100,this.rpm*(.68-this.shiftBonus));this.audio.pop();this.shiftFlash=10;}
+      if(this.rpm>this.car.redline*.48||this.phase!=="go"){this.gear++;this.rpm=Math.max(1100,this.rpm*(.68-this.shiftBonus));this.audio.pop();if(this.boost>3&&this.mods.some((p)=>p.slot==="induction"))this.audio.bov();this.shiftFlash=10;}
     } else {
       if(this.gear<=1)return;
       if(this.rpm<this.car.redline*.88){this.gear--;this.rpm*=1.23;this.audio.pop();this.shiftFlash=8;}
@@ -293,7 +292,7 @@ window.RaceScene = class extends Phaser.Scene {
           var accel=(power/this.car.weight)*31*grip;
           this.speed=Math.min(335,Math.max(0,this.speed+accel*dt-(this.speed/335)*.7*dt));
           this.distance+=this.speed/2.23694*dt;
-          if(spin>.04&&Math.random()<.22)this.emitSmoke();
+          if(spin>.04&&Math.random()<.22){this.emitSmoke();if(Math.random()<.08)this.audio.screech();}
         } else {
           this.rpm+=(900-this.rpm)*Math.min(1,dt*2.8);
           this.speed=Math.max(0,this.speed-dt*(gas?1.5:4.5));
