@@ -230,7 +230,7 @@ window.GarageScene = class extends Phaser.Scene {
     var carY=portrait?111:160,key="shop-"+car.id+"-"+car.color+"-"+ids.join("-");
     carSprite(this,car,key);
     if(portrait){
-      var shopSpriteWidth=Math.min(w*.7,300);
+      var shopSpriteWidth=Math.min(w*.58,280);
       this.add.image(w/2,carY,key).setDisplaySize(shopSpriteWidth,shopSpriteWidth*56/160);
       this.label(car.name,w/2,carY+49,Math.min(12,w/31),"#ffffff");
       this.label(Math.round(stats.hp)+" HP  /  "+Math.round(stats.weight)+" LB  /  "+stats.psi+" PSI",w/2,carY+67,9,"#67dce8");
@@ -240,7 +240,7 @@ window.GarageScene = class extends Phaser.Scene {
       this.label(car.name,w*.22,carY+66,11,"#ffffff");
       this.label(Math.round(stats.hp)+" HP   "+Math.round(stats.weight)+" LB   "+stats.psi+" PSI",w*.22,carY+83,9,"#67dce8");
     }
-    var catsY=portrait?190:89,cols=portrait?4:7,gap=4,margin=10,cw=(w-2*margin-gap*(cols-1))/cols;
+    var catsY=portrait?210:89,cols=portrait?4:7,gap=4,margin=10,cw=(w-2*margin-gap*(cols-1))/cols;
     categories.forEach((cat,i)=>{
       var row=Math.floor(i/cols),col=i%cols;
       this.button(margin+cw/2+col*(cw+gap),catsY+row*29,cw,25,categoryLabels[cat],()=>{
@@ -273,7 +273,7 @@ window.GarageScene = class extends Phaser.Scene {
     }
     if(styleOnly){
       var colors=["#e64b42","#f1eee2","#397acb","#b4e342","#20252f","#b4479b","#42a9c8","#f3b52f","#ffffff","#6d7d8b"];
-      var colorY=h-62,sw= Math.min(26,(w-36)/colors.length);
+      var colorY=h-68,sw= Math.min(26,(w-36)/colors.length);
       this.label("PAINT",20,colorY,8,"#f4c15c",0,.5);
       colors.forEach((color,i)=>{
         var box=this.add.rectangle(61+i*(sw+4),colorY,sw,22,Phaser.Display.Color.HexStringToColor(color).color).setStrokeStyle(1,0xdce8f0).setInteractive();
@@ -350,7 +350,7 @@ window.GarageScene = class extends Phaser.Scene {
       this.gearPage=Math.min(this.gearPage,pageCount-1);
       var begin=this.gearPage*perPage,finish=Math.min(car.gears.length,begin+perPage);
       this.label("GEAR RATIOS  "+(this.gearPage+1)+"/"+pageCount,w*.72,230,8,"#f4c15c");
-      for(var j=begin;j<finish;j++){
+      for(let j=begin;j<finish;j++){
         var pos=j-begin,col=pos%2,row=Math.floor(pos/2),cx=w*(col===0?.57:.82),yy=255+row*34;
         this.label("G"+(j+1)+"  "+tune.gears[j].toFixed(2),cx,yy,8,"#e6eef5");
         this.button(cx-48,yy+10,26,18,"−",()=>{tune.gears[j]=Math.max(.45,+(tune.gears[j]-.05).toFixed(2));this.save();this.draw();},0x213b50,9);
