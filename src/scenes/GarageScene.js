@@ -1,6 +1,7 @@
 window.GarageScene=class extends Phaser.Scene{
 constructor(){super("Garage");}
 create(){
+const boot=document.getElementById("boot");if(boot)boot.remove();
 this.idx=Number(localStorage.getItem("pcr-car")||0)%CARS.length;this.cash=Number(localStorage.getItem("pcr-cash")||12000);this.sandbox=localStorage.getItem("pcr-sandbox")==="1";this.soundOff=localStorage.getItem("pcr-muted")==="1";this.draw();
 this.scale.on("resize",()=>this.draw());
 }
