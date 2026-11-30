@@ -220,8 +220,32 @@ window.GarageScene = class extends Phaser.Scene {
         this.cash-=current.price;this.owned.push(current.id);this.save();this.draw();return;
       }
       this.save();
-      this.scene.start("Race",{carIndex:this.idx,cash:this.cash,equipped:this.equipped,tuning:this.tuning,paints:this.paints});
+      this.showRaceModes();
     },active?0x28654f:0x805525,10);
+  }
+  showRaceModes() {
+    if(this.modeLayer)this.modeLayer.destroy(true);
+    var w=this.scale.width,h=this.scale.height,cx=w/2,cy=h/2;
+    this.modeLayer=this.add.container().setDepth(150);
+    var shade=this.add.rectangle(cx,cy,w,h,0x03070d,.86);
+    var panelW=Math.min(w-24,430),panelH=Math.min(h-36,300);
+    var panel=this.add.rectangle(cx,cy,panelW,panelH,0x122338,.99).setStrokeStyle(2,0x53d5e3);
+    var title=this.add.text(cx,cy-panelH*.34,"SELECT DRAG DISTANCE",{fontFamily:"monospace",fontSize:"15px",fontStyle:"bold",color:"#f4c15c"}).setOrigin(.5);
+    var sub=this.add.text(cx,cy-panelH*.21,"CHOOSE YOUR QUICK-RACE FORMAT",{fontFamily:"monospace",fontSize:"8px",color:"#9fb7c9"}).setOrigin(.5);
+    this.modeLayer.add([shade,panel,title,sub]);
+    var options=[{label:"1/4 MILE  •  402 METRES",distance:402,mode:"QUARTER"},{label:"1/2 MILE  •  804 METRES",distance:804,mode:"HALF"}];
+    options.forEach((option,i)=>{
+      var y=cy-8+i*58;
+      var rect=this.add.rectangle(cx,y,Math.min(panelW-38,310),43,0x25465e).setStrokeStyle(1,0x6bcbd9).setInteractive();
+      var text=this.add.text(cx,y,option.label,{fontFamily:"monospace",fontSize:"10px",fontStyle:"bold",color:"#ffffff"}).setOrigin(.5);
+      this.modeLayer.add([rect,text]);
+      rect.on("pointerdown",()=>{
+        this.modeLayer.destroy(true);this.scene.start("Race",{carIndex:this.idx,cash:this.cash,equipped:this.equipped,tuning:this.tuning,paints:this.paints,distance:option.distance,mode:option.mode});
+      });
+    });
+    var cancel=this.add.rectangle(cx,cy+panelH*.36,110,28,0x303d4a).setInteractive();
+    var cancelText=this.add.text(cx,cy+panelH*.36,"CANCEL",{fontFamily:"monospace",fontSize:"9px",fontStyle:"bold",color:"#ffffff"}).setOrigin(.5);
+    this.modeLayer.add([cancel,cancelText]);cancel.on("pointerdown",()=>this.modeLayer.destroy(true));
   }
   drawParts(w,h,portrait,styleOnly) {
     var car=this.current(),stats=this.stats(car),ids=this.equippedIds(car);
