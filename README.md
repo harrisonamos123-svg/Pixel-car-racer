@@ -37,3 +37,16 @@ Enable GitHub Pages from the main branch and repository root, then open the publ
 - src/main.js — Phaser bootstrap
 
 The dyno graph and race calculations are game estimates, not a physical engine simulation. Browser testing on actual phones remains recommended before treating the game as fully production-verified.
+
+
+## Latest mobile race update
+
+- Compact race HUD (68 px header panel) with an always-visible Garage return control.
+- Multi-touch GAS / clutch / NOS / shift controls with pointer-up, pointer-up-outside, pointer-cancel and lost-capture cleanup.
+- Clutch is optional for normal launches; holding GAS through the tree launches automatically in first gear. Clutch + GAS in staging acts as line-lock burnout and heats the tires.
+- 1/4-mile (402 m) and 1/2-mile (804 m) quick-race distance selection.
+- Per-gear speed limits make manual upshifts meaningful; rival launch and progress are simulated alongside the player.
+- Personal best quarter-mile and half-mile ETs and top speed are saved locally.
+- Distinct inline/rotary/V8/exotic Web Audio engine families and a persistent sound toggle.
+
+Tournament elimination, Wangan traffic cruising, crate rewards, and the full livery catalogue are not yet implemented.
