@@ -334,8 +334,8 @@ window.GarageScene = class extends Phaser.Scene {
       for(var j=begin;j<finish;j++){
         var pos=j-begin,col=pos%2,row=Math.floor(pos/2),cx=w*(col===0?.57:.82),yy=255+row*34;
         this.label("G"+(j+1)+"  "+tune.gears[j].toFixed(2),cx,yy,8,"#e6eef5");
-        this.button(cx-48,yy+13,26,22,"−",()=>{tune.gears[j]=Math.max(.45,+(tune.gears[j]-.05).toFixed(2));this.save();this.draw();},0x213b50,9);
-        this.button(cx+48,yy+13,26,22,"+",()=>{tune.gears[j]=Math.min(5,+(tune.gears[j]+.05).toFixed(2));this.save();this.draw();},0x213b50,9);
+        this.button(cx-48,yy+10,26,18,"−",()=>{tune.gears[j]=Math.max(.45,+(tune.gears[j]-.05).toFixed(2));this.save();this.draw();},0x213b50,9);
+        this.button(cx+48,yy+10,26,18,"+",()=>{tune.gears[j]=Math.min(5,+(tune.gears[j]+.05).toFixed(2));this.save();this.draw();},0x213b50,9);
       }
       if(pageCount>1){
         this.button(w*.49,230,30,20,"◀",()=>{this.gearPage=Math.max(0,this.gearPage-1);this.draw();},0x213b50,8);
