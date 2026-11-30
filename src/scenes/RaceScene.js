@@ -289,7 +289,7 @@ window.RaceScene = class extends Phaser.Scene {
           var targetRPM=Math.min(this.car.redline*1.06,1050+this.speed*ratio*14);
           this.rpm+=(targetRPM-this.rpm)*Math.min(1,dt*4.5);
           var power=this.car.hp*(this.nosActive>0?1+this.nosShot/Math.max(180,this.car.hp):1);
-          var spin=this.speed<35&&this.car.drive==="RWD"?Math.max(0,(power/650-1)*.18):0;
+          var spin=this.speed<35&&this.car.drive==="RWD"?Math.max(0,(power/500-.72)*.30):0;
           var grip=Math.max(.42,this.car.grip+(this.mods.reduce((n,p)=>n+(p.mods.grip||0),0))-spin);
           var accel=(power/this.car.weight)*31*grip;
           this.speed=Math.min(335,Math.max(0,this.speed+accel*dt-(this.speed/335)*.7*dt));
@@ -305,15 +305,16 @@ window.RaceScene = class extends Phaser.Scene {
         this.rivalDistance=Math.min(402,this.elapsed*(this.car.hp>800?22:20));
         this.audio.update(this.rpm,gas?1:.18,this.boost);
         if(this.nosActive>0&&Math.random()<.15)this.audio.backfire(true);
-        if(this.distance>0)this.player.x=Math.min(this.scale.width*.56,this.scale.width*(this.isPortrait?.47:.42)+this.distance*.045);
+        if(this.distance>0){var progress=Math.min(1,this.distance/402);this.player.x=this.scale.width*(this.isPortrait?.47:.42)+progress*this.scale.width*.12;this.rival.x=this.scale.width*(this.isPortrait?.47:.42)+Math.min(1,this.rivalDistance/402)*this.scale.width*.10;}
         if(this.distance>=402)this.finish(false);
       } else if(this.phase==="staging"&&gas&&!clutch){
         this.rpm=Math.min(this.car.redline,this.rpm+dt*2600);
+        if(this.gear>0&&Math.random()<.18)this.emitSmoke();
       }
     }
     this.drawHud();this.drawWheels();
     this.flameG.clear();
-    if(this.nosActive>0||this.mods.some((p)=>p.id==="hoodpipes")){
+    if(this.nosActive>0||(gas&&this.mods.some((p)=>p.id==="hoodpipes")&&this.rpm>5000)){
       this.flameG.fillStyle(this.nosActive>0?0x38aaff:0xff6c28,.85);
       var back=this.player.x-this.player.displayWidth*.5+8;
       this.flameG.fillTriangle(back,this.player.y+7,back-18,this.player.y+2,back-18,this.player.y+13);
