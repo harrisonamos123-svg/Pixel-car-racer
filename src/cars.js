@@ -36,8 +36,9 @@ function gears(count) {
   return values.slice(0,count);
 }
 window.CARS = rows.map(function (r, index) {
+  var shape=r[10],wheels=shape==="dragster"?{front:30,rear:126,y:40,radius:12}:{front:39,rear:121,y:40,radius:12};
   return {id:r[0],name:r[1],continent:r[2],hp:r[3],weight:r[4],redline:r[5],drive:r[6],
-    gears:gears(r[7]),final:3.42,psi:r[8],color:r[9],shape:r[10],price:r[11],
+    gears:gears(r[7]),final:3.42,psi:r[8],color:r[9],shape:shape,price:r[11],wheels:wheels,
     grip:r[6]==="AWD"?.94:r[6]==="FWD"?.84:.87,accent:"#f4c15c",stockBoost:r[8]};
 });
 window.CAR_STARTERS = ["miata","eg6","wrx","golf","focus"];
@@ -86,8 +87,9 @@ window.carSprite = function (scene, car, key) {
   ctx.imageSmoothingEnabled=false;
   var body=car.color||"#d84c43";
   var high=colorShift(body,45),shadow=colorShift(body,-58),deep=colorShift(body,-88);
-  wheel(ctx,39,40,car.visual&&car.visual.rim);
-  wheel(ctx,121,40,car.visual&&car.visual.rim);
+  var ws=car.wheels||{front:39,rear:121,y:40};
+  wheel(ctx,ws.front,ws.y,car.visual&&car.visual.rim);
+  wheel(ctx,ws.rear,ws.y,car.visual&&car.visual.rim);
   var bodyGradient=ctx.createLinearGradient(0,12,0,43);
   bodyGradient.addColorStop(0,high);bodyGradient.addColorStop(.3,body);bodyGradient.addColorStop(.78,shadow);bodyGradient.addColorStop(1,deep);
   var roofY=car.shape==="hatch"?8:car.shape==="muscle"?12:car.shape==="dragster"?4:car.shape==="wedge"||car.shape==="jesko"||car.shape==="ev"?11:car.shape==="roadster"?17:10;
