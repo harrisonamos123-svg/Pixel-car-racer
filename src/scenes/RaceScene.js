@@ -113,6 +113,20 @@ window.RaceScene = class extends Phaser.Scene {
     g.fillRect(0,h*.83,w,2);g.fillStyle(0xf3c35c,.38);g.fillRect(0,h*.535,w,2);
     for(var n=0;n<12;n++){g.fillStyle(0xf2d9a5,.8);g.fillRect(n*w/12,roadTop+h*.32,Math.max(12,w/38),2);}
     this.roadTop=roadTop;
+    if(!this.cityParallax)this.cityParallax=this.add.graphics().setDepth(1);
+    this.cityParallax.clear();
+    for(var ci=0;ci<30;ci++){
+      var px=(ci*w/30),py=roadTop-14-((ci*19)%Math.max(20,h*.17));
+      this.cityParallax.fillStyle(ci%3===0?0x72d8e8:0xf2c16b,.18+.08*(ci%4));
+      this.cityParallax.fillRect(px,py,3+(ci%3),1);
+    }
+    if(!this.roadParallax)this.roadParallax=this.add.graphics().setDepth(4);
+    this.roadParallax.clear();
+    for(var ri=0;ri<24;ri++){
+      this.roadParallax.fillStyle(0xb3c3d0,.13);
+      this.roadParallax.fillRect(ri*(w/24),roadTop+h*.23,12,1);
+    }
+    this.cityParallax.x=0;this.roadParallax.x=0;
   }
   layoutTrack() {
     var w=this.scale.width,h=this.scale.height,portrait=h>=w;
@@ -312,6 +326,8 @@ window.RaceScene = class extends Phaser.Scene {
         if(this.gear>0&&Math.random()<.18)this.emitSmoke();
       }
     }
+    if(this.cityParallax)this.cityParallax.x=-((this.elapsed*4+this.speed*.12)%18);
+    if(this.roadParallax)this.roadParallax.x=-((this.distance*.42)%60);
     this.drawHud();this.drawWheels();
     this.flameG.clear();
     if(this.nosActive>0||(gas&&this.mods.some((p)=>p.id==="hoodpipes")&&this.rpm>5000)){
