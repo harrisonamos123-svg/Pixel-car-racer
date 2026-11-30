@@ -191,6 +191,8 @@ window.GarageScene = class extends Phaser.Scene {
       this.label(current.hp+" HP   "+current.weight+" LB",stageX,stageY+94,10,"#70dbe8");
       this.label(current.drive+"   "+current.redline.toLocaleString()+" RPM   "+current.gears.length+" GEARS",stageX,stageY+111,9,"#f4c15c");
       this.label(this.continent+"  /  SHOWROOM",stageX,stageY+132,8,"#a8c2d5");
+      var qBest=Number(localStorage.getItem("prc-best-402")||0),hBest=Number(localStorage.getItem("prc-best-804")||0),topBest=Number(localStorage.getItem("prc-top-speed")||0);
+      this.label("PB  1/4 "+(qBest?qBest.toFixed(2)+"s":"--")+"  1/2 "+(hBest?hBest.toFixed(2)+"s":"--")+"  TOP "+(topBest||0)+" MPH",stageX,stageY+151,7,"#7ddce8");
       var top=112,rightX=w*.57,rightW=w*.42,available=Math.max(50,h-190);
       var perPage=Math.max(1,Math.floor(available/28)),rowH=available/perPage;
       var pageCount=Math.ceil(list.length/perPage);
