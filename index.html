@@ -3,95 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#080d18">
-<meta name="description" content="NEON//QUARTER pixel-art quarter-mile drag racing">
-<title>NEON//QUARTER — Pixel Drag Racing</title>
-<link rel="stylesheet" href="./style.css?v=20261130-r3">
+<meta name="theme-color" content="#080c15">
+<title>PIXEL STREET — Drag Racing</title>
+<link rel="stylesheet" href="./style.css?v=2">
 </head>
 <body>
-<main id="game-shell">
-  <div id="game" aria-label="NEON Quarter drag racing game"></div>
-  <section id="boot-screen">
-    <div class="boot-mark">N//Q</div>
-    <div class="boot-title">NEON<span>//</span>QUARTER</div>
-    <div class="boot-copy" id="boot-copy">LOADING GARAGE SYSTEMS...</div>
-    <div class="boot-track"><i></i></div>
-  </section>
-  <section id="game-error" role="alert" aria-live="assertive">
-    <h1>GAME STARTUP ERROR</h1>
-    <p id="game-error-detail">The game could not start.</p>
-    <p>Check your connection and open this page in Chrome. Send this error text if it continues.</p>
-    <button id="reload-game" type="button">RELOAD GAME</button>
-  </section>
-</main>
-<script>
-(function () {
-  "use strict";
-  var boot = document.getElementById("boot-screen");
-  var copy = document.getElementById("boot-copy");
-  var panel = document.getElementById("game-error");
-  var detail = document.getElementById("game-error-detail");
-  function fail(message) {
-    detail.textContent = String(message || "Unknown startup error");
-    panel.style.display = "grid";
-    boot.style.display = "none";
-  }
-  function loadScript(src) {
-    return new Promise(function (resolve, reject) {
-      var script = document.createElement("script");
-      script.src = src;
-      script.async = true;
-      script.onload = function () { resolve(src); };
-      script.onerror = function () { reject(new Error("Could not load " + src)); };
-      document.body.appendChild(script);
-    });
-  }
-  function loadPhaser() {
-    copy.textContent = "LOADING PHASER ENGINE...";
-    return loadScript("https://cdn.jsdelivr.net/npm/phaser@3.80.1/dist/phaser.min.js")
-      .catch(function () {
-        copy.textContent = "TRYING BACKUP ENGINE SOURCE...";
-        return loadScript("https://unpkg.com/phaser@3.80.1/dist/phaser.min.js");
-      });
-  }
-  window.addEventListener("error", function (event) {
-    if (event && event.message) fail(event.message + (event.filename ? "\n" + event.filename + ":" + event.lineno : ""));
-  });
-  window.addEventListener("unhandledrejection", function (event) {
-    fail(event.reason && event.reason.message ? event.reason.message : event.reason);
-  });
-  document.getElementById("reload-game").addEventListener("click", function () {
-    window.location.reload();
-  });
-  loadPhaser()
-    .then(function () {
-      copy.textContent = "LOADING CARS AND PARTS...";
-      return loadScript("./src/cars.js?v=20261130-r3");
-    })
-    .then(function () {
-      copy.textContent = "LOADING UPGRADE SYSTEMS...";
-      return loadScript("./src/parts.js?v=20261130-r3");
-    })
-    .then(function () { return loadScript("./src/audio.js?v=20261130-r3"); })
-    .then(function () { return loadScript("./src/scenes/GarageScene.js?v=20261130-r3"); })
-    .then(function () { return loadScript("./src/scenes/RaceScene.js?v=20261130-r3"); })
-    .then(function () {
-      copy.textContent = "STARTING THE GAME...";
-      return loadScript("./src/main.js?v=20261130-r3");
-    })
-    .then(function () {
-      window.setTimeout(function () {
-        if (window.game && document.querySelector("#game canvas")) {
-          boot.style.display = "none";
-        } else {
-          fail("The Phaser library loaded, but the game did not create a canvas. Check the startup scripts.");
-        }
-      }, 1800);
-    })
-    .catch(function (error) {
-      fail(error && error.message ? error.message : error);
-    });
-})();
-</script>
+<div id="game" aria-label="Pixel Street drag racing game"></div>
+<div id="boot"><div class="logo">PIXEL<span> STREET</span></div><p>LOADING THE GARAGE...</p></div>
+<script src="https://cdn.jsdelivr.net/npm/phaser@3.80.1/dist/phaser.min.js?v=2"></script>
+<script src="./src/cars.js?v=2"></script>
+<script src="./src/parts.js?v=2"></script>
+<script src="./src/audio.js?v=2"></script>
+<script src="./src/scenes/GarageScene.js?v=2"></script>
+<script src="./src/scenes/RaceScene.js?v=2"></script>
+<script src="./src/main.js?v=2"></script>
 </body>
 </html>
