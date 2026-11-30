@@ -37,7 +37,7 @@ window.RaceScene = class extends Phaser.Scene {
     this.phase="staging";this.count=0;this.falseStart=false;this.finished=false;
     this.gas=false;this.clutch=false;this.boost=0;this.elapsed=0;this.shiftFlash=0;this.wheelAngle=0;
     this.tireTemp=20;this.tireState="COLD";this.lineLock=false;this._heldControls={};this._pointerControl={};
-    this.audio=new RaceAudio();this.audio.setEngineFamily(this.car.shape);
+    this.audio=new RaceAudio();this.audio.setEngineFamily(this.car.shape);this.muted=localStorage.getItem("prc-muted")==="1";this.audio.setMuted(this.muted);
   }
   readLocal(key,fallback) {
     try {var raw=localStorage.getItem(key);return raw===null?fallback:JSON.parse(raw);}
@@ -418,6 +418,8 @@ window.RaceScene = class extends Phaser.Scene {
       "\nTRAP SPEED       "+Math.round(this.speed)+" MPH"+
       "\nPRIZE MONEY     $"+prize.toLocaleString()+
       "\nCASH BALANCE   $"+this.cash.toLocaleString();
+    var best=Number(localStorage.getItem("prc-best-"+this.raceDistance)||0);
+    data+="\\nPERSONAL BEST   "+(best?best.toFixed(2)+"s":"--");
     var stats=this.add.text(cx,cy,data,{fontFamily:"monospace",fontSize:p?"11px":"14px",color:"#eaf3fc",align:"center",lineSpacing:12}).setOrigin(.5);
     this.resultLayer.add([shade,panel,title,stats]);
     var btnY=cy+panelH*.32,bw=Math.min(132,(panelW-24)/2);
