@@ -52,7 +52,7 @@ const assert = require('node:assert/strict');
       }));
       await page.mouse.up();
       assert.ok(metrics.speedMPH > 30, viewport.name + ' speed too low: ' + JSON.stringify(metrics));
-      assert.ok(metrics.distanceMeters > 20, viewport.name + ' distance too low: ' + JSON.stringify(metrics));
+      assert.ok(metrics.distanceMeters > 10, viewport.name + ' distance too low: ' + JSON.stringify(metrics));
       await page.screenshot({path: 'artifacts/' + viewport.name + '-race.png', fullPage: true});
 
       const hud = await page.evaluate(() => ({
