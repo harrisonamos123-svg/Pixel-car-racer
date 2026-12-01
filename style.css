@@ -140,3 +140,8 @@ button{font-family:"Courier New",monospace;border-radius:2px;text-transform:uppe
 #boostRead .miniBar b{display:block;height:100%;background:linear-gradient(90deg,#29d6ee,#a4f5a2);box-shadow:0 0 5px #39dff2}
 #boostRead .tempBar b{background:linear-gradient(90deg,#4be38b,#e9d14d,#f14d3d)}
 @media(max-width:600px){#boostRead{min-width:48px!important;max-width:55px;font-size:7px!important}}
+
+@media(orientation:portrait){
+ #raceDash .gaugeCluster .gauge{position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;transform:none!important}
+ #raceDash .gaugeCluster .tach{position:relative!important;left:auto!important;top:auto!important;bottom:auto!important;transform:none!important}
+}
