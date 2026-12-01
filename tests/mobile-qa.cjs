@@ -1,0 +1,92 @@
+const { chromium } = require('playwright');
+const assert = require('node:assert/strict');
+
+(async () => {
+  const browser = await chromium.launch({headless: true, args: ['--no-sandbox']});
+  const failures = [];
+  const summaries = [];
+  try {
+    for (const viewport of [
+      {width: 844, height: 390, name: 'landscape'},
+      {width: 390, height: 844, name: 'portrait'}
+    ]) {
+      const page = await browser.newPage({
+        viewport: {width: viewport.width, height: viewport.height},
+        deviceScaleFactor: 1,
+        isMobile: viewport.name === 'portrait',
+        hasTouch: true
+      });
+      page.on('pageerror', e => failures.push(viewport.name + ' pageerror: ' + e.message));
+      page.on('console', m => { if (m.type() === 'error') failures.push(viewport.name + ' console: ' + m.text()); });
+      page.on('response', r => { if (r.status() === 404) failures.push(viewport.name + ' 404: ' + r.url()); });
+
+      await page.goto('http://127.0.0.1:4173/?qa=5', {waitUntil: 'networkidle'});
+      await page.waitForSelector('.build');
+      assert.match(await page.locator('.build').innerText(), /BUILD v4\\.0/);
+      await page.screenshot({path: 'artifacts/' + viewport.name + '-garage.png', fullPage: true});
+
+      await page.locator('[data-tab="DEALERSHIP"]').click();
+      await page.locator('[data-cont="EUROPE"]').click();
+      await page.waitForTimeout(100);
+      await page.screenshot({path: 'artifacts/' + viewport.name + '-dealership.png', fullPage: true});
+
+      await page.locator('[data-tab="PARTS SHOP"]').click();
+      await page.waitForTimeout(100);
+      await page.screenshot({path: 'artifacts/' + viewport.name + '-parts.png', fullPage: true});
+
+      await page.locator('[data-tab="RACE"]').click();
+      await page.locator('#qtr').click();
+      await page.waitForFunction(() => !!window.raceScene && window.raceScene.scene.isActive());
+      await page.locator('#upBtn').click();
+      assert.equal(await page.evaluate(() => window.raceScene.gear), 1, 'SHIFT + did not engage first gear');
+
+      const gas = page.locator('[data-control="gas"]');
+      await gas.hover();
+      await page.mouse.down();
+      await page.waitForTimeout(3000);
+      const metrics = await page.evaluate(() => ({
+        speedMPH: Number(window.raceScene.speed.toFixed(2)),
+        distanceMeters: Number(window.raceScene.distance.toFixed(2)),
+        gear: window.raceScene.gear,
+        rpm: Math.round(window.raceScene.rpm)
+      }));
+      await page.mouse.up();
+      assert.ok(metrics.speedMPH > 30, viewport.name + ' speed too low: ' + JSON.stringify(metrics));
+      assert.ok(metrics.distanceMeters > 20, viewport.name + ' distance too low: ' + JSON.stringify(metrics));
+      await page.screenshot({path: 'artifacts/' + viewport.name + '-race.png', fullPage: true});
+
+      const hud = await page.evaluate(() => ({
+        top: document.querySelector('#topbar').getBoundingClientRect().height,
+        dash: document.querySelector('#raceDash').getBoundingClientRect().height,
+        controls: [...document.querySelectorAll('#raceDash button')].map(e => ({
+          text: e.innerText,
+          r: e.getBoundingClientRect().toJSON()
+        })),
+        cars: [...document.querySelectorAll('#stage canvas')].map(e => e.getBoundingClientRect().toJSON())
+      }));
+      assert.ok(hud.top <= 44.5, 'top HUD too tall: ' + hud.top);
+      assert.ok(hud.dash <= 200, 'bottom dashboard too tall: ' + hud.dash);
+      for (let i = 0; i < hud.controls.length; i++) {
+        for (let j = i + 1; j < hud.controls.length; j++) {
+          const a = hud.controls[i].r, b = hud.controls[j].r;
+          assert.ok(a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top,
+            'overlapping touch buttons: ' + hud.controls[i].text + ' / ' + hud.controls[j].text);
+        }
+      }
+      summaries.push({viewport: viewport.name, metrics, hud: {top: hud.top, dash: hud.dash, buttons: hud.controls.length}});
+      await page.close();
+    }
+
+    const consoleErrors = failures.filter(x => x.includes(' console: '));
+    const pageErrors = failures.filter(x => x.includes(' pageerror: '));
+    const notFound = failures.filter(x => x.includes(' 404: '));
+    console.log('QA metrics: ' + JSON.stringify(summaries));
+    console.log('Console Errors = ' + consoleErrors.length);
+    console.log('Page Errors = ' + pageErrors.length);
+    console.log('HTTP 404 = ' + notFound.length);
+    assert.deepEqual(failures, [], failures.join('\\n'));
+    console.log('PASS: landscape + portrait garage/dealership/parts/race, SHIFT + GAS hold, speed/distance, no console/page/network errors, dashboard geometry, screenshots.');
+  } finally {
+    await browser.close();
+  }
+})().catch(error => { console.error(error); process.exit(1); });
