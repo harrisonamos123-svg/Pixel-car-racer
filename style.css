@@ -8,3 +8,22 @@
 @media(orientation:portrait){#raceDash{height:126px}#screenUI{bottom:130px}}
 
 #raceDash button{pointer-events:auto}
+
+/* v4.1 cockpit polish */
+#raceDash{height:clamp(118px,22vh,154px);grid-template-columns:minmax(0,1fr) minmax(142px,180px) minmax(0,1fr);padding:5px 10px max(5px,env(safe-area-inset-bottom));background:linear-gradient(180deg,transparent 0%,#080d16a8 22%,#080d16f5 100%);align-items:end}
+.dashLeft,.dashRight{min-height:100%;align-items:end;padding-bottom:3px}
+.dashLeft button,.dashRight button{border-radius:5px;border:1px solid #71849a;background:linear-gradient(180deg,#455b70,#1b2939 65%,#111a26);box-shadow:0 3px 0 #070a10,0 0 0 1px #0a111b inset;text-shadow:0 1px 2px #000;letter-spacing:.04em}
+.dashLeft button:first-child{background:linear-gradient(#526b82,#1b2b3d)}
+.dashRight button[data-control="nos"]{background:linear-gradient(#48b8ca,#145367);color:#eaffff}
+.dashRight button#upBtn{background:linear-gradient(#d5aa4d,#61431c);color:#fff7d8}
+.dashRight .gas{border:2px solid #ffc16b;background:linear-gradient(180deg,#ffb24c,#e45b24 62%,#8c2d16);box-shadow:0 4px 0 #4c1d12,0 0 16px #ff7d2533;color:#fff;font-weight:1000}
+#boostRead{background:#0b1521cc;border:1px solid #31465b;border-radius:4px;padding:5px 6px;color:#79e8f0}
+.tach{background:radial-gradient(ellipse at 50% 100%,#25394d 0%,#101a28 68%,#080d16 100%);border:1px solid #566b80;border-bottom:2px solid #91a3b3;border-radius:90px 90px 12px 12px;padding:2px 0 4px;box-shadow:0 0 0 3px #0a111b,0 5px 18px #0009}
+.tach canvas{filter:drop-shadow(0 1px 1px #000)}
+.tach b{ text-shadow:0 2px 3px #000}
+.tach strong{color:#b8f4ff;text-shadow:0 1px 3px #000}
+.shiftlight{border:1px solid #d2ffe2;box-shadow:0 0 9px #22f18a}
+#topbar{border-bottom:1px solid #ffffff18;box-shadow:0 3px 12px #0005}
+#progress{box-shadow:0 0 7px #000 inset}
+#progressFill{box-shadow:0 0 8px #42d8ee}
+@media(max-width:600px){#raceDash{grid-template-columns:minmax(0,1fr) 142px minmax(0,1fr);padding-left:4px;padding-right:4px}.tach{border-radius:72px 72px 9px 9px}.dashLeft button,.dashRight button{min-height:42px}.dashRight .gas{min-height:66px}}
