@@ -56,6 +56,15 @@ const assert = require('node:assert/strict');
       await page.evaluate(() => { window.scrollTo(0, 0); document.querySelector('#screenUI').scrollTop = 0; });
       await page.screenshot({path: 'artifacts/' + viewport.name + '-race.png', fullPage: true});
 
+      const gauges = await page.locator('#raceDash .gaugeCluster .gauge').evaluateAll(nodes =>
+        nodes.map(node => ({left: node.getBoundingClientRect().left, right: node.getBoundingClientRect().right,
+          top: node.getBoundingClientRect().top, bottom: node.getBoundingClientRect().bottom})));
+      assert.equal(gauges.length, 2, 'both analog gauges must be present');
+      assert.ok(gauges[0].right <= gauges[1].left + 1,
+        'RPM and MPH gauges overlap: ' + JSON.stringify(gauges));
+      assert.ok(gauges.every(g => g.top >= 0 && g.bottom <= window.innerHeight + 1),
+        'analog gauge outside viewport: ' + JSON.stringify(gauges));
+
       const hud = await page.evaluate(() => ({
         top: document.querySelector('#topbar').getBoundingClientRect().height,
         topOffset: document.querySelector('#topbar').getBoundingClientRect().top,
