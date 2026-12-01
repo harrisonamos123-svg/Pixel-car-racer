@@ -53,11 +53,16 @@ const assert = require('node:assert/strict');
       await page.mouse.up();
       assert.ok(metrics.speedMPH > 30, viewport.name + ' speed too low: ' + JSON.stringify(metrics));
       assert.ok(metrics.distanceMeters > 10, viewport.name + ' distance too low: ' + JSON.stringify(metrics));
+      await page.evaluate(() => { window.scrollTo(0, 0); document.querySelector('#screenUI').scrollTop = 0; });
       await page.screenshot({path: 'artifacts/' + viewport.name + '-race.png', fullPage: true});
 
       const hud = await page.evaluate(() => ({
         top: document.querySelector('#topbar').getBoundingClientRect().height,
+        topOffset: document.querySelector('#topbar').getBoundingClientRect().top,
+        viewportHeight: window.innerHeight,
+        scrollY: window.scrollY,
         dash: document.querySelector('#raceDash').getBoundingClientRect().height,
+        tach: document.querySelector('.tach').getBoundingClientRect().toJSON(),
         controls: [...document.querySelectorAll('#raceDash button')].map(e => ({
           text: e.innerText,
           r: e.getBoundingClientRect().toJSON()
@@ -65,6 +70,8 @@ const assert = require('node:assert/strict');
         cars: [...document.querySelectorAll('#stage canvas')].map(e => e.getBoundingClientRect().toJSON())
       }));
       assert.ok(hud.top <= 44.5, 'top HUD too tall: ' + hud.top);
+      assert.ok(Math.abs(hud.topOffset) < 1, 'top HUD is vertically clipped: ' + JSON.stringify(hud));
+      assert.equal(hud.scrollY, 0, 'page unexpectedly scrolled');
       assert.ok(hud.dash <= 200, 'bottom dashboard too tall: ' + hud.dash);
       for (let i = 0; i < hud.controls.length; i++) {
         for (let j = i + 1; j < hud.controls.length; j++) {
