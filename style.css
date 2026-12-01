@@ -45,3 +45,34 @@
  #raceDash .dashRight .gas{min-width:46px;min-height:64px}
  #raceDash #boostRead{max-width:62px;white-space:normal;font-size:8px}
 }
+
+/* Pixel-racer cabinet UI: square corners, hard panel edges and compact arcade type. */
+:root{font-family:"Courier New",monospace;--gold:#f4c66e;--cyan:#64e5f1}
+button{font-family:"Courier New",monospace;border-radius:2px;text-transform:uppercase;letter-spacing:.045em;border-color:#667a8e;box-shadow:0 3px 0 #080c12,0 0 0 1px #111d2a inset}
+.panel{border-radius:2px;border:2px solid #718394;background:linear-gradient(180deg,#172638f5,#0b1420f7);box-shadow:0 0 0 3px #080d16,0 10px 28px #000b}
+.panel h1,.panel h2{font-family:"Courier New",monospace;letter-spacing:.07em;text-shadow:2px 2px #05080e}
+.tabs{border-bottom:1px solid #415264;padding-bottom:6px}
+.tabs button{background:linear-gradient(#314354,#172433);border-color:#627487;color:#dce7ee}
+.tabs button.selected,.tabs button:focus{background:linear-gradient(#f4ca74,#a76b2d);border-color:#ffe2a1;color:#151b23}
+.item{border-radius:2px;border:1px solid #53697e;background:linear-gradient(145deg,#25384b,#121d2a);box-shadow:inset 0 1px #ffffff12}
+.item strong{font-family:"Courier New",monospace;color:#f6d28b}
+.item small{font-family:"Courier New",monospace;color:#c1cfda}
+.item button{background:linear-gradient(#536a7c,#1b2a39);border-color:#71889c}
+.hero .money{font-family:"Courier New",monospace;color:#7aff9d;text-shadow:1px 1px #05110b}
+#topbar{background:linear-gradient(#070d18f5,#101b2acb);border-bottom:2px solid #576b7d}
+#backBtn{background:linear-gradient(#d5a64f,#6f4a20);border-color:#ffe0a0;color:#111820}
+.build{font-family:"Courier New",monospace;border:1px solid #b7ffc9;box-shadow:0 0 8px #42f07855}
+.tach{border-radius:50% 50% 8px 8px;border:2px solid #6b8297;background:radial-gradient(circle at 50% 48%,#24384b 0%,#0b1420 72%);box-shadow:0 0 0 3px #080d16,0 4px 12px #000a;padding-top:2px}
+.tach canvas{image-rendering:pixelated}
+.tach b{font-family:"Courier New",monospace;color:#fff;text-shadow:0 2px #02060a,0 0 6px #5fe5ff}
+.tach strong{font-family:"Courier New",monospace;letter-spacing:.08em;color:#a8f4ff;text-shadow:0 2px #050a10}
+.shiftlight{height:7px;border:1px solid #e0ffe9}
+.dashLeft button,.dashRight button{border-radius:2px}
+#raceDash .dashRight .gas{background:linear-gradient(#ffb958,#ec642c 56%,#8f2d18);border:2px solid #ffcf79;box-shadow:0 4px 0 #4a1b12,0 0 12px #fa772f55}
+#raceDash .dashRight [data-control="nos"]{background:linear-gradient(#4ac7d5,#174f65)}
+#raceDash .dashRight #upBtn{background:linear-gradient(#d7af5e,#6c4b1c)}
+#boostRead{font-family:"Courier New",monospace;border:1px solid #35536a;background:#08131dcc}
+#toast{font-family:"Courier New",monospace;border-radius:2px;border-color:#e5bd6c}
+@media(orientation:portrait){
+ #raceDash .tach{top:0;bottom:auto;left:50%;transform:translateX(-50%)}
+}
