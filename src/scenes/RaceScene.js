@@ -20,7 +20,7 @@ class RaceScene extends Phaser.Scene{
  }
  layout(){
   const w=this.scale.width,h=this.scale.height;
-  const dashH=h>w?190:Math.max(118,Math.min(154,h*.22));
+  const dashH=h>w?190:160;
   const spriteScale=Math.min(w*.42/320,.82,(h-dashH-10)/112);
   const spriteH=112*spriteScale,carY=h-dashH-spriteH/2-3;
   this.player.setPosition(w*.25,carY).setScale(spriteScale);
