@@ -97,3 +97,39 @@ button{font-family:"Courier New",monospace;border-radius:2px;text-transform:uppe
 @media(orientation:landscape){
  #raceDash{height:160px!important;min-height:160px!important}
 }
+
+/* Reference-inspired twin-dial Pixel Car Racer cockpit */
+#raceDash{grid-template-columns:minmax(0,1fr) 310px minmax(0,1fr)!important}
+#raceDash .gaugeCluster{width:310px;height:132px;display:flex;align-items:flex-end;justify-content:center;gap:3px;justify-self:center;position:relative;pointer-events:none}
+#raceDash .gauge{position:relative;width:152px;height:126px;flex:0 0 152px;text-align:center;background:radial-gradient(ellipse at 50% 58%,#29313b 0%,#10151c 68%,#05080d 100%);border:3px solid #59616a;border-radius:50% 50% 12px 12px;box-shadow:0 0 0 2px #05080d,0 3px 9px #000;padding:1px 0 0}
+#raceDash .gauge canvas{width:148px;height:99px;display:block;image-rendering:pixelated}
+#raceDash .gauge.tach .shiftlight{position:absolute;top:-7px;left:50%;transform:translateX(-50%);width:46px;height:6px;z-index:3}
+#raceDash .gauge b{position:absolute;top:51px;left:0;right:0;font:900 18px monospace;color:#fff;text-shadow:1px 1px #000}
+#raceDash .gauge strong{position:absolute;top:52px;left:0;right:0;font:900 13px monospace;color:#fff;text-shadow:1px 1px #000}
+#raceDash .gaugeLabel{position:absolute;bottom:5px;left:0;right:0;color:#d6dce0;font:700 8px monospace;letter-spacing:.08em}
+#boostRead{min-width:72px;font-size:9px!important;line-height:1.55;padding:4px 5px!important;background:#070b10!important;border:1px solid #58636e!important;color:#a9e9ef!important}
+#raceDash .dashLeft,#raceDash .dashRight{align-items:flex-end}
+#raceDash .dashLeft button,#raceDash .dashRight button{min-height:46px;min-width:47px;padding:6px 5px;font-size:10px}
+#raceDash .dashRight .gas{min-width:62px;min-height:72px;font-size:14px}
+@media(max-width:600px){
+ #raceDash{grid-template-columns:minmax(0,1fr) 276px minmax(0,1fr)!important;padding-left:3px;padding-right:3px}
+ #raceDash .gaugeCluster{width:276px;height:112px}
+ #raceDash .gauge{width:136px;height:108px;flex-basis:136px}
+ #raceDash .gauge canvas{width:132px;height:88px}
+ #raceDash .gauge b{top:45px;font-size:16px}
+ #raceDash .gauge strong{top:45px;font-size:11px}
+ #raceDash .dashLeft button,#raceDash .dashRight button{min-width:34px;padding:5px 3px;font-size:8px}
+ #raceDash .dashRight .gas{min-width:43px;min-height:61px}
+ #boostRead{min-width:50px;max-width:54px;font-size:7px!important;padding:3px!important}
+}
+@media(orientation:portrait){
+ #raceDash{height:190px!important;min-height:190px!important}
+ #raceDash .gaugeCluster{position:absolute;left:50%;top:2px;bottom:auto;transform:translateX(-50%);height:110px}
+ #raceDash .dashLeft,#raceDash .dashRight{bottom:7px}
+ #raceDash .gauge{height:108px}
+}
+@media(orientation:landscape) and (max-height:500px){
+ #raceDash{height:150px!important;min-height:150px!important}
+ #raceDash .gaugeCluster{height:126px}
+ #raceDash .gauge{height:120px}
+}
