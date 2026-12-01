@@ -2,8 +2,8 @@
 "use strict";
 function make(car){
  const canvas=document.createElement("canvas");canvas.width=320;canvas.height=112;
- const art=document.createElement("canvas");art.width=160;art.height=56;
- const ctx=art.getContext("2d");ctx.imageSmoothingEnabled=false;ctx.scale(.5,.5);
+ const art=document.createElement("canvas");art.width=320;art.height=112;
+ const ctx=art.getContext("2d");ctx.imageSmoothingEnabled=false;
  const body=car.color||"#258fb2";
  const shade=(hex,factor)=>{const n=parseInt(hex.replace("#",""),16),r=Math.min(255,Math.max(0,((n>>16)&255)*factor)),g=Math.min(255,Math.max(0,((n>>8)&255)*factor)),b=Math.min(255,Math.max(0,(n&255)*factor));return "rgb("+Math.round(r)+","+Math.round(g)+","+Math.round(b)+")"};
  const dark=shade(body,.48),light=shade(body,1.28),bright=shade(body,1.58);
@@ -18,12 +18,12 @@ function make(car){
   ctx.fillStyle="#05070b";ctx.beginPath();ctx.arc(cx,83,22,0,Math.PI*2);ctx.fill();
   ctx.fillStyle="#1a222b";ctx.beginPath();ctx.arc(cx,83,19,0,Math.PI*2);ctx.fill();
   ctx.strokeStyle="#65717c";ctx.lineWidth=1;ctx.beginPath();ctx.arc(cx,83,17,0,Math.PI*2);ctx.stroke();
-  ctx.fillStyle="#87939e";ctx.beginPath();ctx.arc(cx,83,13,0,Math.PI*2);ctx.fill();
-  ctx.fillStyle="#414d59";ctx.beginPath();ctx.arc(cx,83,10,0,Math.PI*2);ctx.fill();
-  ctx.fillStyle="#c0cad0";ctx.beginPath();ctx.arc(cx,83,5,0,Math.PI*2);ctx.fill();
-  ctx.fillStyle="#aeb9c4";
+  ctx.fillStyle="#b9852d";ctx.beginPath();ctx.arc(cx,83,13,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle="#e2b64e";ctx.beginPath();ctx.arc(cx,83,10,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle="#f4d77a";ctx.beginPath();ctx.arc(cx,83,5,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle="#f2d37a";
   for(let i=0;i<10;i++){const a=i*Math.PI/5;ctx.save();ctx.translate(cx,83);ctx.rotate(a);ctx.fillRect(4,-1,8,2);ctx.restore()}
-  ctx.fillStyle="#b84938";ctx.fillRect(cx+9,76,3,12);
+  ctx.fillStyle="#a82d25";ctx.fillRect(cx+9,76,3,12);
   ctx.fillStyle="#d4dbe0";ctx.beginPath();ctx.arc(cx,83,2,0,Math.PI*2);ctx.fill();
  }
  wheel(front);wheel(rear);
@@ -34,13 +34,14 @@ function make(car){
  ctx.save();ctx.beginPath();ctx.moveTo(shell[0][0],shell[0][1]);shell.slice(1).forEach(p=>ctx.lineTo(p[0],p[1]));ctx.closePath();ctx.clip();
  const grad=ctx.createLinearGradient(0,roofY,0,90);grad.addColorStop(0,bright);grad.addColorStop(.16,light);grad.addColorStop(.42,body);grad.addColorStop(.78,dark);grad.addColorStop(1,"#101820");rect(0,roofY-4,320,70,grad);
  rect(0,roofY+3,320,5,bright);rect(0,roofY+10,320,4,light);rect(0,63,320,7,dark);rect(0,77,320,8,"#101821");
+ if(car.id===0){const orange=ctx.createLinearGradient(0,70,0,88);orange.addColorStop(0,"#ffc15a");orange.addColorStop(.38,"#e88a28");orange.addColorStop(1,"#8c3b16");rect(0,70,320,17,orange);rect(18,70,270,2,"#ffe19a");rect(20,84,264,2,"#6e2d17");}
  if(/gt|r34|supra|silvia|rx-7|skyline/.test(name)){rect(111,roofY+2,90,3,"#e7f3f4");rect(111,roofY+6,90,2,light)}
  if(muscle){rect(105,roofY-2,18,59,"#e8e9e7");rect(131,roofY-2,12,59,"#e8e9e7")}
  // Pixel reflections and panel highlights
  rect(28,59,18,2,bright);rect(52,54,26,2,light);rect(96,roofY+33,104,2,bright);
  rect(18,71,38,3,light);rect(273,67,25,3,bright);rect(102,81,120,2,dark);
  ctx.restore();
- poly(shell,"rgba(0,0,0,0)","#090e14",3);
+ poly(shell,"rgba(0,0,0,0)","#090e14",1.25);
  // Fender lips and lower side skirt create the wheel-to-body connection.
  line([[54,76],[61,68],[70,64],[82,64],[91,68],[98,77]],light,2);
  line([[228,77],[235,68],[245,64],[257,64],[266,69],[273,77]],light,2);
