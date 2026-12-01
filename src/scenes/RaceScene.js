@@ -81,7 +81,7 @@ class RaceScene extends Phaser.Scene{
   $("gearRead").textContent=this.gear||"N";
   $("boostRead").innerHTML="BOOST "+(c.nos?18:0)+" PSI<br>TEMP "+Math.round(this.tireTemp)+"°C";
   $("shiftLight").classList.toggle("red",this.rpm>s.redline*.9);
-  window.drawTach(this.rpm,s.redline);
+  window.drawTach(this.rpm,s.redline);window.drawSpeedo(this.speed);
   if(this.distance>=this.target){this.finished=true;window.finishRace(this.speed,this.elapsed,this.distance)}
  }
  drawTrack(){
