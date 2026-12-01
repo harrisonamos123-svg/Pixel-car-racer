@@ -20,8 +20,11 @@ class RaceScene extends Phaser.Scene{
  }
  layout(){
   const w=this.scale.width,h=this.scale.height;
-  this.player.setPosition(w*.34,h*.69).setDisplaySize(Math.min(320,w*.37),Math.min(112,h*.2));
-  this.rival.setPosition(w*.68,h*.59).setDisplaySize(Math.min(300,w*.34),Math.min(105,h*.19));
+  const dashH=h>w?190:Math.max(118,Math.min(154,h*.22));
+  const spriteScale=Math.min(w*.42/320,.82,(h-dashH-10)/112);
+  const spriteH=112*spriteScale,carY=h-dashH-spriteH/2-3;
+  this.player.setPosition(w*.25,carY).setScale(spriteScale);
+  this.rival.setPosition(w*.75,carY-18*spriteScale).setScale(spriteScale*.94);
  }
  shiftUp(){
   if(this.gear<9){this.gear=Math.max(1,this.gear+1);this.rpm=Math.max(1900,this.rpm*.66);window.audio.pop()}
@@ -60,8 +63,8 @@ class RaceScene extends Phaser.Scene{
   this.rivalDistance+=this.rivalSpeed*.44704*dt;
   this.scroll+=Math.max(18,this.speed)*dt;
   this.drawTrack();
-  this.player.x=this.scale.width*.34+Math.sin(this.elapsed*19)*Math.min(1,this.speed/90)*1.2;
-  this.rival.x=this.scale.width*.68;
+  this.player.x=this.scale.width*.25+Math.sin(this.elapsed*19)*Math.min(1,this.speed/90)*1.2;
+  this.rival.x=this.scale.width*.75;
   this.smoke.clear();
   if(c.gas&&(this.gear===0||c.clutch)){
    for(let i=0;i<9;i++){
