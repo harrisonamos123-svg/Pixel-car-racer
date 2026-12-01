@@ -71,7 +71,10 @@ const assert = require('node:assert/strict');
         visualViewport: window.visualViewport ? {height: visualViewport.height, offsetTop: visualViewport.offsetTop, pageTop: visualViewport.pageTop} : null,
         scrollY: window.scrollY,
         dash: document.querySelector('#raceDash').getBoundingClientRect().height,
+        dashRect: document.querySelector('#raceDash').getBoundingClientRect().toJSON(),
         tach: document.querySelector('.tach').getBoundingClientRect().toJSON(),
+        stageRect: document.querySelector('#stage').getBoundingClientRect().toJSON(),
+        gameRect: document.querySelector('#game').getBoundingClientRect().toJSON(),
         controls: [...document.querySelectorAll('#raceDash button')].map(e => ({
           text: e.innerText,
           r: e.getBoundingClientRect().toJSON()
@@ -82,6 +85,14 @@ const assert = require('node:assert/strict');
       assert.ok(Math.abs(hud.topOffset) < 1, 'top HUD is vertically clipped: ' + JSON.stringify(hud));
       assert.equal(hud.scrollY, 0, 'page unexpectedly scrolled');
       assert.ok(hud.dash <= 200, 'bottom dashboard too tall: ' + hud.dash);
+      assert.ok(hud.dashRect.top >= 0 && hud.dashRect.bottom <= hud.viewportHeight + 1,
+        'dashboard outside viewport: ' + JSON.stringify(hud));
+      assert.ok(hud.tach.top >= 0 && hud.tach.bottom <= hud.viewportHeight + 1,
+        'tachometer outside viewport: ' + JSON.stringify(hud));
+      for (const control of hud.controls) {
+        assert.ok(control.r.top >= 0 && control.r.bottom <= hud.viewportHeight + 1,
+          'control outside viewport: ' + control.text + ' ' + JSON.stringify(control.r));
+      }
       for (let i = 0; i < hud.controls.length; i++) {
         for (let j = i + 1; j < hud.controls.length; j++) {
           const a = hud.controls[i].r, b = hud.controls[j].r;
