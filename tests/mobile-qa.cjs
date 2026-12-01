@@ -22,7 +22,7 @@ const assert = require('node:assert/strict');
 
       await page.goto('http://127.0.0.1:4173/?qa=5', {waitUntil: 'networkidle'});
       await page.waitForSelector('.build');
-      assert.match(await page.locator('.build').innerText(), /BUILD v4\\.0/);
+      assert.match(await page.locator('.build').innerText(), /BUILD v4\.0/);
       await page.screenshot({path: 'artifacts/' + viewport.name + '-garage.png', fullPage: true});
 
       await page.locator('[data-tab="DEALERSHIP"]').click();
