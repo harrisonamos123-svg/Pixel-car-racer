@@ -62,7 +62,7 @@ const assert = require('node:assert/strict');
       assert.equal(gauges.length, 2, 'both analog gauges must be present');
       assert.ok(gauges[0].right <= gauges[1].left + 1,
         'RPM and MPH gauges overlap: ' + JSON.stringify(gauges));
-      assert.ok(gauges.every(g => g.top >= 0 && g.bottom <= window.innerHeight + 1),
+      assert.ok(gauges.every(g => g.top >= 0 && g.bottom <= viewport.height + 1),
         'analog gauge outside viewport: ' + JSON.stringify(gauges));
 
       const hud = await page.evaluate(() => ({
