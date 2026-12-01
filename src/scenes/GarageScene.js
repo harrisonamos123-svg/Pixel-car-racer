@@ -8,7 +8,7 @@ class GarageScene extends Phaser.Scene{
   this.refreshCar();this.draw();
   this.scale.on("resize",()=>this.draw());
   window.refreshGarageCar=()=>this.refreshCar();
-  window.showGarage();
+  window.showGarage();this.layoutCar();
  }
  refreshCar(){
   const game=this.game;
@@ -18,8 +18,12 @@ class GarageScene extends Phaser.Scene{
  }
  layoutCar(){
   const w=this.scale.width,h=this.scale.height;
-  const scale=Math.min(w/480,h/180,1.35);
-  this.car.setPosition(w*.55,h*.735).setScale(scale);
+  const panel=document.querySelector("#screenUI .panel");
+  const panelBottom=panel?Math.min(h-40,panel.getBoundingClientRect().bottom):h*.42;
+  const previewTop=Math.max(h*.38,panelBottom+5);
+  const available=Math.max(36,h-previewTop-5);
+  const scale=Math.min(w*.65/320,available/112,1.35);
+  this.car.setPosition(w*.55,previewTop+available/2).setScale(scale);
  }
  draw(){
   const g=this.bg,w=this.scale.width,h=this.scale.height;
