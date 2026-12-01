@@ -10,7 +10,7 @@ function make(car){
  const rect=(x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(x,y,w,h)};
  const line=(pts,c,width=1)=>{ctx.beginPath();ctx.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length;i++)ctx.lineTo(pts[i][0],pts[i][1]);ctx.strokeStyle=c;ctx.lineWidth=width;ctx.lineJoin="miter";ctx.stroke()};
  const name=(car.name||"").toLowerCase(),muscle=/mustang|challenger|viper|corvette|hellcat|venom|dragster|pro-mod/.test(name),exotic=/ferrari|mclaren|pagani|bugatti|koenigsegg|rimac|huracan|918/.test(name),hatch=/civic|golf|focus/.test(name);
- const front=muscle?39:exotic?51:45,rear=muscle?281:exotic?261:274;
+ const front=78,rear=247;
  // Grounding shadow and wheels are drawn first so the fenders overlap their upper edges.
  ctx.fillStyle="#05080dbb";ctx.beginPath();ctx.ellipse(160,94,149,8,0,0,Math.PI*2);ctx.fill();
  function wheel(cx){
