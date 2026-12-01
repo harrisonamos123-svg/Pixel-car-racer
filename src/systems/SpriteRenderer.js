@@ -2,7 +2,8 @@
 "use strict";
 function make(car){
  const canvas=document.createElement("canvas");canvas.width=320;canvas.height=112;
- const ctx=canvas.getContext("2d");ctx.imageSmoothingEnabled=false;
+ const art=document.createElement("canvas");art.width=160;art.height=56;
+ const ctx=art.getContext("2d");ctx.imageSmoothingEnabled=false;ctx.scale(.5,.5);
  const body=car.color||"#258fb2";
  const shade=(hex,factor)=>{const n=parseInt(hex.replace("#",""),16),r=Math.min(255,Math.max(0,((n>>16)&255)*factor)),g=Math.min(255,Math.max(0,((n>>8)&255)*factor)),b=Math.min(255,Math.max(0,(n&255)*factor));return "rgb("+Math.round(r)+","+Math.round(g)+","+Math.round(b)+")"};
  const dark=shade(body,.48),light=shade(body,1.28),bright=shade(body,1.58);
@@ -82,6 +83,7 @@ function make(car){
  line([[213,59],[246,61],[282,63]],"#0a1118",1);
  rect(18,68,10,2,"#edf6f7");rect(286,69,7,2,"#ff7b82");
  rect(110,57,1,22,"#0b1118");rect(209,59,1,18,"#0b1118");
+ const out=canvas.getContext("2d");out.imageSmoothingEnabled=false;out.drawImage(art,0,0,320,112);
  return canvas;
 }
 window.SpriteRenderer={make:make};
