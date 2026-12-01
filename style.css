@@ -76,3 +76,8 @@ button{font-family:"Courier New",monospace;border-radius:2px;text-transform:uppe
 @media(orientation:portrait){
  #raceDash .tach{top:0;bottom:auto;left:50%;transform:translateX(-50%)}
 }
+
+/* Keep the garage presentation and visible car preview in the same frame. */
+#screenUI .panel{max-height:62vh;overflow:auto;scrollbar-color:#71869a #101a26;scrollbar-width:thin}
+#screenUI .panel::-webkit-scrollbar,.carGrid::-webkit-scrollbar,.partGrid::-webkit-scrollbar{width:7px;height:7px}
+#screenUI .panel::-webkit-scrollbar-thumb,.carGrid::-webkit-scrollbar-thumb,.partGrid::-webkit-scrollbar-thumb{background:#536b80;border:1px solid #9aaaba}
