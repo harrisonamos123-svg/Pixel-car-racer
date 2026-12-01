@@ -93,3 +93,7 @@ button{font-family:"Courier New",monospace;border-radius:2px;text-transform:uppe
 #topbar{position:fixed!important;top:0!important;left:0!important;right:0!important}
 #screenUI{position:fixed!important;top:48px!important;left:0!important;right:0!important;bottom:0!important}
 #raceDash{position:fixed!important;left:0!important;right:0!important;bottom:0!important}
+
+@media(orientation:landscape){
+ #raceDash{height:160px!important;min-height:160px!important}
+}
