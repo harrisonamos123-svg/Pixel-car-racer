@@ -81,3 +81,8 @@ button{font-family:"Courier New",monospace;border-radius:2px;text-transform:uppe
 #screenUI .panel{max-height:62vh;overflow:auto;scrollbar-color:#71869a #101a26;scrollbar-width:thin}
 #screenUI .panel::-webkit-scrollbar,.carGrid::-webkit-scrollbar,.partGrid::-webkit-scrollbar{width:7px;height:7px}
 #screenUI .panel::-webkit-scrollbar-thumb,.carGrid::-webkit-scrollbar-thumb,.partGrid::-webkit-scrollbar-thumb{background:#536b80;border:1px solid #9aaaba}
+
+@media(orientation:landscape) and (max-height:500px){
+ #screenUI .panel{max-height:62vh}
+ #screenUI .carGrid,#screenUI .partGrid{max-height:25vh}
+}
