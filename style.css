@@ -27,3 +27,21 @@
 #progress{box-shadow:0 0 7px #000 inset}
 #progressFill{box-shadow:0 0 8px #42d8ee}
 @media(max-width:600px){#raceDash{grid-template-columns:minmax(0,1fr) 142px minmax(0,1fr);padding-left:4px;padding-right:4px}.tach{border-radius:72px 72px 9px 9px}.dashLeft button,.dashRight button{min-height:42px}.dashRight .gas{min-height:66px}}
+
+/* Interaction fix: do not let the full-screen wrapper cover its own buttons in hit testing. */
+#game{pointer-events:none}
+#game #topbar button,#game #topbar .build,#game #screenUI>*,#game #screenUI button,#game #screenUI input,#game #screenUI select,#game #raceDash button{pointer-events:auto}
+#game #stage,#game #stage canvas{pointer-events:none}
+#game #toast{pointer-events:none}
+/* Portrait cockpit: tach sits above the controls, with separate pedal clusters. */
+@media(orientation:portrait){
+ #raceDash{display:block;height:190px;min-height:190px;grid-template-columns:none;padding:4px 5px max(5px,env(safe-area-inset-bottom))}
+ #screenUI{bottom:190px}
+ #raceDash .tach{position:absolute;left:50%;bottom:66px;transform:translateX(-50%)}
+ #raceDash .dashLeft,#raceDash .dashRight{position:absolute;bottom:7px;max-width:47%;gap:3px;align-items:end}
+ #raceDash .dashLeft{left:5px}
+ #raceDash .dashRight{right:5px;justify-content:flex-end}
+ #raceDash .dashLeft button,#raceDash .dashRight button{min-width:34px;min-height:43px;padding:5px 4px;font-size:9px}
+ #raceDash .dashRight .gas{min-width:46px;min-height:64px}
+ #raceDash #boostRead{max-width:62px;white-space:normal;font-size:8px}
+}
