@@ -2,6 +2,8 @@ name: Pixel Racer mobile browser QA
 on:
   push:
     branches: [main, artwork-overhaul]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: write
