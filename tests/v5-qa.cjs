@@ -1,3 +1,4 @@
+// BUILD v5.0 garage layout regression coverage
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 (async()=>{
