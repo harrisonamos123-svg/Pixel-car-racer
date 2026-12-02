@@ -6,7 +6,7 @@ class GarageScene extends Phaser.Scene{
   this.bg=this.add.graphics().setDepth(0);
   this.car=this.add.image(0,0,"car-preview").setDepth(10);
   this.refreshCar();this.draw();
-  this.scale.on("resize",()=>this.draw());
+  this.scale.on("resize",()=>{this.draw();this.layoutCar()});window.garageScene=this;
   window.refreshGarageCar=()=>this.refreshCar();
   window.showGarage();this.layoutCar();
  }
