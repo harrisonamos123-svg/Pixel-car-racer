@@ -253,3 +253,10 @@ button{font-family:"Courier New",monospace;border-radius:2px;text-transform:uppe
  #raceDash .gauge canvas{width:120px!important;height:120px!important;top:-5px}
  #raceDash .gauge b,#raceDash .gauge strong{top:47px!important;font-size:12px!important}
 }
+
+/* Artwork-backed instrument cabinet: the canvas gauges and live needles remain interactive. */
+#raceDash{background-image:url("assets/backgrounds/dashboard-shell.png"),linear-gradient(180deg,transparent 0%,#080d16a8 22%,#080d16f5 100%);background-repeat:no-repeat,no-repeat;background-position:center bottom,center;background-size:100% 100%,100% 100%;}
+#raceDash .shiftlight{background-image:url("assets/effects/shift-leds.png");background-repeat:no-repeat;background-size:100% 100%;height:9px;width:54px;border:0;border-radius:0;box-shadow:0 0 8px #42f07866;}
+#raceDash .shiftlight.red{filter:saturate(1.8) brightness(1.25);box-shadow:0 0 12px #ff3333;}
+.carThumb{width:100%;height:58px;object-fit:contain;image-rendering:pixelated;background:linear-gradient(#101c29,#080d15);border:1px solid #41566a;margin-bottom:5px;}
+@media(max-width:600px){#raceDash{background-size:100% 100%,100% 100%}#raceDash .shiftlight{width:42px;height:7px}}
