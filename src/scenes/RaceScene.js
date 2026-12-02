@@ -116,7 +116,7 @@ class RaceScene extends Phaser.Scene{
   $("tempRead").innerHTML='<span>TEMP '+temp+'°C</span><i class="miniBar tempBar"><b style="width:'+Math.max(0,Math.min(100,(temp-20)/90*100))+'%"></b></i>';
   $("neutralLamp").classList.toggle("active",this.gear===0);
   $("shiftLight").classList.toggle("red",this.rpm>s.redline*.9);
-  window.drawTach(this.rpm,s.redline);window.drawSpeedo(this.speed);
+  window.drawTach(this.rpm,s.redline);window.drawSpeedo(this.speed);window.updateGaugeNeedles(this.rpm,s.redline,this.speed);
   if(this.distance>=this.target){this.finished=true;window.finishRace(this.speed,this.elapsed,this.distance)}
  }
  drawTrack(){
