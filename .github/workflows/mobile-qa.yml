@@ -14,16 +14,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Install optimized PNG artwork assets
+      - name: Recover and install optimized PNG artwork assets
         run: |
-          base64 -d assets/repo-assets.zip.b64 > /tmp/repo-assets.zip
-          unzip -o /tmp/repo-assets.zip -d assets
-          rm assets/repo-assets.zip.b64
+          python3 scripts/install-artwork.py
+          rm -f assets/repo-assets.zip.b64 assets/artwork-part1.b64 assets/artwork-part2.b64 assets/artwork-package.zip.b64
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add assets
           if ! git diff --cached --quiet; then
-            git commit -m "Install optimized PNG artwork assets"
+            git commit -m "Install verified PNG artwork assets"
             git push origin "HEAD:${GITHUB_REF_NAME}"
           fi
       - name: Install Playwright
