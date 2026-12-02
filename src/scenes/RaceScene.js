@@ -15,7 +15,7 @@ class RaceScene extends Phaser.Scene{
   if(!this.textures.exists("race-wheel")){if(this.textures.exists("art-wheel"))this.textures.renameTexture?.("art-wheel","race-wheel");else this.textures.addCanvas("race-wheel",SpriteRenderer.makeWheel())}
   this.wheels=[];
   for(const car of [this.player,this.rival]){
-   for(const offset of [-82,87]){
+   for(const offset of [-43,43]){
     const wheel=this.add.image(0,0,this.textures.exists("art-wheel")?"art-wheel":"race-wheel").setDepth(car===this.player?9:8.5);
     this.wheels.push({sprite:wheel,car,offset,angle:0});
    }
@@ -36,7 +36,8 @@ class RaceScene extends Phaser.Scene{
   const w=this.scale.width,h=this.scale.height;
   if(this.backdrop)this.backdrop.setDisplaySize(w,h);
   const dashH=h>=w?190:160;
-  const spriteScale=Math.min(w*.42/320,.82,(h-dashH-10)/112);
+  const useArtwork=this.player.texture&&this.player.texture.key.startsWith("art-car");
+  const spriteScale=useArtwork?Math.min(w*.42/140,.82,(h-dashH-10)/47):Math.min(w*.42/320,.82,(h-dashH-10)/112);
   const spriteH=112*spriteScale,carY=h-dashH-spriteH/2-3;
   this.player.setPosition(w*.25,carY).setScale(spriteScale);
   this.rival.setPosition(w*.75,carY-18*spriteScale).setScale(spriteScale*.94);
@@ -47,8 +48,8 @@ class RaceScene extends Phaser.Scene{
   for(const item of this.wheels){
    const scale=item.car.scaleX||1;
    const assetCar=item.car.texture&&item.car.texture.key.startsWith("art-car");
-   const offset=assetCar?(item.offset<0?-70:72):item.offset;
-   item.sprite.setPosition(item.car.x+offset*scale,item.car.y+(assetCar?13:27)*scale).setScale(assetCar?scale*.48:scale).setAngle(item.angle);
+   const offset=assetCar?item.offset:item.offset;
+   item.sprite.setPosition(item.car.x+offset*scale,item.car.y+(assetCar?13:27)*scale).setScale(assetCar?scale*.22:scale).setAngle(item.angle);
   }
  }
  shiftUp(){
