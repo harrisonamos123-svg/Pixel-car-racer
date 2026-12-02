@@ -18,6 +18,7 @@ jobs:
         run: |
           node --check src/data/cars.js
           node --check src/data/parts.js
+          node --check src/systems/ArtAssets.js
           node --check src/systems/AudioEngine.js
           node --check src/systems/SpriteRenderer.js
           node --check src/scenes/GarageScene.js
