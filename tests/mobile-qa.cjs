@@ -23,6 +23,7 @@ const assert = require('node:assert/strict');
 
       await page.goto('http://127.0.0.1:4173/?qa=5', {waitUntil: 'networkidle'});
       await page.waitForSelector('.build');
+      await page.waitForFunction(() => !!window.garageScene && !!document.querySelector('.garage-panel'));
       assert.match(await page.locator('.build').innerText(), /BUILD v4\.0/);
       await page.screenshot({path: 'artifacts/' + viewport.name + '-garage.png', fullPage: true});
       const garage = await page.evaluate(() => {
