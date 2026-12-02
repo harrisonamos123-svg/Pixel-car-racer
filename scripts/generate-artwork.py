@@ -57,6 +57,7 @@ for idx,caliper in enumerate(((225,65,45,255),(230,173,50,255),(50,181,210,255),
   r=math.radians(a);d.line((18+3*math.cos(r),18+3*math.sin(r),18+10*math.cos(r),18+10*math.sin(r)),fill=(241,244,239,255),width=2)
  d.ellipse((15,15,21,21),fill=(220,228,230,255));d.rectangle((24,11,27,17),fill=caliper)
  save(im,"wheels/alloy-"+str(idx)+".png")
+ if idx==0: save(im,"wheels/alloy.png")
 # Garage environment, layered workshop equipment and concrete floor.
 im=Image.new("RGBA",(480,270),(0,0,0,255));d=ImageDraw.Draw(im)
 for y in range(270):

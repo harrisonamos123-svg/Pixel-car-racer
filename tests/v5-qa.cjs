@@ -19,6 +19,7 @@ const assert = require('node:assert/strict');
    await page.locator('[data-tab="PARTS SHOP"]').click();
    assert.ok(await page.locator('.card').count()>=10);
    await page.locator('[data-tab="DYNO & TUNE"]').click();
+   await page.locator("#back").click();
    await page.locator('[data-tab="RACE"]').first().click();
    await page.locator('#startRace').click();
    await page.waitForFunction(()=>!!window.raceScene);
