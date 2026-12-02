@@ -1,0 +1,45 @@
+name: Artwork install and mobile browser QA
+on:
+  push:
+    branches: [artwork-overhaul]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  artwork-and-mobile-qa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Recover and install the 11 PNG assets
+        run: python3 scripts/install-artwork.py
+      - name: Commit real PNG assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/backgrounds assets/cars assets/wheels assets/effects
+          git commit -m "Install real PNG game artwork" || true
+          git push origin "HEAD:$GITHUB_REF_NAME"
+      - name: Install Playwright
+        run: npm install --no-save playwright
+      - name: Validate JavaScript syntax
+        run: |
+          for f in src/data/cars.js src/data/parts.js src/systems/AudioEngine.js src/systems/ArtAssets.js src/systems/SpriteRenderer.js src/scenes/GarageScene.js src/scenes/RaceScene.js src/main.js; do node --check "$f"; done
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Start local server
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 > /tmp/pixel-server.log 2>&1 &
+          for i in {1..20}; do curl -fsS http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
+      - name: Run mobile gameplay and visual-layout QA
+        run: |
+          mkdir -p artifacts
+          node tests/mobile-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pixel-racer-artwork-mobile-qa
+          path: artifacts/
+          if-no-files-found: warn
