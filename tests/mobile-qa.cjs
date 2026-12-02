@@ -8,12 +8,13 @@ const assert = require('node:assert/strict');
   try {
     for (const viewport of [
       {width: 844, height: 390, name: 'landscape'},
-      {width: 390, height: 844, name: 'portrait'}
+      {width: 390, height: 844, name: 'portrait'},
+      {width: 390, height: 390, name: 'reference-square'}
     ]) {
       const page = await browser.newPage({
         viewport: {width: viewport.width, height: viewport.height},
         deviceScaleFactor: 1,
-        isMobile: viewport.name === 'portrait',
+        isMobile: viewport.name !== 'landscape',
         hasTouch: true
       });
       page.on('pageerror', e => failures.push(viewport.name + ' pageerror: ' + e.message));
@@ -24,6 +25,21 @@ const assert = require('node:assert/strict');
       await page.waitForSelector('.build');
       assert.match(await page.locator('.build').innerText(), /BUILD v4\.0/);
       await page.screenshot({path: 'artifacts/' + viewport.name + '-garage.png', fullPage: true});
+      const garage = await page.evaluate(() => {
+        const scene = window.game.scene.getScene('GarageScene');
+        const panel = document.querySelector('.garage-panel').getBoundingClientRect();
+        return {panel: panel.toJSON(), car: {
+          x: scene.car.x, y: scene.car.y, width: scene.car.displayWidth, height: scene.car.displayHeight
+        }};
+      });
+      assert.ok(garage.car.width > 145, viewport.name + ' garage car preview is too small: ' + JSON.stringify(garage));
+      if (viewport.width > viewport.height) {
+        assert.ok(garage.car.x - garage.car.width / 2 > garage.panel.right - 4,
+          'landscape garage car overlaps menu panel: ' + JSON.stringify(garage));
+      } else {
+        assert.ok(garage.car.y - garage.car.height / 2 > garage.panel.bottom - 4,
+          viewport.name + ' garage car overlaps menu panel: ' + JSON.stringify(garage));
+      }
 
       await page.locator('[data-tab="DEALERSHIP"]').click();
       await page.locator('[data-cont="EUROPE"]').click();
@@ -64,6 +80,9 @@ const assert = require('node:assert/strict');
         'RPM and MPH gauges overlap: ' + JSON.stringify(gauges));
       assert.ok(gauges.every(g => g.top >= 0 && g.bottom <= viewport.height + 1),
         'analog gauge outside viewport: ' + JSON.stringify(gauges));
+      assert.equal(await page.locator('#raceDash .middleIndicators').count(), 1, 'center shift/indicator cluster missing');
+      assert.ok(await page.locator('#tempRead').isVisible(), 'right-side temperature meter missing');
+      assert.ok(await page.locator('#boostRead').isVisible(), 'left-side boost meter missing');
 
       const hud = await page.evaluate(() => ({
         top: document.querySelector('#topbar').getBoundingClientRect().height,
@@ -82,7 +101,8 @@ const assert = require('node:assert/strict');
         dash: document.querySelector('#raceDash').getBoundingClientRect().height,
         dashRect: document.querySelector('#raceDash').getBoundingClientRect().toJSON(),
         tach: document.querySelector('.tach').getBoundingClientRect().toJSON(),
-        stageRect: document.querySelector('#stage').getBoundingClientRect().toJSON(),
+        temp: document.querySelector('#tempRead').getBoundingClientRect().toJSON(),
+        boost: document.querySelector('#boostRead').getBoundingClientRect().toJSON(),
         gameRect: document.querySelector('#game').getBoundingClientRect().toJSON(),
         controls: [...document.querySelectorAll('#raceDash button')].map(e => ({
           text: e.innerText,
@@ -98,6 +118,10 @@ const assert = require('node:assert/strict');
         'dashboard outside viewport: ' + JSON.stringify(hud));
       assert.ok(hud.tach.top >= 0 && hud.tach.bottom <= hud.viewportHeight + 1,
         'tachometer outside viewport: ' + JSON.stringify(hud));
+      for (const meter of [hud.temp, hud.boost]) {
+        assert.ok(meter.top >= 0 && meter.bottom <= hud.viewportHeight + 1,
+          'mini gauge outside viewport: ' + JSON.stringify(meter));
+      }
       for (const control of hud.controls) {
         assert.ok(control.r.top >= 0 && control.r.bottom <= hud.viewportHeight + 1,
           'control outside viewport: ' + control.text + ' ' + JSON.stringify(control.r));
@@ -109,7 +133,7 @@ const assert = require('node:assert/strict');
             'overlapping touch buttons: ' + hud.controls[i].text + ' / ' + hud.controls[j].text);
         }
       }
-      summaries.push({viewport: viewport.name, metrics, hud: {top: hud.top, dash: hud.dash, buttons: hud.controls.length}});
+      summaries.push({viewport: viewport.name, metrics, garageCar: garage.car, hud: {top: hud.top, dash: hud.dash, buttons: hud.controls.length}});
       await page.close();
     }
 
@@ -121,7 +145,7 @@ const assert = require('node:assert/strict');
     console.log('Page Errors = ' + pageErrors.length);
     console.log('HTTP 404 = ' + notFound.length);
     assert.deepEqual(failures, [], failures.join('\\n'));
-    console.log('PASS: landscape + portrait garage/dealership/parts/race, SHIFT + GAS hold, speed/distance, no console/page/network errors, dashboard geometry, screenshots.');
+    console.log('PASS: landscape + portrait + reference-square garage/dealership/parts/race, side-by-side garage preview, twin analog gauges, center indicators, both mini-meters, SHIFT + GAS hold, speed/distance, no console/page/network errors, dashboard geometry, screenshots.');
   } finally {
     await browser.close();
   }
