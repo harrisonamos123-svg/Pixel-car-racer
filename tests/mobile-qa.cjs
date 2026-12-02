@@ -56,7 +56,7 @@ const assert = require('node:assert/strict');
           viewport.name + ' garage car overlaps menu panel: ' + JSON.stringify(garage));
       }
 
-      await page.locator('[data-tab="DEALERSHIP"]').click();
+      await page.locator('[data-tab="DEALERSHIP"]').first().click();
       await page.locator('[data-cont="EUROPE"]').click();
       await page.waitForTimeout(100);
       await page.screenshot({path: 'artifacts/' + viewport.name + '-dealership.png', fullPage: true});
@@ -65,7 +65,7 @@ const assert = require('node:assert/strict');
       await page.waitForTimeout(100);
       await page.screenshot({path: 'artifacts/' + viewport.name + '-parts.png', fullPage: true});
 
-      await page.locator('[data-tab="RACE"]').click();
+      await page.locator('[data-tab="RACE"]').first().click();
       await page.locator('#qtr').click();
       await page.waitForFunction(() => !!window.raceScene && window.raceScene.scene.isActive());
       await page.locator('#upBtn').click();

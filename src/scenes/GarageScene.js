@@ -2,9 +2,12 @@
 "use strict";
 class GarageScene extends Phaser.Scene{
  constructor(){super("GarageScene")}
+ preload(){ArtAssets.preload(this)}
  create(){
   this.bg=this.add.graphics().setDepth(0);
-  this.car=this.add.image(0,0,"car-preview").setDepth(10);
+  this.backdrop=this.add.image(0,0,"art-garage").setOrigin(0).setDepth(-1).setVisible(this.textures.exists("art-garage"));
+  this.car=this.add.image(0,0,"art-car-asia").setDepth(10);
+  this.previewWheels=[this.add.image(0,0,"art-wheel").setDepth(9),this.add.image(0,0,"art-wheel").setDepth(9)];
   this.refreshCar();this.draw();
   this.scale.on("resize",()=>{this.draw();this.layoutCar()});window.garageScene=this;
   window.refreshGarageCar=()=>this.refreshCar();
@@ -13,25 +16,35 @@ class GarageScene extends Phaser.Scene{
  refreshCar(){
   const game=this.game;
   if(game.textures.exists("car-preview"))game.textures.remove("car-preview");
-  game.textures.addCanvas("car-preview",SpriteRenderer.make(CARS[window.currentCar||0]));
-  this.car.setTexture("car-preview");this.layoutCar();
+  const selected=CARS[window.currentCar||0],assetKey=ArtAssets.carKey(selected.continent);
+  if(this.textures.exists(assetKey)){this.car.setTexture(assetKey)}else{game.textures.addCanvas("car-preview",SpriteRenderer.make(selected));this.car.setTexture("car-preview")}this.layoutCar();
  }
  layoutCar(){
   const w=this.scale.width,h=this.scale.height;
+  if(this.backdrop)this.backdrop.setDisplaySize(w,h);
   if(w>h*1.15){
-   const scale=Math.min(w*.37/320,1.05);
+   const scale=Math.min(w*.37/140,1.1);
    this.car.setPosition(w*.68,h*.73).setScale(scale);
+   this.positionPreviewWheels();
    return;
   }
   const panel=document.querySelector("#screenUI .garage-panel");
   const panelBottom=panel?Math.min(h-50,panel.getBoundingClientRect().bottom):h*.42;
   const previewTop=Math.max(h*.39,panelBottom+8);
   const available=Math.max(48,h-previewTop-8);
-  const scale=Math.min(w*.50/320,available/112,.72);
+  const scale=Math.min(w*.50/140,available/55,1.1);
   this.car.setPosition(w*.5,previewTop+available*.53).setScale(scale);
+  this.positionPreviewWheels();
+ }
+ positionPreviewWheels(){
+  if(!this.previewWheels||!this.car)return;
+  const scale=this.car.scaleX||1;
+  const offsets=[-41,38];
+  this.previewWheels.forEach((wheel,i)=>wheel.setPosition(this.car.x+offsets[i]*scale,this.car.y+13.5*scale).setScale(scale*.38).setVisible(this.textures.exists("art-wheel")));
  }
  draw(){
   const g=this.bg,w=this.scale.width,h=this.scale.height;
+  if(this.backdrop&&this.backdrop.visible){g.clear();return}
   const wallBottom=h*.68,floor=wallBottom;
   g.clear();
   // Bright concrete tuning bay, pale corrugated wall and glossy workshop floor.

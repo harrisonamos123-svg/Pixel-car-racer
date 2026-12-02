@@ -1,23 +1,46 @@
 name: Pixel Racer mobile browser QA
 on:
   push:
+    branches: [main, artwork-overhaul]
+  pull_request:
     branches: [main]
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   mobile-browser:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Generate and install the 11 RGBA PNG artwork assets
+        run: |
+          python -m pip install pillow
+          python scripts/generate-artwork.py
+          rm -f assets/repo-assets.zip.b64 assets/artwork-part1.b64 assets/artwork-part2.b64 assets/artwork-package.zip.b64 assets/install-report.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets
+          if ! git diff --cached --quiet; then
+            git commit -m "Install verified PNG artwork assets"
+            target_branch="${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}"
+            git push origin "HEAD:refs/heads/${target_branch}"
+          fi
       - name: Install Playwright
         run: npm install --no-save playwright
       - name: Validate JavaScript syntax
         run: |
           node --check src/data/cars.js
           node --check src/data/parts.js
+          node --check src/systems/ArtAssets.js
           node --check src/systems/AudioEngine.js
           node --check src/systems/SpriteRenderer.js
           node --check src/scenes/GarageScene.js
