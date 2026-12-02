@@ -2,17 +2,21 @@
 "use strict";
 class RaceScene extends Phaser.Scene{
  constructor(){super("RaceScene")}
+ preload(){ArtAssets.preload(this)}
  create(){
   this.distance=0;this.speed=0;this.rpm=950;this.gear=0;this.elapsed=0;this.finished=false;
   this.target=window.raceDistance||402;this.scroll=0;this.rivalSpeed=0;this.rivalDistance=0;this.tireTemp=20;
+  this.backdrop=this.add.image(0,0,"art-track").setOrigin(0).setDepth(0).setVisible(this.textures.exists("art-track"));
   this.graphics=this.add.graphics().setDepth(1);
-  this.player=this.add.image(0,0,"race-car").setDepth(8);
-  this.rival=this.add.image(0,0,"rival-car").setDepth(7).setAlpha(.96);
-  if(!this.textures.exists("race-wheel"))this.textures.addCanvas("race-wheel",SpriteRenderer.makeWheel());
+  const selected=CARS[window.currentCar||0],rivalCar=CARS[(window.currentCar+4)%CARS.length];
+  const playerKey=ArtAssets.carKey(selected.continent),rivalKey=ArtAssets.carKey(rivalCar.continent);
+  this.player=this.add.image(0,0,this.textures.exists(playerKey)?playerKey:"race-car").setDepth(8);
+  this.rival=this.add.image(0,0,this.textures.exists(rivalKey)?rivalKey:"rival-car").setDepth(7).setAlpha(.96);
+  if(!this.textures.exists("race-wheel")){if(this.textures.exists("art-wheel"))this.textures.renameTexture?.("art-wheel","race-wheel");else this.textures.addCanvas("race-wheel",SpriteRenderer.makeWheel())}
   this.wheels=[];
   for(const car of [this.player,this.rival]){
    for(const offset of [-82,87]){
-    const wheel=this.add.image(0,0,"race-wheel").setDepth(car===this.player?9:8.5);
+    const wheel=this.add.image(0,0,this.textures.exists("art-wheel")?"art-wheel":"race-wheel").setDepth(car===this.player?9:8.5);
     this.wheels.push({sprite:wheel,car,offset,angle:0});
    }
   }
@@ -28,6 +32,7 @@ class RaceScene extends Phaser.Scene{
  }
  layout(){
   const w=this.scale.width,h=this.scale.height;
+  if(this.backdrop)this.backdrop.setDisplaySize(w,h);
   const dashH=h>=w?190:160;
   const spriteScale=Math.min(w*.42/320,.82,(h-dashH-10)/112);
   const spriteH=112*spriteScale,carY=h-dashH-spriteH/2-3;
@@ -38,7 +43,9 @@ class RaceScene extends Phaser.Scene{
  positionWheels(){
   for(const item of this.wheels){
    const scale=item.car.scaleX||1;
-   item.sprite.setPosition(item.car.x+item.offset*scale,item.car.y+27*scale).setScale(scale).setAngle(item.angle);
+   const assetCar=item.car.texture&&item.car.texture.key.startsWith("art-car");
+   const offset=assetCar?(item.offset<0?-70:72):item.offset;
+   item.sprite.setPosition(item.car.x+offset*scale,item.car.y+(assetCar?13:27)*scale).setScale(assetCar?scale*.22:scale).setAngle(item.angle);
   }
  }
  shiftUp(){
@@ -110,6 +117,7 @@ class RaceScene extends Phaser.Scene{
  drawTrack(){
   const g=this.graphics,w=this.scale.width,h=this.scale.height,top=h*.42,roadTop=top+h*.055;
   g.clear();
+  if(this.backdrop&&this.backdrop.visible){return}
   // Layered dusk sky and distant urban skyline.
   g.fillGradientStyle(0x2f78b7,0x65a8e1,0xdce6e5,0xa8c6dc,1);g.fillRect(0,0,w,h);
   g.fillStyle(0xffc27a,.68);g.fillCircle(w*.79,h*.245,Math.max(25,h*.07));
