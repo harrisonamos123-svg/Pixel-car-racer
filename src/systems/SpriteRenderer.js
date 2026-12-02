@@ -1,6 +1,6 @@
 (function(){
 "use strict";
-function make(car){
+function make(car,bodyOnly=false){
  const canvas=document.createElement("canvas");canvas.width=320;canvas.height=112;
  const art=document.createElement("canvas");art.width=320;art.height=112;
  const ctx=art.getContext("2d");ctx.imageSmoothingEnabled=false;
@@ -26,7 +26,7 @@ function make(car){
   ctx.fillStyle="#a82d25";ctx.fillRect(cx+9,76,3,12);
   ctx.fillStyle="#d4dbe0";ctx.beginPath();ctx.arc(cx,83,2,0,Math.PI*2);ctx.fill();
  }
- wheel(front);wheel(rear);
+ if(!bodyOnly){wheel(front);wheel(rear)}
  // Pixel-stepped body silhouette with recessed wheel arches.
  const roofY=muscle?20:exotic?28:24;
  const shell=[[8,76],[14,67],[27,62],[48,58],[65,43],[84,roofY],[137,roofY-2],[164,roofY+2],[188,39],[208,53],[234,59],[281,61],[302,68],[311,77],[309,87],[276,88],[269,79],[264,72],[256,68],[246,68],[237,72],[231,82],[224,88],[101,88],[94,80],[89,72],[81,68],[72,69],[64,74],[58,88],[15,88]];
@@ -87,5 +87,6 @@ function make(car){
  const out=canvas.getContext("2d");out.imageSmoothingEnabled=false;out.drawImage(art,0,0,320,112);
  return canvas;
 }
-window.SpriteRenderer={make:make};
+function makeWheel(){const c=document.createElement("canvas");c.width=c.height=48;const x=c.getContext("2d");x.imageSmoothingEnabled=false;x.translate(24,24);x.fillStyle="#05070b";x.beginPath();x.arc(0,0,22,0,Math.PI*2);x.fill();x.fillStyle="#1a222b";x.beginPath();x.arc(0,0,19,0,Math.PI*2);x.fill();x.strokeStyle="#9aa7b0";x.lineWidth=1.5;x.beginPath();x.arc(0,0,17,0,Math.PI*2);x.stroke();x.fillStyle="#b9852d";x.beginPath();x.arc(0,0,13,0,Math.PI*2);x.fill();for(let i=0;i<10;i++){const a=i*Math.PI/5;x.save();x.rotate(a);x.fillStyle="#f2d37a";x.fillRect(3,-1,10,2);x.restore()}x.fillStyle="#e2b64e";x.beginPath();x.arc(0,0,5,0,Math.PI*2);x.fill();x.fillStyle="#d4dbe0";x.beginPath();x.arc(0,0,2,0,Math.PI*2);x.fill();return c;}
+window.SpriteRenderer={make:make,makeWheel:makeWheel};
 })();
