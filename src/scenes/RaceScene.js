@@ -38,7 +38,7 @@ class RaceScene extends Phaser.Scene{
  positionWheels(){
   for(const item of this.wheels){
    const scale=item.car.scaleX||1;
-   item.sprite.setPosition(item.car.x+item.offset*scale,item.car.y+16*scale).setScale(scale).setAngle(item.angle);
+   item.sprite.setPosition(item.car.x+item.offset*scale,item.car.y+27*scale).setScale(scale).setAngle(item.angle);
   }
  }
  shiftUp(){
