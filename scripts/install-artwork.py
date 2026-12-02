@@ -27,7 +27,7 @@ for removed_at, candidate in candidates:
                 continue
             valid = (blob, names, removed_at)
             break
-    except (binascii.Error, zipfile.BadZipFile, EOFError):
+    except Exception:
         continue
 
 if valid is None:
