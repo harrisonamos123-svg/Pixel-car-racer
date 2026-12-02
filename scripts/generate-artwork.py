@@ -113,6 +113,50 @@ for x in range(210,273,8):d.line((x,246,x+5,253),fill=(92,103,108,255))
 # Ground shadow directly under the vehicle.
 d.ellipse((126,205,354,242),fill=(19,25,30,150))
 save(im,"env/garage.png")
+# Dedicated portrait workshop composition, designed for aspect-preserving cover scaling.
+im=Image.new("RGBA",(480,840),(8,12,18,255));d=ImageDraw.Draw(im)
+for y in range(0,630):
+ glow=max(0,1-abs(y-35)/650)
+ for x in range(480):
+  shade=int(glow*10)
+  d.point((x,y),fill=(15+shade,21+shade,29+shade,255))
+for row,y in enumerate(range(48,620,25)):
+ offset=0 if row%2==0 else 30
+ for x in range(-35+offset,500,60):
+  tone=random.choice([(42,45,49,255),(48,47,48,255),(37,43,49,255),(55,48,45,255)])
+  d.rectangle((x,y,x+56,y+21),fill=tone,outline=(13,18,24,255),width=2)
+  d.line((x+4,y+4,x+52,y+4),fill=(65,65,64,255))
+for x in (120,240,360):
+ d.rectangle((x-42,22,x+42,31),fill=(207,216,207,255),outline=(79,91,99,255),width=2)
+ d.rectangle((x-34,29,x+34,32),fill=(255,228,175,255))
+# Tire rack high on the back wall, clear of the car's silhouette.
+d.rectangle((145,150,335,315),fill=(23,31,39,255),outline=(104,116,125,255),width=4)
+for y in (165,220,275):d.line((151,y,329,y),fill=(125,137,144,255),width=4)
+for x,y in ((158,157),(215,157),(272,157),(158,212),(215,212),(272,212),(158,267),(215,267),(272,267)):
+ d.ellipse((x,y,x+47,y+47),fill=(5,8,13,255),outline=(100,110,118,255),width=4)
+ d.ellipse((x+13,y+13,x+34,y+34),fill=(36,44,51,255),outline=(130,140,146,255),width=3)
+# Red tool cabinets on the outer sides.
+for x in (60,360):
+ d.rectangle((x,365,x+60,615),fill=(101,30,29,255),outline=(10,15,21,255),width=4)
+ for yy in (385,455,525):
+  d.rectangle((x+6,yy,x+54,yy+54),fill=(155,42,37,255),outline=(55,23,24,255),width=3)
+  d.rectangle((x+41,yy+23,x+49,yy+28),fill=(231,191,104,255))
+ d.rectangle((x+4,611,x+56,620),fill=(31,37,43,255))
+# Concrete floor, centered lift deck, rails aligned to front/rear wheel positions.
+d.rectangle((0,630,480,840),fill=(49,58,65,255))
+for y in range(638,840,16):d.line((0,y,480,y),fill=(62,71,77,255))
+for x in range(0,480,40):d.line((x,630,x,840),fill=(40,49,56,255))
+for x in (127,353):
+ d.rectangle((x-7,505,x+7,744),fill=(27,36,43,255),outline=(8,12,17,255),width=3)
+ d.rectangle((x-12,690,x+12,704),fill=(216,177,63,255))
+d.rectangle((50,690,430,742),fill=(65,74,78,255),outline=(23,30,36,255),width=4)
+d.rectangle((66,684,414,699),fill=(173,177,165,255),outline=(29,37,42,255),width=3)
+for x in (58,422):
+ for y in range(750,835,16):d.line((x,y,x+12,y+8),fill=(222,176,53,255),width=3)
+d.ellipse((80,688,400,760),fill=(19,25,30,150))
+d.rectangle((200,780,280,797),fill=(26,34,40,255),outline=(111,121,123,255),width=2)
+for x in range(205,280,9):d.line((x,782,x+6,794),fill=(92,103,108,255))
+save(im,"env/garage-portrait.png")
 # Night city drag strip with stands, light towers, lane markings and asphalt.
 im=Image.new("RGBA",(480,270),(10,20,39,255));d=ImageDraw.Draw(im)
 for y in range(150):d.line((0,y,480,y),fill=(18+int(y*.18),35+int(y*.18),63+int(y*.22),255))

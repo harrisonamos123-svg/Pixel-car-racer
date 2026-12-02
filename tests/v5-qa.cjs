@@ -18,6 +18,7 @@ const assert = require('node:assert/strict');
    assert.equal(await page.locator('.panel').count(),0,'Garage must not have a giant menu panel');
    const carWidth=await page.evaluate(()=>window.garageScene.car.displayWidth);
    assert.ok(carWidth>=v.width*.82,'Garage car should fill most of the bay: '+carWidth+' / '+v.width);
+   assert.equal(await page.evaluate(()=>window.garageScene.bg.texture.key),v.name==='portrait'?'garage-portrait':'garage');
    await page.screenshot({path:'artifacts/'+v.name+'-garage.png',fullPage:true});
    assert.match(await page.locator('.build').innerText(),/BUILD v5\.0/);
    await page.locator('[data-tab="DEALERSHIP"]').first().click();
