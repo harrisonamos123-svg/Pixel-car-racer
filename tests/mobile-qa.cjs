@@ -99,7 +99,14 @@ const assert = require('node:assert/strict');
       assert.ok(await page.locator('#tempRead').isVisible(), 'right-side temperature meter missing');
       assert.ok(await page.locator('#boostRead').isVisible(), 'left-side boost meter missing');
 
-      const hud = await page.evaluate(() => ({
+      const hud = await page.evaluate(() => {
+        const scene = window.raceScene;
+        const carBounds = [scene.player, scene.rival].map(car => {
+          const b = car.getBounds();
+          return {top: b.top, bottom: b.bottom, left: b.left, right: b.right};
+        });
+        return ({
+        carBounds,
         top: document.querySelector('#topbar').getBoundingClientRect().height,
         topOffset: document.querySelector('#topbar').getBoundingClientRect().top,
         gameRect: document.querySelector('#game').getBoundingClientRect().toJSON(),
@@ -124,13 +131,15 @@ const assert = require('node:assert/strict');
           r: e.getBoundingClientRect().toJSON()
         })),
         cars: [...document.querySelectorAll('#stage canvas')].map(e => e.getBoundingClientRect().toJSON())
-      }));
+      })});
       assert.ok(hud.top <= 44.5, 'top HUD too tall: ' + hud.top);
       assert.ok(Math.abs(hud.topOffset) < 1, 'top HUD is vertically clipped: ' + JSON.stringify(hud));
       assert.equal(hud.scrollY, 0, 'page unexpectedly scrolled');
       assert.ok(hud.dash <= 200, 'bottom dashboard too tall: ' + hud.dash);
       assert.ok(hud.dashRect.top >= 0 && hud.dashRect.bottom <= hud.viewportHeight + 1,
         'dashboard outside viewport: ' + JSON.stringify(hud));
+      assert.ok(hud.carBounds.every(car => car.bottom <= hud.dashRect.top + 1),
+        'race car overlaps dashboard: ' + JSON.stringify({carBounds: hud.carBounds, dash: hud.dashRect}));
       assert.ok(hud.tach.top >= 0 && hud.tach.bottom <= hud.viewportHeight + 1,
         'tachometer outside viewport: ' + JSON.stringify(hud));
       for (const meter of [hud.temp, hud.boost]) {
