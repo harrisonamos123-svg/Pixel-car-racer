@@ -59,7 +59,7 @@ function make(car){
  rect(22,62,18,2,bright);rect(293,65,8,2,light);
  // Door seams, handles, mirror and side skirt.
  line([[135,57],[134,79]],"#111923",1);line([[201,57],[204,78]],"#111923",1);
- rect(157,62,13,2,"#d4e2e8");rect(121,61,9,2,dark);
+ rect(157,62,13,2,"#d4e2e8");rect(121,61,9,2,dark);ctx.fillStyle="#f3f0e4";ctx.beginPath();ctx.arc(174,68,10,0,Math.PI*2);ctx.fill();ctx.strokeStyle="#aab6b9";ctx.lineWidth=1.5;ctx.stroke();ctx.fillStyle="#d6dbd9";ctx.beginPath();ctx.arc(174,68,6,0,Math.PI*2);ctx.fill();
  rect(76,54,7,5,"#1c2834");rect(73,53,5,3,bright);
  line([[16,87],[55,87],[61,82]],"#8293a0",2);line([[270,82],[303,83]],"#8293a0",2);
  // Front/rear aero details, lighting and grille/intercooler.
