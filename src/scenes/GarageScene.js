@@ -7,6 +7,7 @@ class GarageScene extends Phaser.Scene{
   this.bg=this.add.graphics().setDepth(0);
   this.backdrop=this.add.image(0,0,"art-garage").setOrigin(0).setDepth(-1).setVisible(this.textures.exists("art-garage"));
   this.car=this.add.image(0,0,"art-car-asia").setDepth(10);
+  this.previewWheels=[this.add.image(0,0,"art-wheel").setDepth(9),this.add.image(0,0,"art-wheel").setDepth(9)];
   this.refreshCar();this.draw();
   this.scale.on("resize",()=>{this.draw();this.layoutCar()});window.garageScene=this;
   window.refreshGarageCar=()=>this.refreshCar();
@@ -24,6 +25,7 @@ class GarageScene extends Phaser.Scene{
   if(w>h*1.15){
    const scale=Math.min(w*.37/140,1.1);
    this.car.setPosition(w*.68,h*.73).setScale(scale);
+   this.positionPreviewWheels();
    return;
   }
   const panel=document.querySelector("#screenUI .garage-panel");
@@ -32,6 +34,13 @@ class GarageScene extends Phaser.Scene{
   const available=Math.max(48,h-previewTop-8);
   const scale=Math.min(w*.50/140,available/55,1.1);
   this.car.setPosition(w*.5,previewTop+available*.53).setScale(scale);
+  this.positionPreviewWheels();
+ }
+ positionPreviewWheels(){
+  if(!this.previewWheels||!this.car)return;
+  const scale=this.car.scaleX||1;
+  const offsets=[-41,38];
+  this.previewWheels.forEach((wheel,i)=>wheel.setPosition(this.car.x+offsets[i]*scale,this.car.y+13.5*scale).setScale(scale*.38).setVisible(this.textures.exists("art-wheel")));
  }
  draw(){
   const g=this.bg,w=this.scale.width,h=this.scale.height;
