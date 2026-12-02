@@ -1,8 +1,0 @@
-
-(function(){window.PARTS=[
-{cat:"ENGINE",name:"2JZ-GTE Twin Turbo",hp:180,weight:18,price:8500},{cat:"ENGINE",name:"RB26DETT",hp:165,weight:12,price:8200},{cat:"ENGINE",name:"LSX V8",hp:230,weight:35,price:9800},{cat:"ENGINE",name:"Coyote V8",hp:190,weight:25,price:9200},{cat:"ENGINE",name:"F136 V8",hp:210,weight:8,price:12500},{cat:"ENGINE",name:"4-Rotor",hp:250,weight:10,price:16000},{cat:"ENGINE",name:"W16 Quad-Turbo",hp:500,weight:90,price:45000},
-{cat:"BOOST",name:"Street Single Turbo",hp:85,boost:12,price:4500},{cat:"BOOST",name:"Twin-Scroll Turbo",hp:125,boost:18,price:7200},{cat:"BOOST",name:"Twin-Turbo Kit",hp:175,boost:24,price:11000},{cat:"BOOST",name:"Roots Supercharger",hp:115,boost:14,price:6900},{cat:"BOOST",name:"Centrifugal Supercharger",hp:140,boost:17,price:7800},
-{cat:"COOLING",name:"Front-Mount Intercooler",hp:20,grip:1,price:2200},{cat:"EXHAUST",name:"Titanium Exhaust",hp:35,price:1900},{cat:"EXHAUST",name:"Hood-Exit Drag Pipes",hp:55,price:3400},
-{cat:"NOS",name:"50 Shot",hp:50,price:1800},{cat:"NOS",name:"100 Shot",hp:100,price:3200},{cat:"NOS",name:"200 Shot",hp:200,price:6200},{cat:"NOS",name:"300 Shot",hp:300,price:9500},
-{cat:"TIRES",name:"Drag Slicks",grip:1.45,price:2800},{cat:"TIRES",name:"Wrinkle-Wall Slicks",grip:1.7,price:5200},{cat:"DRIVETRAIN",name:"Sequential Transmission",shift:1.3,price:6500},{cat:"SUSPENSION",name:"Coilovers",weight:-35,grip:1.08,price:2500},{cat:"WEIGHT",name:"Weight Reduction",weight:-120,price:4000},
-{cat:"VISUAL",name:"GT Rear Wing",price:1800},{cat:"VISUAL",name:"Carbon Splitter",price:1300},{cat:"VISUAL",name:"Forged Alloy Rims",price:2200}];})();

@@ -1,7 +1,7 @@
-name: Pixel Racer mobile browser QA
+name: Pixel Racer v5 mobile QA
 on:
   push:
-    branches: [main, artwork-overhaul]
+    branches: [main, v5-clean-slate]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -10,7 +10,7 @@ permissions:
 jobs:
   mobile-browser:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
@@ -21,44 +21,42 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Generate and install the 11 RGBA PNG artwork assets
+      - name: Generate original PNG artwork with Pillow
         run: |
           python -m pip install pillow
           python scripts/generate-artwork.py
-          rm -f assets/repo-assets.zip.b64 assets/artwork-part1.b64 assets/artwork-part2.b64 assets/artwork-package.zip.b64 assets/install-report.txt
+          python - <<'PY'
+          from pathlib import Path
+          from PIL import Image
+          files=list(Path("assets").rglob("*.png"))
+          assert len(files) >= 30, f"Expected 30+ PNGs, got {len(files)}"
+          for p in files:
+              im=Image.open(p)
+              assert im.mode == "RGBA", (p, im.mode)
+          print(f"Validated {len(files)} RGBA PNG assets")
+          PY
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add assets
           if ! git diff --cached --quiet; then
-            git commit -m "Install verified PNG artwork assets"
-            target_branch="${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}"
-            git push origin "HEAD:refs/heads/${target_branch}"
+            git commit -m "Generate original BUILD v5 pixel-art PNG assets"
+            git push origin "HEAD:refs/heads/${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}"
           fi
-      - name: Install Playwright
-        run: npm install --no-save playwright
-      - name: Validate JavaScript syntax
+      - name: Install browser test dependencies
         run: |
-          node --check src/data/cars.js
-          node --check src/data/parts.js
-          node --check src/systems/ArtAssets.js
-          node --check src/systems/AudioEngine.js
-          node --check src/systems/SpriteRenderer.js
-          node --check src/scenes/GarageScene.js
-          node --check src/scenes/RaceScene.js
-          node --check src/main.js
-      - name: Install Chromium
-        run: npx playwright install --with-deps chromium
-      - name: Start local server
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Validate JavaScript
+        run: node --check src/game.js
+      - name: Serve game
         run: |
-          python3 -m http.server 4173 --bind 127.0.0.1 > /tmp/pixel-server.log 2>&1 &
-          for i in {1..20}; do curl -fsS http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
-      - name: Run mobile gameplay and visual-layout QA
-        run: |
-          mkdir -p artifacts
-          node tests/mobile-qa.cjs
-      - name: Upload mobile screenshots
+          python3 -m http.server 4173 --bind 127.0.0.1 >/tmp/game.log 2>&1 &
+          for i in {1..30}; do curl -fsS http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
+      - name: Run portrait, landscape and driving QA
+        run: node tests/v5-qa.cjs
+      - name: Upload screenshots
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: pixel-racer-mobile-qa-screenshots
+          name: pixel-street-v5-qa
           path: artifacts/
