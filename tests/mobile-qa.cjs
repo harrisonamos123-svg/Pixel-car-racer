@@ -23,7 +23,21 @@ const assert = require('node:assert/strict');
 
       await page.goto('http://127.0.0.1:4173/?qa=5', {waitUntil: 'networkidle'});
       await page.waitForSelector('.build');
-      await page.waitForFunction(() => !!window.garageScene && !!document.querySelector('.garage-panel'));
+      try {
+        await page.waitForFunction(() => !!window.garageScene && !!document.querySelector('.garage-panel'), null, {timeout: 12000});
+      } catch (error) {
+        const diagnostic = await page.evaluate(() => ({
+          phaser: typeof Phaser,
+          game: typeof window.game,
+          garageScene: typeof window.garageScene,
+          garageClass: typeof window.GarageScene,
+          spriteRenderer: typeof window.SpriteRenderer,
+          panel: !!document.querySelector('.garage-panel'),
+          screenText: document.querySelector('#screenUI')?.innerText?.slice(0, 300) || '',
+          scripts: [...document.scripts].map(s => s.src).filter(Boolean)
+        }));
+        throw new Error('Garage startup diagnostic: ' + JSON.stringify({diagnostic, capturedFailures: failures}) + '; ' + error.message);
+      }
       assert.match(await page.locator('.build').innerText(), /BUILD v4\.0/);
       await page.screenshot({path: 'artifacts/' + viewport.name + '-garage.png', fullPage: true});
       const garage = await page.evaluate(() => {
