@@ -143,7 +143,6 @@ class GarageScene extends Phaser.Scene{
   g.fillStyle(0xd8b84e,.8);g.fillRect(w*.31,floor+4,3,h*.30);g.fillRect(w*.88,floor+4,3,h*.30);
   this.layoutCar();
  }
- }
 }
 window.GarageScene=GarageScene;
 })();
