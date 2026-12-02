@@ -6,7 +6,7 @@ class GarageScene extends Phaser.Scene{
  create(){
   this.bg=this.add.graphics().setDepth(0);
   this.backdrop=this.add.image(0,0,"art-garage").setOrigin(0).setDepth(-1).setVisible(this.textures.exists("art-garage"));
-  this.car=this.add.image(0,0,"car-preview").setDepth(10);
+  this.car=this.add.image(0,0,"art-car-asia").setDepth(10);
   this.refreshCar();this.draw();
   this.scale.on("resize",()=>{this.draw();this.layoutCar()});window.garageScene=this;
   window.refreshGarageCar=()=>this.refreshCar();
@@ -16,8 +16,7 @@ class GarageScene extends Phaser.Scene{
   const game=this.game;
   if(game.textures.exists("car-preview"))game.textures.remove("car-preview");
   const selected=CARS[window.currentCar||0],assetKey=ArtAssets.carKey(selected.continent);
-  if(this.textures.exists(assetKey)){this.car.setTexture(assetKey)}else{game.textures.addCanvas("car-preview",SpriteRenderer.make(selected));this.car.setTexture("car-preview")}
-  this.car.setTexture("car-preview");this.layoutCar();
+  if(this.textures.exists(assetKey)){this.car.setTexture(assetKey)}else{game.textures.addCanvas("car-preview",SpriteRenderer.make(selected));this.car.setTexture("car-preview")}this.layoutCar();
  }
  layoutCar(){
   const w=this.scale.width,h=this.scale.height;
