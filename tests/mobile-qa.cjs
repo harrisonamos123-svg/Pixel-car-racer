@@ -26,7 +26,7 @@ const assert = require('node:assert/strict');
       assert.match(await page.locator('.build').innerText(), /BUILD v4\.0/);
       await page.screenshot({path: 'artifacts/' + viewport.name + '-garage.png', fullPage: true});
       const garage = await page.evaluate(() => {
-        const scene = window.game.scene.getScene('GarageScene');
+        const scene = window.garageScene;
         const panel = document.querySelector('.garage-panel').getBoundingClientRect();
         return {panel: panel.toJSON(), car: {
           x: scene.car.x, y: scene.car.y, width: scene.car.displayWidth, height: scene.car.displayHeight
