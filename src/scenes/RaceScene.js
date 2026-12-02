@@ -79,7 +79,7 @@ class RaceScene extends Phaser.Scene{
   $("progressFill").style.width=Math.min(100,this.distance/this.target*100)+"%";
   $("mphRead").textContent=Math.floor(this.speed)+" MPH";
   $("gearRead").textContent=this.gear||"N";
-  const boost=c.nos?18:0,temp=Math.round(this.tireTemp);$("boostRead").innerHTML="<span>BOOST "+boost+" PSI</span><i class=\"miniBar boostBar\"><b style=\"width:"+(boost/30*100)+"%\"></b></i><span>TEMP "+temp+"°C</span><i class=\"miniBar tempBar\"><b style=\"width:"+Math.max(0,Math.min(100,(temp-20)/90*100))+"%\"></b></i>";
+  const boost=c.nos?18:0,temp=Math.round(this.tireTemp);$("boostRead").innerHTML="<span>BOOST "+boost+" PSI</span><i class=\\\"miniBar boostBar\\\"><b style=\\\"width:"+(boost/30*100)+"%\\\"></b></i>";$("tempRead").innerHTML="<span>TEMP "+temp+"°C</span><i class=\\\"miniBar tempBar\\\"><b style=\\\"width:"+Math.max(0,Math.min(100,(temp-20)/90*100))+"%\\\"></b></i>";$("neutralLamp").classList.toggle("active",this.gear===0);;
   $("shiftLight").classList.toggle("red",this.rpm>s.redline*.9);
   window.drawTach(this.rpm,s.redline);window.drawSpeedo(this.speed);
   if(this.distance>=this.target){this.finished=true;window.finishRace(this.speed,this.elapsed,this.distance)}
@@ -88,7 +88,7 @@ class RaceScene extends Phaser.Scene{
   const g=this.graphics,w=this.scale.width,h=this.scale.height,top=h*.42,roadTop=top+h*.055;
   g.clear();
   // Layered dusk sky and distant urban skyline.
-  g.fillGradientStyle(0x101e3d,0x263a5a,0xf19a69,0x813f50,1);g.fillRect(0,0,w,h);
+  g.fillGradientStyle(0x2f78b7,0x65a8e1,0xdce6e5,0xa8c6dc,1);g.fillRect(0,0,w,h);
   g.fillStyle(0xffc27a,.68);g.fillCircle(w*.79,h*.245,Math.max(25,h*.07));
   for(let i=0;i<32;i++){
    const x=i*w/31,seed=(i*37)%89,bh=h*(.11+seed/520),bw=w/34+2;
@@ -111,11 +111,12 @@ class RaceScene extends Phaser.Scene{
    g.fillStyle(0x253246,1);g.fillRect(x,top-h*.22,4,h*.24);
    g.fillStyle(0xbfcfdb,1);g.fillRect(x-13,top-h*.22,30,4);
    g.fillStyle(0xfff0c6,1);g.fillRect(x-10,top-h*.225,24,3);
-   g.fillStyle(0xffe8b4,.13);g.fillCircle(x+2,top-h*.19,19);
+   g.fillStyle(0xfff3d3,.95);g.fillRect(x-8,top-h*.225,5,3);g.fillRect(x,top-h*.225,5,3);g.fillRect(x+8,top-h*.225,5,3);
   }
   // Two-lane asphalt, shoulder and guardrails.
   g.fillStyle(0xc6b6a1,1);g.fillRect(0,roadTop,w,h-roadTop);
   g.fillStyle(0x222a34,1);g.fillRect(0,roadTop+6,w,h-roadTop-6);
+  g.fillStyle(0x929da3,1);g.fillRect(0,roadTop-8,w,12);g.fillStyle(0xd5dadd,1);g.fillRect(0,roadTop-8,w,2);g.fillStyle(0x65727a,1);g.fillRect(0,roadTop+2,w,2);for(let i=0;i<Math.ceil(w/28);i++){const bx=i*28;g.fillStyle(i%2?0x9e3434:0xe0e1db,1);g.fillRect(bx,roadTop-6,14,5);g.fillStyle(0x747f86,.7);g.fillRect(bx+14,roadTop-6,14,5)}
   g.fillStyle(0x353f4a,1);g.fillRect(0,roadTop+9,w,h-roadTop-9);
   for(let i=0;i<240;i++){
    const x=(i*47-this.scroll*2.5%(w+20)+w+20)%(w+20);
