@@ -237,3 +237,19 @@ button{font-family:"Courier New",monospace;border-radius:2px;text-transform:uppe
  #raceDash .dashLeft button,#raceDash .dashRight button{min-height:43px}
  #raceDash .dashRight .gas{min-height:61px}
 }
+
+/* Square dial canvases let the analog faces nearly fill their silver bezels. */
+#raceDash .gauge canvas{
+ position:absolute;left:50%;top:-4px;transform:translateX(-50%);
+ width:134px!important;height:134px!important;display:block;
+ image-rendering:pixelated;filter:drop-shadow(0 1px 1px #000);
+}
+#raceDash .gauge b,#raceDash .gauge strong{
+ z-index:3;top:57px!important;font-size:15px!important;
+}
+#raceDash .gauge .gaugeLabel{z-index:4}
+#raceDash .middleIndicators{z-index:2}
+@media(max-width:600px){
+ #raceDash .gauge canvas{width:120px!important;height:120px!important;top:-5px}
+ #raceDash .gauge b,#raceDash .gauge strong{top:47px!important;font-size:12px!important}
+}
