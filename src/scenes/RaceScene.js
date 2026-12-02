@@ -20,6 +20,8 @@ class RaceScene extends Phaser.Scene{
     this.wheels.push({sprite:wheel,car,offset,angle:0});
    }
   }
+  this.treeSprite=this.add.image(0,0,"art-tree").setDepth(6).setVisible(this.textures.exists("art-tree"));
+  this.flameSprite=this.add.image(0,0,"art-flame").setDepth(10).setVisible(false);
   this.smoke=this.add.graphics().setDepth(9);
   this.scale.on("resize",()=>this.layout());this.layout();
   window.raceScene=this;window.showRace();window.toast("SHIFT + to select 1st gear, then hold GAS");
@@ -38,6 +40,7 @@ class RaceScene extends Phaser.Scene{
   const spriteH=112*spriteScale,carY=h-dashH-spriteH/2-3;
   this.player.setPosition(w*.25,carY).setScale(spriteScale);
   this.rival.setPosition(w*.75,carY-18*spriteScale).setScale(spriteScale*.94);
+  if(this.treeSprite)this.treeSprite.setPosition(w*.075,h*.42+h*.055-3).setScale(Math.min(.7,h/540));
   this.positionWheels();
  }
  positionWheels(){
@@ -45,7 +48,7 @@ class RaceScene extends Phaser.Scene{
    const scale=item.car.scaleX||1;
    const assetCar=item.car.texture&&item.car.texture.key.startsWith("art-car");
    const offset=assetCar?(item.offset<0?-70:72):item.offset;
-   item.sprite.setPosition(item.car.x+offset*scale,item.car.y+(assetCar?13:27)*scale).setScale(assetCar?scale*.22:scale).setAngle(item.angle);
+   item.sprite.setPosition(item.car.x+offset*scale,item.car.y+(assetCar?13:27)*scale).setScale(assetCar?scale*.48:scale).setAngle(item.angle);
   }
  }
  shiftUp(){
@@ -93,6 +96,7 @@ class RaceScene extends Phaser.Scene{
   }
   this.positionWheels();
   this.smoke.clear();
+  if(this.flameSprite){this.flameSprite.setVisible(c.gas&&this.rpm>s.redline*.88).setPosition(this.player.x-64,this.player.y+8).setScale(.42+Math.random()*.16).setAlpha(.75+Math.random()*.25)}
   if(c.gas&&(this.gear===0||c.clutch)){
    for(let i=0;i<9;i++){
     const pulse=(this.elapsed*26+i*17)%65,alpha=Math.max(.05,.3-pulse/260);
@@ -180,6 +184,7 @@ class RaceScene extends Phaser.Scene{
   }
   // Christmas tree is visibly at the staging line, behind the cars.
   const tx=w*.075,ty=roadTop-5;
+  if(this.treeSprite&&this.treeSprite.visible){}else{
   g.fillStyle(0x0e1620,1);g.fillRoundedRect(tx-8,ty-68,16,75,3);
   g.fillStyle(0x83919d,1);g.fillRect(tx-2,ty+7,4,23);
   for(let i=0;i<3;i++){
@@ -188,6 +193,7 @@ class RaceScene extends Phaser.Scene{
    g.fillStyle(0xffffff,.22);g.fillCircle(tx-1,ty-55+i*17,1);
   }
   g.fillStyle(0x0e1620,1);g.fillRect(tx-14,ty-73,28,5);
+  }
  }
 }
 function $(id){return document.getElementById(id)}
