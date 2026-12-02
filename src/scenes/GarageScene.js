@@ -22,7 +22,7 @@ class GarageScene extends Phaser.Scene{
   const w=this.scale.width,h=this.scale.height;
   if(this.backdrop)this.backdrop.setDisplaySize(w,h);
   if(w>h*1.15){
-   const scale=Math.min(w*.37/320,1.05);
+   const scale=Math.min(w*.37/140,1.1);
    this.car.setPosition(w*.68,h*.73).setScale(scale);
    return;
   }
@@ -30,7 +30,7 @@ class GarageScene extends Phaser.Scene{
   const panelBottom=panel?Math.min(h-50,panel.getBoundingClientRect().bottom):h*.42;
   const previewTop=Math.max(h*.39,panelBottom+8);
   const available=Math.max(48,h-previewTop-8);
-  const scale=Math.min(w*.50/320,available/112,.72);
+  const scale=Math.min(w*.50/140,available/55,1.1);
   this.car.setPosition(w*.5,previewTop+available*.53).setScale(scale);
  }
  draw(){
