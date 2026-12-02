@@ -145,3 +145,95 @@ button{font-family:"Courier New",monospace;border-radius:2px;text-transform:uppe
  #raceDash .gaugeCluster .gauge{position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;transform:none!important}
  #raceDash .gaugeCluster .tach{position:relative!important;left:auto!important;top:auto!important;bottom:auto!important;transform:none!important}
 }
+
+/* Reference garage: keep the car visible on the right while the service/menu panel stays compact. */
+#screenUI .garage-panel{
+ position:absolute;left:10px;top:10px;width:min(360px,calc(47vw - 18px));max-width:360px;
+ max-height:min(64vh,258px);margin:0;padding:10px;overflow:auto;z-index:12;
+ background:linear-gradient(180deg,#111923f2,#080e16f0);
+ border:2px solid #75828b;border-radius:2px;
+ box-shadow:0 0 0 3px #090f16,0 8px 22px #000a;
+}
+#screenUI .garage-panel .hero h1{font-size:19px;letter-spacing:.05em}
+#screenUI .garage-panel .hero .money{font-size:14px}
+#screenUI .garage-panel .tabs{margin:6px 0;padding-bottom:4px;gap:4px}
+#screenUI .garage-panel .tabs button{padding:6px 7px;font-size:9px}
+#screenUI .garage-panel p{margin:5px 0;font-size:10px}
+#screenUI .garage-panel .carGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;max-height:26vh}
+#screenUI .garage-panel .item{padding:5px}
+#screenUI .garage-panel .item strong{font-size:10px}
+#screenUI .garage-panel .item small{font-size:8px}
+#screenUI .garage-panel .item button{font-size:8px;padding:5px 3px}
+#screenUI .garage-panel .carThumb{width:100%;height:31px;display:block;object-fit:contain;image-rendering:pixelated;background:linear-gradient(#202d38,#0b1118);border:1px solid #394b58;margin:0 0 4px}
+#screenUI .garage-panel .partGrid{grid-template-columns:repeat(2,minmax(0,1fr));max-height:29vh}
+@media(orientation:portrait){
+ #screenUI .garage-panel{left:5px;top:5px;width:calc(100% - 10px);max-width:480px;max-height:43vh;margin:0}
+ #screenUI .garage-panel .carGrid{max-height:20vh}
+ #screenUI .garage-panel .partGrid{max-height:24vh}
+}
+@media(orientation:landscape) and (max-height:500px){
+ #screenUI .garage-panel{max-height:62vh;width:min(360px,calc(47vw - 18px))}
+}
+
+/* Race HUD: black full-width instrument binnacle with the reference checkered top edge. */
+#raceDash{
+ background:linear-gradient(180deg,#20252a 0%,#090d12 13%,#030609 100%)!important;
+ border-top:1px solid #a6adb1;box-shadow:0 -4px 18px #0009;
+}
+#raceDash::before{
+ content:"";position:absolute;left:0;right:0;top:0;height:5px;z-index:2;
+ background:repeating-linear-gradient(90deg,#e7e7df 0 10px,#8e343a 10px 20px);
+ border-bottom:1px solid #05080c;pointer-events:none;
+}
+#raceDash .gaugeCluster{width:344px!important;grid-template-columns:148px 32px 148px;display:grid;grid-template-rows:1fr;align-items:end;justify-content:center;gap:4px}
+#raceDash .gauge{width:148px!important;height:126px!important;flex:0 0 148px!important;border:3px solid #737b82;border-radius:50%;background:radial-gradient(circle at 48% 45%,#20252a 0%,#080b0f 78%);box-shadow:0 0 0 2px #020405,0 0 0 4px #424a50,0 3px 10px #000}
+#raceDash .gauge canvas{width:142px!important;height:99px!important}
+#raceDash .gauge .gaugeLabel{bottom:4px;color:#e0e4e5;text-shadow:1px 1px #000;font-size:8px}
+#raceDash .gauge b,#raceDash .gauge strong{top:50px}
+#raceDash .gaugeCluster .middleIndicators{
+ width:32px;height:114px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;
+ align-self:center;position:relative;padding:7px 0 3px;color:#f0f1ed;
+}
+#raceDash .arrowPair{display:flex;gap:2px;height:18px;align-items:center;justify-content:center}
+#raceDash .arrowPair i{font:900 15px/1 Arial,sans-serif;color:#314cdb;text-shadow:0 0 5px #4065ff,1px 1px #090d22;font-style:normal}
+#raceDash .neutralLamp{width:16px;height:16px;border-radius:50%;border:2px solid #7b848b;background:radial-gradient(circle at 40% 35%,#69747b,#20262d 70%);box-shadow:0 0 4px #000}
+#raceDash .neutralLamp.active{background:radial-gradient(circle at 40% 35%,#f7f7e9,#87989a 60%,#26353a);box-shadow:0 0 8px #dceff4}
+#raceDash .warningTriangle{font:900 24px/1 Arial,sans-serif;color:#b7353b;text-shadow:0 0 5px #fa3d46}
+#raceDash .middleIndicators small{font:700 6px monospace;letter-spacing:.08em;color:#89949b}
+#raceDash .tach .shiftlight{top:-8px;background:#17dc69;border-color:#c9ffe0;box-shadow:0 0 10px #2fff85}
+#raceDash .tach .shiftlight.red{background:#ff383d;box-shadow:0 0 12px #ff3344}
+#raceDash .dashLeft button,#raceDash .dashRight button{border-radius:1px;border:2px solid #65737a;box-shadow:0 2px 0 #010203,0 0 0 1px #111 inset}
+#raceDash .dashLeft button{background:linear-gradient(#252e35,#080d12);border-color:#596971}
+#raceDash .dashLeft button:first-child{background:linear-gradient(#26713d,#0d341d);border-color:#3ca45b}
+#raceDash .dashRight button[data-control="nos"]{background:linear-gradient(#28b4c4,#124654);border-color:#69dce7}
+#raceDash .dashRight button#upBtn{background:linear-gradient(#d4a840,#704818);border-color:#f1d17d}
+#raceDash .dashRight .gas{background:linear-gradient(#ffb94f,#e25a24 60%,#792511);border:2px solid #ffcf85;box-shadow:0 4px 0 #44180e,0 0 12px #ff742d55}
+#boostRead,#tempRead{
+ display:flex;flex-direction:column;justify-content:center;gap:3px;min-width:70px!important;max-width:78px;
+ padding:4px 5px!important;border:1px solid #65727c!important;border-radius:0!important;
+ background:linear-gradient(#202a32,#060b10)!important;color:#dce4e7!important;
+ font:700 8px/1.1 monospace!important;white-space:normal!important;letter-spacing:.02em;
+}
+#boostRead span,#tempRead span{display:flex;justify-content:center;color:#ecf3f5;white-space:nowrap}
+#boostRead .miniBar,#tempRead .miniBar{display:block;height:5px;border:1px solid #64747d;background:#04080b;overflow:hidden}
+#boostRead .miniBar b{display:block;height:100%;background:linear-gradient(90deg,#19dff3,#67ecbe);box-shadow:0 0 5px #33ddeb}
+#tempRead .miniBar b{display:block;height:100%;background:linear-gradient(90deg,#44dc7c,#e3d04c,#f14a3d)}
+#raceDash .dashRight{gap:4px}
+#raceDash .dashLeft{gap:4px}
+@media(max-width:600px){
+ #raceDash .gaugeCluster{width:304px!important;grid-template-columns:132px 28px 132px}
+ #raceDash .gauge{width:132px!important;height:108px!important;flex-basis:132px!important}
+ #raceDash .gauge canvas{width:126px!important;height:87px!important}
+ #raceDash .gauge b{top:43px;font-size:15px}
+ #raceDash .gauge strong{top:44px;font-size:10px}
+ #raceDash .gaugeCluster .middleIndicators{width:28px;height:98px;padding:5px 0 2px}
+ #raceDash .arrowPair i{font-size:13px}
+ #raceDash .warningTriangle{font-size:19px}
+ #boostRead,#tempRead{min-width:46px!important;max-width:52px;padding:3px 2px!important;font-size:6px!important}
+}
+@media(orientation:portrait){
+ #raceDash .gaugeCluster{top:2px!important;left:50%!important;bottom:auto!important;transform:translateX(-50%)!important}
+ #raceDash .dashLeft,#raceDash .dashRight{bottom:7px!important}
+ #raceDash .dashLeft button,#raceDash .dashRight button{min-height:43px}
+ #raceDash .dashRight .gas{min-height:61px}
+}
