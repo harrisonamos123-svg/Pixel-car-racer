@@ -8,6 +8,14 @@ class RaceScene extends Phaser.Scene{
   this.graphics=this.add.graphics().setDepth(1);
   this.player=this.add.image(0,0,"race-car").setDepth(8);
   this.rival=this.add.image(0,0,"rival-car").setDepth(7).setAlpha(.96);
+  if(!this.textures.exists("race-wheel"))this.textures.addCanvas("race-wheel",SpriteRenderer.makeWheel());
+  this.wheels=[];
+  for(const car of [this.player,this.rival]){
+   for(const offset of [-82,87]){
+    const wheel=this.add.image(0,0,"race-wheel").setDepth(car===this.player?9:8.5);
+    this.wheels.push({sprite:wheel,car,offset,angle:0});
+   }
+  }
   this.smoke=this.add.graphics().setDepth(9);
   this.scale.on("resize",()=>this.layout());this.layout();
   window.raceScene=this;window.showRace();window.toast("SHIFT + to select 1st gear, then hold GAS");
@@ -25,6 +33,13 @@ class RaceScene extends Phaser.Scene{
   const spriteH=112*spriteScale,carY=h-dashH-spriteH/2-3;
   this.player.setPosition(w*.25,carY).setScale(spriteScale);
   this.rival.setPosition(w*.75,carY-18*spriteScale).setScale(spriteScale*.94);
+  this.positionWheels();
+ }
+ positionWheels(){
+  for(const item of this.wheels){
+   const scale=item.car.scaleX||1;
+   item.sprite.setPosition(item.car.x+item.offset*scale,item.car.y+16*scale).setScale(scale).setAngle(item.angle);
+  }
  }
  shiftUp(){
   if(this.gear<9){this.gear=Math.max(1,this.gear+1);this.rpm=Math.max(1900,this.rpm*.66);window.audio.pop()}
@@ -65,6 +80,11 @@ class RaceScene extends Phaser.Scene{
   this.drawTrack();
   this.player.x=this.scale.width*.25+Math.sin(this.elapsed*19)*Math.min(1,this.speed/90)*1.2;
   this.rival.x=this.scale.width*.75;
+  for(const item of this.wheels){
+   const wheelSpeed=item.car===this.player?this.speed:this.rivalSpeed;
+   item.angle+=wheelSpeed*dt*8;
+  }
+  this.positionWheels();
   this.smoke.clear();
   if(c.gas&&(this.gear===0||c.clutch)){
    for(let i=0;i<9;i++){
