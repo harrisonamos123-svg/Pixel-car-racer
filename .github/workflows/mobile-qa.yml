@@ -1,7 +1,7 @@
 name: Pixel Racer mobile browser QA
 on:
   push:
-    branches: [main]
+    branches: [main, artwork-overhaul]
   workflow_dispatch:
 jobs:
   mobile-browser:
