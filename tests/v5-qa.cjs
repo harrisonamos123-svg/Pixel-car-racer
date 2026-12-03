@@ -1,4 +1,4 @@
-// BUILD v5.0 garage layout regression coverage
+// BUILD v6.0 garage layout regression coverage
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 (async()=>{
@@ -18,7 +18,7 @@ const assert = require('node:assert/strict');
    assert.equal(await page.locator('.panel').count(),0,'Garage must not have a giant menu panel');
    const carWidth=await page.evaluate(()=>window.garageScene.car.displayWidth);
    assert.ok(carWidth>=v.width*.82,'Garage car should fill most of the bay: '+carWidth+' / '+v.width);
-   assert.equal(await page.evaluate(()=>window.garageScene.bg.texture.key),v.name==='portrait'?'garage-portrait':'garage');
+   assert.equal(await page.evaluate(()=>window.garageScene.bg.texture.key),v.name==='portrait'?'garage-v6-portrait':'garage-v6-wide');
    await page.screenshot({path:'artifacts/'+v.name+'-garage.png',fullPage:true});
    assert.match(await page.locator('.build').innerText(),/BUILD v5\.0/);
    await page.locator('[data-tab="DEALERSHIP"]').first().click();
@@ -30,7 +30,7 @@ const assert = require('node:assert/strict');
    await page.locator('[data-tab="DYNO & TUNE"]').click();
    await page.locator("#back").click();
    await page.locator('.garage-dock [data-tab="RACE"]').click();
-   await page.waitForFunction(()=>!!window.raceScene);
+   await page.waitForFunction(()=>!!window.raceScene&&!!window.raceScene.bg.texture.key);
    await page.locator('#up').click();
    assert.equal(await page.evaluate(()=>window.raceScene.gear),1);
    const gas=page.locator('[data-control="gas"]');
@@ -42,13 +42,14 @@ const assert = require('node:assert/strict');
    assert.ok(m.rpm>1500,'RPM did not rise: '+JSON.stringify(m));
    assert.ok(m.distance>10,'distance did not advance: '+JSON.stringify(m));
    await page.screenshot({path:'artifacts/'+v.name+'-race.png',fullPage:true});
+   assert.equal(await page.evaluate(()=>window.raceScene.bg.texture.key),v.name==='portrait'?'race-v6':'race-v6-wide');
    const bounds=await page.locator('#raceHud').boundingBox();
    assert.ok(bounds.y>=0&&bounds.y+bounds.height<=v.height+1,JSON.stringify(bounds));
    reports.push({viewport:v.name,...m});
    await page.close();
   }
   assert.deepEqual(errors,[],errors.join('\n'));
-  console.log('BUILD v5.0 QA: '+JSON.stringify(reports));
+  console.log('BUILD v6.0 QA: '+JSON.stringify(reports));
   console.log('Console errors: 0; page errors: 0; HTTP 404: 0');
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exit(1)});
