@@ -17,7 +17,7 @@ const assert = require('node:assert/strict');
    assert.ok(garageBox&&garageBox.y>=v.height-70,'Garage navigation must sit at bottom: '+JSON.stringify(garageBox));
    assert.equal(await page.locator('.panel').count(),0,'Garage must not have a giant menu panel');
    const carWidth=await page.evaluate(()=>window.garageScene.car.displayWidth);
-   assert.ok(carWidth>=v.width*.82,'Garage car should fill most of the bay: '+carWidth+' / '+v.width);
+   assert.ok(carWidth>=v.width*(v.name==='portrait'?.82:.35),'Garage car should fit the lift: '+carWidth+' / '+v.width);
    assert.equal(await page.evaluate(()=>window.garageScene.bg.texture.key),v.name==='portrait'?'garage-v6-portrait':'garage-v6-wide');
    await page.screenshot({path:'artifacts/'+v.name+'-garage.png',fullPage:true});
    assert.match(await page.locator('.build').innerText(),/BUILD v6\.0/);

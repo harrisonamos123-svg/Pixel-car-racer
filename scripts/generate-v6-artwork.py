@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Generate original layered BUILD v6 RGBA pixel-art assets with Pillow."""
-from PIL import Image,ImageDraw,ImageFilter
+from PIL import Image,ImageDraw,ImageFilter,ImageFont
 from pathlib import Path
 import random,math
 random.seed(602)
@@ -101,17 +101,54 @@ def race_art():
   d.ellipse((cx-r-13,cy-r-13,cx+r+13,cy+r+13),fill=(2,5,10,255),outline=(126,144,156,255),width=9);d.ellipse((cx-r,cy-r,cx+r,cy+r),fill=(12,19,29,255),outline=(57,73,87,255),width=5);d.ellipse((cx-r+15,cy-r+15,cx+r-15,cy+r-15),outline=(103,119,132,255),width=3)
   for i in range(41):
    a=math.radians(135+i*270/40);rr=r-18;d.line((cx+math.cos(a)*rr,cy+math.sin(a)*rr,cx+math.cos(a)*(rr-(17 if i%5==0 else 8)),cy+math.sin(a)*(rr-(17 if i%5==0 else 8))),fill=(234,236,229,255),width=4 if i%5==0 else 2)
-  d.text((cx-39,cy+45),title,fill=(224,230,234,255));d.text((cx-26,cy+72),unit,fill=(123,192,222,255))
+  font=ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf",24);small=ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf",18);d.text((cx-54,cy+43),title,font=font,fill=(224,230,234,255));d.text((cx-42,cy+76),unit,font=small,fill=(123,192,222,255))
  dial(280,1285,155,"RPM","x1000");dial(744,1285,155,"MPH","MPH")
- d.rounded_rectangle((423,1125,601,1169),7,fill=(5,12,18,255),outline=(113,132,144,255),width=4);d.text((474,1138),"SHIFT",fill=(107,234,133,255))
+ d.rounded_rectangle((423,1125,601,1169),7,fill=(5,12,18,255),outline=(113,132,144,255),width=4);d.text((464,1133),"SHIFT",font=ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf",24),fill=(107,234,133,255))
  for i,col in enumerate([(52,220,88),(228,209,60),(243,147,47),(241,54,48),(241,54,48)]):
   x=421+i*45;d.ellipse((x,1180,x+27,1207),fill=(*col,255),outline=(216,226,218,255),width=3)
- d.rounded_rectangle((423,1424,601,1470),7,fill=(5,12,19,255),outline=(112,130,143,255),width=3);d.text((478,1438),"0 MPH",fill=(239,242,232,255))
+ d.rounded_rectangle((423,1424,601,1470),7,fill=(5,12,19,255),outline=(112,130,143,255),width=3);d.text((462,1434),"0 MPH",font=ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf",23),fill=(239,242,232,255))
  for i,label in enumerate(("CLUTCH","SHIFT -","NOS","SHIFT +","GAS")):
-  x=22+i*198;d.rounded_rectangle((x,1480,x+178,1531),7,fill=(34,46,58,255),outline=(155,171,180,255),width=4);d.line((x+8,1488,x+169,1488),fill=(206,214,211,255),width=2);d.text((x+49,1498),label,fill=(240,230,200,255))
+  x=22+i*198;d.rounded_rectangle((x,1480,x+178,1531),7,fill=(34,46,58,255),outline=(155,171,180,255),width=4);d.line((x+8,1488,x+169,1488),fill=(206,214,211,255),width=2);font=ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf",20);box=d.textbbox((0,0),label,font=font);d.text((x+(178-(box[2]-box[0]))//2,1494),label,font=font,fill=(240,230,200,255))
+ return im
+def race_wide():
+ W,H=1680,780;im=grad((W,H),(5,10,23),(18,27,43));d=ImageDraw.Draw(im)
+ for _ in range(240):
+  x=random.randrange(W);y=random.randrange(20,255);d.rectangle((x,y,x+random.randrange(3,10),y+random.randrange(3,8)),fill=random.choice([(85,153,210,255),(239,184,103,255),(67,117,174,255)]))
+ for x in range(-20,W,95):
+  bw=random.randrange(55,100);bh=random.randrange(90,225);by=260-bh;d.rectangle((x,by,x+bw,260),fill=random.choice([(15,25,46,255),(20,32,56,255),(28,31,52,255)]),outline=(49,66,91,255),width=3)
+  for yy in range(by+13,252,22):
+   for xx in range(x+8,x+bw-4,19):
+    if random.random()>.28:d.rectangle((xx,yy,xx+7,yy+10),fill=random.choice([(245,183,99,255),(83,160,220,255),(125,188,229,255)]))
+ d.rectangle((0,260,W,525),fill=(39,46,57,255))
+ for y in range(300,520,4):
+  for x in range(0,W,8):
+   v=random.randrange(-7,8);d.point((x,y),fill=(max(0,53+v),max(0,57+v),max(0,63+v),255))
+ for x in (510,1170):d.line((x,280,x,520),fill=(229,202,116,255),width=8)
+ for y in range(310,520,60):d.line((840,y,840,y+32),fill=(228,228,216,255),width=8)
+ d.polygon([(0,260),(1680,260),(1680,300),(0,300)],fill=(88,100,112,255),outline=(12,18,27,255))
+ for x in range(0,W,130):d.line((x,265,x,297),fill=(43,55,68,255),width=5)
+ tx,ty=110,290;d.rectangle((tx-7,ty,tx+7,500),fill=(9,15,23,255),outline=(133,145,151,255),width=3);d.rounded_rectangle((tx-31,ty-18,tx+31,ty+150),5,fill=(7,12,20,255),outline=(156,166,168,255),width=4)
+ for i,col in enumerate([(48,220,88),(240,194,57),(238,56,52),(48,220,88),(48,220,88)]):
+  yy=ty+8+i*27;d.ellipse((tx-17,yy-12,tx+17,yy+12),fill=(*col,255),outline=(235,231,208,255),width=3)
+ d.rectangle((0,525,W,H),fill=(5,8,14,255));d.rectangle((0,525,W,540),fill=(114,128,139,255))
+ for y in range(548,H,12):d.line((0,y,W,y),fill=(14,20,29,255),width=2)
+ font=ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf",22);small=ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf",17)
+ def dial(cx,cy,r,title,unit):
+  d.ellipse((cx-r-12,cy-r-12,cx+r+12,cy+r+12),fill=(2,5,10,255),outline=(126,144,156,255),width=8);d.ellipse((cx-r,cy-r,cx+r,cy+r),fill=(12,19,29,255),outline=(57,73,87,255),width=5);d.ellipse((cx-r+14,cy-r+14,cx+r-14,cy+r-14),outline=(103,119,132,255),width=3)
+  for i in range(41):
+   a=math.radians(135+i*270/40);rr=r-17;d.line((cx+math.cos(a)*rr,cy+math.sin(a)*rr,cx+math.cos(a)*(rr-(16 if i%5==0 else 7)),cy+math.sin(a)*(rr-(16 if i%5==0 else 7))),fill=(234,236,229,255),width=4 if i%5==0 else 2)
+  d.text((cx-50,cy+34),title,font=font,fill=(224,230,234,255));d.text((cx-35,cy+63),unit,font=small,fill=(123,192,222,255))
+ dial(460,630,126,"RPM","x1000");dial(1220,630,126,"MPH","MPH")
+ d.rounded_rectangle((755,545,925,585),6,fill=(5,12,18,255),outline=(113,132,144,255),width=3);d.text((795,552),"SHIFT",font=font,fill=(107,234,133,255))
+ for i,col in enumerate([(52,220,88),(228,209,60),(243,147,47),(241,54,48),(241,54,48)]):
+  x=730+i*45;d.ellipse((x,592,x+27,619),fill=(*col,255),outline=(216,226,218,255),width=3)
+ d.rounded_rectangle((760,715,920,752),6,fill=(5,12,19,255),outline=(112,130,143,255),width=3);d.text((790,721),"0 MPH",font=font,fill=(239,242,232,255))
+ labels=("CLUTCH","SHIFT -","NOS","SHIFT +","GAS");fontp=ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf",19)
+ for i,label in enumerate(labels):
+  x=15+i*333;d.rounded_rectangle((x,754,x+318,776),5,fill=(34,46,58,255),outline=(155,171,180,255),width=2);box=d.textbbox((0,0),label,font=fontp);d.text((x+(318-(box[2]-box[0]))//2,754),label,font=fontp,fill=(240,230,200,255))
  return im
 garage((1024,1536)).save(E/"garage-v6-portrait.png",optimize=True);garage((1536,1024)).save(E/"garage-v6.png",optimize=True)
-race=race_art();race.save(E/"race-v6.png",optimize=True);race.resize((1536,1024),Image.Resampling.LANCZOS).save(E/"race-v6-wide.png",optimize=True)
+race=race_art();race.save(E/"race-v6.png",optimize=True);race_wide().save(E/"race-v6-wide.png",optimize=True)
 palette={
 "miata-na":((20,168,187),(235,165,62),(13,42,57)),"civic-eg6":((190,45,42),(228,170,57),(15,36,54)),"wrx-sti":((50,86,160),(224,184,65),(15,37,61)),"silvia-s15":((168,39,47),(228,168,62),(15,36,54)),"rx7-fd":((179,43,45),(233,179,64),(14,38,59)),"evo-ix":((53,73,151),(224,185,63),(14,38,61)),"r34-gt-r":((35,83,164),(40,180,217),(13,39,62)),"gr-supra":((23,151,141),(227,165,57),(13,43,55)),"bmw-m4":((73,111,132),(222,178,75),(14,38,55)),"911-gt3rs":((184,190,191),(232,182,68),(17,40,56)),"huracan":((180,43,37),(241,191,62),(15,38,54)),"chiron":((35,59,117),(221,170,66),(13,37,59)),"jesko":((174,179,181),(229,185,67),(17,39,56)),"huayra":((134,145,152),(223,174,69),(16,39,55)),"488-pista":((174,35,35),(239,181,61),(15,37,53)),"720s":((209,125,38),(236,187,70),(17,40,57)),"hellcat":((124,26,31),(226,166,61),(14,33,50)),"viper-acr":((178,34,39),(235,190,66),(14,37,56)),"gt500":((43,76,146),(228,178,65),(13,35,57)),"corvette-z06":((195,198,190),(230,179,66),(15,37,53)),"ford-gt":((43,91,157),(228,175,65),(14,38,58)),"venom-f5":((190,193,190),(231,182,68),(16,39,54)),"promod":((191,145,39),(244,207,99),(17,34,48))}
 for slug,colors in palette.items():car(*colors).save(C/(slug+"-v6.png"),optimize=True)

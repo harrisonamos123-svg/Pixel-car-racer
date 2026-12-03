@@ -19,7 +19,7 @@
 #raceHud .dial{position:static;width:0;height:0;border:0;background:transparent;box-shadow:none}
 #raceHud .dial canvas,#raceHud .dial small{display:none}
 #raceHud #gear,#raceHud #mph{position:absolute;top:83.6%;left:27.3%;right:auto;transform:translate(-50%,-50%);width:70px;text-align:center;font-size:clamp(13px,2vw,21px);color:#fff;text-shadow:0 2px 4px #000}
-#raceHud .dial:nth-child(2){left:27.3%;top:83.7%}#raceHud .dial:nth-child(3){left:72.6%;top:83.7%}
+
 #raceHud .dial:nth-child(3) #mph{left:72.6%}
 #raceHud .leds{display:none}
 #raceHud .controls button{position:absolute;bottom:0;width:19.5%;height:5.4%;min-height:42px;opacity:.015;padding:0;margin:0;border:0;box-shadow:none;background:transparent;pointer-events:auto;touch-action:none}
