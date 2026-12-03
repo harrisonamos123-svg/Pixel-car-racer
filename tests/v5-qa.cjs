@@ -20,7 +20,7 @@ const assert = require('node:assert/strict');
    assert.ok(carWidth>=v.width*.82,'Garage car should fill most of the bay: '+carWidth+' / '+v.width);
    assert.equal(await page.evaluate(()=>window.garageScene.bg.texture.key),v.name==='portrait'?'garage-v6-portrait':'garage-v6-wide');
    await page.screenshot({path:'artifacts/'+v.name+'-garage.png',fullPage:true});
-   assert.match(await page.locator('.build').innerText(),/BUILD v5\.0/);
+   assert.match(await page.locator('.build').innerText(),/BUILD v6\.0/);
    await page.locator('[data-tab="DEALERSHIP"]').first().click();
    await page.locator('[data-cont="EUROPE"]').click();
    assert.ok(await page.locator('.card').count()>=5);
