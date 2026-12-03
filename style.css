@@ -11,3 +11,22 @@
 #screen:has(.panel){inset:54px 0 0;overflow:auto;padding:10px 12px 18px;pointer-events:auto}
 @media(max-width:430px){.garage-dock{left:5px;right:5px;gap:4px;padding:5px}.garage-dock button{font-size:8px;min-height:42px}.garage-info{left:7px;top:7px;padding:6px 8px}}
 @media(max-height:500px){.garage-dock{bottom:5px;padding:4px}.garage-dock button{min-height:34px}.garage-info{top:5px}.garage-info span{font-size:8px}}
+
+/* BUILD v6: transparent hit zones align to the pedal plates printed in race-v6.png. */
+#raceHud{inset:0;height:100%;bottom:auto;padding:0;background:transparent;border:0;pointer-events:none}
+#raceHud .dash{display:block;height:100%}#raceHud .controls{display:contents}#raceHud .mini{display:none}
+#raceHud .gauges{position:absolute;inset:0;display:block;height:auto;pointer-events:none}
+#raceHud .dial{position:static;width:0;height:0;border:0;background:transparent;box-shadow:none}
+#raceHud .dial canvas,#raceHud .dial small{display:none}
+#raceHud #gear,#raceHud #mph{position:absolute;top:83.6%;left:27.3%;right:auto;transform:translate(-50%,-50%);width:70px;text-align:center;font-size:clamp(13px,2vw,21px);color:#fff;text-shadow:0 2px 4px #000}
+
+#raceHud .dial:nth-child(3) #mph{left:72.6%}
+#raceHud .leds{display:none}
+#raceHud .controls button{position:absolute;bottom:0;width:19.5%;height:5.4%;min-height:42px;opacity:.015;padding:0;margin:0;border:0;box-shadow:none;background:transparent;pointer-events:auto;touch-action:none}
+#raceHud .controls:not(.right) button[data-control=clutch]{left:0}
+#raceHud .controls:not(.right) #down{left:20%}
+#raceHud .controls:not(.right) button[data-control=nos]{left:40%}
+#raceHud .controls.right #up{left:60%}
+#raceHud .controls.right button[data-control=gas]{left:80%;width:20%;height:6.2%}
+#raceHud .gas{opacity:.015!important}
+#raceHud button.active{opacity:.12!important;background:#5cff8a!important}
